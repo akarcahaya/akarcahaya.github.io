@@ -6,6 +6,12 @@ const LAMBANG = {
   lewat: ['x....x....xx', 'xx...xx...xx', 'xxx..xxx..xx', 'xxxx.xxxx.xx', 'xxxxxxxxxxxx', 'xxxx.xxxx.xx', 'xxx..xxx..xx', 'xx...xx...xx', 'x....x....xx'],
   paham: ['.........xx', '........xxx', '.......xxx.', 'xx....xxx..', 'xxx..xxx...', '.xxxxxx....', '..xxxx.....', '...xx......'],
   rumah: ['.....x.....', '....xxx....', '...xxxxx...', '..xxxxxxx..', '.xxxxxxxxx.', 'xxxxxxxxxxx', '.xxxxxxxxx.', '.xxx...xxx.', '.xxx...xxx.', '.xxx...xxx.'],
+  tombol: ['....xxx....', '....x.x....', '....x.x....', 'xxxxx.xxxxx', 'x.........x', 'xxxxx.xxxxx', '....x.x....', '....x.x....', '....xxx....'],
+  suara: ['....x....x.', '...xx..x..x', 'xxxxx...x.x', 'xxxxx...x.x', 'xxxxx...x.x', 'xxxxx...x.x', '...xx..x..x', '....x....x.'],
+  kamera: ['...xxxx....', 'xxxxxxxxxxx', 'xxxx...xxxx', 'xxx.xxx.xxx', 'xxx.xxx.xxx', 'xxx.xxx.xxx', 'xxxx...xxxx', 'xxxxxxxxxxx'],
+  grafik: ['.....x.....', '.....x.....', '....xxx....', '.xxxxxxxxx.', '..xxxxxxx..', '...xxxxx...', '..xxx.xxx..', '..x.....x..'],
+  penuh: ['xxxx...xxxx', 'x.........x', 'x.........x', '...........', 'x.........x', 'x.........x', 'xxxx...xxxx'],
+  tanya: ['..xxxxx..', '.xx...xx.', '......xx.', '.....xx..', '....xx...', '....xx...', '.........', '....xx...'],
   letak: ['...xxxxx...', '..xxxxxxx..', '..xx...xx..', '..xx...xx..', '..xxxxxxx..', '...xxxxx...', '....xxx....', '....xxx....', '.....x.....', '...........', '..xxxxxxx..'],
 };
 function lambang(n, k = 2, c = '#ffd46a') { // k: size of one square on the screen
