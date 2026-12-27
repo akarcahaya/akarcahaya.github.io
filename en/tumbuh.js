@@ -138,7 +138,7 @@ function ujiStep(dt) {
 }
 const ujiGoal = () => UJI.k === 'jaga' ? 'Guard the lamp\'s flame alone' : UJI.n < UJI.jejak.length ? 'Follow the Paladin\'s trail in the mist. The claw button sniffs' : 'The Paladin is surrounded! Drive off the shadows';
 function ujiHud(fx, fy, fr, bx, T, u) { // in the Paladin's corner: Kiru's face, and the flames of the lamp or his courage
-  const U = UJI, jaga = U.k === 'jaga', n = jaga ? U.most : tune.uji_hati, v = jaga ? U.api : U.hati, [f, k] = mukaKiru(), [x, y, w, h] = SHEETS[f][k]; hx.save(); hx.beginPath(); hx.arc(fx, fy, fr, 0, 7); hx.fillStyle = '#17302f'; hx.fill(); hx.clip(); { const s = fr * 2.1 / Math.min(w, h); hx.drawImage(SH[f].im, x, y, w, h, fx - w * s / 2, fy - h * s / 2, w * s, h * s); } hx.restore();
+  const U = UJI, jaga = U.k === 'jaga', n = jaga ? U.most : tune.uji_hati, v = jaga ? U.api : U.hati, [f, k] = mukaKiru(); hx.save(); hx.beginPath(); hx.arc(fx, fy, fr, 0, 7); hx.fillStyle = '#17302f'; hx.fill(); hx.clip(); gambarMuka(f, k, fx, fy, fr); hx.restore();
   ink(jaga ? 'Lamp flame' : 'Kiru\'s courage', bx + 8 * u, T + 22 * u, 15 * u, '#ffe9c0', 1, 'left'); ink(jaga ? `Wave ${Math.max(1, U.n + 1)} of ${JAGA.length}` : `Footprint ${U.n} of ${U.jejak.length}`, bx + 8 * u, T + 78 * u, 14 * u, '#ffd9a0', 1, 'left');
   for (let i = 0; i < n; i++) { const on = i < v, a = bx + 18 * u + i * 23 * u, b = T + 46 * u, r = 9 * u * (on ? 1 + .08 * Math.sin(clock * 6 + i) : .8); hx.beginPath(); hx.moveTo(a, b - r * 1.5); hx.quadraticCurveTo(a + r * 1.2, b - r * .1, a, b + r); hx.quadraticCurveTo(a - r * 1.2, b - r * .1, a, b - r * 1.5); hx.lineWidth = 4 * u; hx.strokeStyle = '#160f0acc'; hx.stroke(); hx.fillStyle = on ? jaga ? '#8ff2ff' : '#ffb35a' : '#4a4038'; hx.fill(); }
 }
