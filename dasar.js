@@ -17,7 +17,7 @@ LANDS.dasar = {
   retak: [{ x: -6.2, z: 10.2, rx: 9.3, rz: 4, aman: [[-13.4, 10.4, .9], [-9.6, 12, .85], [-6.2, 9.4, .9], [-2.6, 11.8, .85], [.8, 9.9, .9]] }],
   landasan: [-13, -1.6], mangkuk: [-17.6, 11.4], perapian: [5, 11], jendela: [1.4, -5.1], suara: [[-3.8, -.4], [-1.6, -3.4], [.8, .2], [2.6, -3.2], [4.6, -.6], [-4.2, -3.8], [5, -4]],
   bare: [[-28.6, 10.4, 2]], keep: [[-28.6, 10.4, 4], [-13, -1.6, 5.6], [-6.2, 10.2, 10], [-17.6, 11.4, 2.4], [5, 11, 2.6], [0, -2, 7], [21, 5, 8], [-20.2, 5, 4], [11.8, 5, 6], [-29, 5, 3], [-27.4, -3.8, 2], [17, -3.6, 2], [28.4, 11.4, 2], [-24.6, -3.4, 2], [7.4, 1.6, 2], [18, 11.6, 2], [8.2, -3.4, 2.4]],
-  packs: [{ x: -17, z: 1.4, of: ['kelelawar', 'belut'] }, { x: -7.8, z: .6, of: ['hantu', 'penempa'] }, { x: -7, z: 13, of: ['belut', 'kelelawar'], when: () => !state.f.ing1 }, { x: 4.2, z: 6.4, of: ['puputan', 'kelelawar'] }, { x: 18, z: 10.4, of: ['penempa', 'puputan'] }, { x: 18.8, z: -.6, of: ['belut', 'hantu', 'kelelawar'] }, { x: 26, z: 9.6, of: ['penempa', 'belut'] }],
+  packs: [{ x: -17, z: 1.4, of: ['kelelawar', 'belut'] }, { x: -7.8, z: .6, of: ['hantu', 'penempa', 'anaktungku'] }, { x: -7, z: 13, of: ['belut', 'kelelawar'], when: () => !state.f.ing1 }, { x: 4.2, z: 6.4, of: ['puputan', 'kelelawar'] }, { x: 18, z: 10.4, of: ['penempa', 'anaktungku', 'anaktungku'] }, { x: 18.8, z: -.6, of: ['belut', 'hantu', 'kelelawar'] }, { x: 26, z: 9.6, of: ['penempa', 'belut', 'penabuh'] }],
   wild: 8.2, chests: [[-27.4, -3.8], [17, -3.8], [28.4, 11.6]], lore: [[-24.6, -3.4], [7.4, 1.4], [18, 12]],
 };
 LANDS.telaga = {

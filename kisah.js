@@ -62,7 +62,7 @@ function larasFolk(p, t) { // her picture while she is not an enemy
   const d = Math.hypot(p.x - H.x, p.z - H.z); if (p.act === 'leap') return ['laras8', p.y, 0]; if (p.act === 'land') return [p.t < .4 ? 'laras9' : 'laras7', 0, 0]; if (p.lutut) return ['laras12', 0, 0]; if (SAY && SAY.lines[SAY.i][0] === LARAS_) return ['laras15', 0, 0]; if (state.bossOn) return ['laras4', 0, 0]; if (SERBU) return ['laras10', 0, 0]; if (d < 2.6) return ['laras13', 0, 0]; if (state.area === 'padang' && (t + p.o) % 18 < 9) return ['laras14', 0, 0]; return ['laras_diam' + (t / 2.4 * 8 | 0) % 8, 0, 0];
 }
 // ---- the towers ------------------------------------------------------------------------------------------
-const MENARA_WAVE = [[['kadal', 'kadal', 'hantu'], ['nasar', 'kadal', 'hantu']], [['nasar', 'nasar', 'kadal'], ['kepiting', 'hantu', 'hantu']], [['hantu', 'nasar', 'kadal'], ['kepiting', 'nasar', 'nasar'], ['kepiting', 'kadal', 'kadal', 'hantu']]], ARAH = ['barat', 'tengah', 'timur'];
+const MENARA_WAVE = [[['kadal', 'kadal', 'hantu'], ['nasar', 'kadal', 'hantu']], [['nasar', 'nasar', 'kadal'], ['sumpah', 'pelita', 'hantu']], [['hantu', 'nasar', 'kadal'], ['kepiting', 'nasar', 'nasar'], ['sumpah', 'sumpah', 'pelita', 'kadal']]], ARAH = ['barat', 'tengah', 'timur'];
 function sulutMenara(i) {
   const [x, z] = A.towers[i], f = state.f, n = menyala(); if (!f.laras2) return talk([['', 'Pintunya terkunci dari dalam. Di balik jendela, cahaya biru berjalan naik tangga, lalu padam.']]); if (FOES.some(q => !q.dead && Math.hypot(q.x - x, q.z - z) < 5)) return talk([['', 'Masih ada yang mengintai di sekitar menara. Singkirkan dulu.']]);
   if (sisa() < 1) return talk([['', 'Mangkuknya sudah berisi minyak, tapi tidak mau menyala. Butuh satu Serpih Ingatan.']]);

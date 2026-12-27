@@ -10,6 +10,7 @@ function siasatTahan(f, n) { // a shield of leaves takes most of a blow
   if (!(f.perisai > 0) || f.hp <= 0) return n; f.perisai -= n; if (f.perisai <= 0) { f.perisai = 0; sfx('rustle'); say(f.x, KIND[f.k].h + .4, f.z, 'Perisai pecah', '#c8f58a'); burst(f.x, KIND[f.k].h * .5, f.z + .1, 24, '#a8e86a', 3.6); } return n * tune.perisai_sisa;
 }
 function siasatKena(f, who) { // after every blow
+  if (TENTARA[f.k]) tentaraKena(f, who);
   if (f.k === 'perawat' && who < 2 && (f.act === 'rawat' || f.act === 'lindung')) { f.act = 'daze'; f.dz = 1; f.t = 0; f.q = null; say(f.x, 2.8, f.z, 'Terputus!', '#c8f58a', 1); }
   if (who === 1) { if (!f.tanda) f.tanda = 0; f.tanda = Math.min(tandaMaks(), f.tanda + 1 + (worn('tanda') ? 1 : 0)); f.tandaT = tune.tanda_lama; }
   else if (!who && f.tanda && (H.act === 'cast' || H.act === 'berat' || H.act === 'strike' && H.co === 2)) ledakTanda(f);
@@ -33,7 +34,7 @@ function bahayaStep(dt) {
 }
 // ---- the second half of Ibu Spora and Raja Bara --------------------------------------------------------------------------
 function faseDua(f) {
-  if (f.k === 'mother') { f.panggil = 1.2; banner('Ibu Spora murka!', 'Tanahnya beracun. Potong bunga perawatnya dulu'); burst(f.x, 2, f.z, 90, '#a8f05a', 6, { l: 1.6, g: -.3 }); }
+  if (f.k === 'mother') { f.panggil = 1.2; banner('Ibu Spora murka!', 'Tanahnya beracun. Tumbangkan tabibnya dulu'); burst(f.x, 2, f.z, 90, '#a8f05a', 6, { l: 1.6, g: -.3 }); }
   else { banner('Raja Bara murka!', 'Jejaknya meninggalkan lahar. Jangan berdiri di retakan'); burst(f.x, 1.6, f.z, 90, '#ff8a2a', 6, { l: 1.3 }); for (let i = 0; i < 5; i++) { const a = i * 1.257; tabur('lava', f.x + Math.cos(a) * 2.6, f.z + Math.sin(a) * 2, .9, 3.4); } }
 }
 function faseSisa(f, a, warn, dmg) { // what he announces now leaves its mark on the ground
@@ -42,11 +43,11 @@ function faseSisa(f, a, warn, dmg) { // what he announces now leaves its mark on
 }
 const sisaCincin = r => { if (r.sisa) tabur(r.sisa, r.x, r.z, r.r * .82, r.sisa === 'racun' ? tune.racun_lama : tune.lava_lama); for (const b of BOM[state.area] || []) if (Math.hypot(b.x - r.x, b.z - r.z) < r.r + .4) picu(b, .2); };
 const jejakLava = f => { const q = f.jl; if (q && Math.hypot(q[0] - f.x, q[1] - f.z) < .9) return; f.jl = [f.x, f.z]; tabur('lava', f.x, f.z, .85, tune.lava_lama * .8); };
-function ibuPanggil(f, dt) { // she grows a flower that mends her, as long as nobody cuts it
-  if (f.panggil === undefined || FOES.some(q => q.tuan === f && q.hp > 0) || (f.panggil -= dt) > 0) return; f.panggil = tune.ibu_panggil; const q = putFoe('perawat', f.x, f.z, f.pow, { tuan: f }); sfx('rustle'); ringAt(q.x, q.z, 1.6, .7, '#b8f06a').soft = 1; say(q.x, 2.9, q.z, 'Bunga Perawat!', '#c8f58a', 1);
+function ibuPanggil(f, dt) { // she calls a healer of moss, as long as she has nobody else
+  if (f.panggil === undefined || FOES.some(q => q.tuan === f && q.hp > 0) || (f.panggil -= dt) > 0) return; f.panggil = tune.ibu_panggil; const q = putFoe('tabib', f.x, f.z, 1, { tuan: f }), B = BALA.mother.l; samakan(q, B[1] * Math.pow(tune.level_kuat, f.lvl - TINGKAT[B[0]]) * tune.bala_kuat, f.lvl); sfx('rustle'); ringAt(q.x, q.z, 1.6, .7, '#b8f06a').soft = 1; say(q.x, 2.9, q.z, 'Tabib Lumut!', '#c8f58a', 1);
 }
 // ---- the flower that mends --------------------------------------------------------------------------------------------------
-KIND.perawat = { ...KIND.spitter, n: 'Bunga Perawat' }; BAHAN.perawat = BAHAN.spitter; BAHAN_BUNYI.perawat = BAHAN_BUNYI.spitter; SERU_.perawat = ['spitter', 1.22, .75];
+KIND.perawat = { ...KIND.spitter, n: 'Bunga Perawat' }; BAHAN.perawat = BAHAN.spitter; BAHAN_BUNYI.perawat = BAHAN_BUNYI.spitter; SERU_.perawat = ['spitter', 1.22, .75]; seruKan('perawat');
 function perawatStep(f, dt, d, dx, dz, l, dmg) {
   f.t += dt; if (f.tuan && (f.tuan.hp <= 0 || !f.tuan.on || !FOES.includes(f.tuan))) { burst(f.x, .8, f.z, 24, '#b8f06a', 3); damageMati(f); return; }
   const q = f.q, vine = n => { if (q && vr() < dt * n) { const p = vr(), H_ = KIND[q.k].h * .45; burst(f.x + (q.x - f.x) * p, 1.5 + (H_ - 1.5) * p + Math.sin(p * 3.14) * .7, f.z + (q.z - f.z) * p + .1, 1, vr() < .3 ? '#f4ffc8' : '#9af05a', .25, { g: -.2, l: .45, s: 7 }); } };
@@ -56,7 +57,7 @@ function perawatStep(f, dt, d, dx, dz, l, dmg) {
   if (f.act === 'warn') { if (Math.abs(dx) > .2) f.right = dx > 0 ? 1 : -1; if (f.t < tune.spitter_warn) return; f.act = 'go'; f.t = 0; sfx('shot'); SHOT.push({ x: f.x + f.right * .7, z: f.z + .05, y: 1.5, vx: dx / l * tune.spitter_shot * PX * .8, vz: dz / l * tune.spitter_shot * PX * .8, t: 0, l: 2.8, n: dmg, c: '#a8f05a' }); return; }
   if (f.act === 'go') { if (f.t > .45) { f.act = null; f.wait = 1.8 + rng(); } return; }
   if (scene !== 'play') return; for (const o of FOES) if (o !== f && !o.dead) { const e = dist(o, f); if (e < 1.5 && e > .01) slide(f, (f.x - o.x) / e * 1.4 * dt, (f.z - o.z) / e * 1.4 * dt); }
-  if (f.wait <= 0) { const L = FOES.filter(o => o !== f && o.k !== 'perawat' && o.on && o.hp > 0 && !o.uji && o.in <= 0 && dist(o, f) < 7.5); let b = null; for (const o of L) if (o.hp < o.max * .9 && (!b || o.hp / o.max < b.hp / b.max)) b = o;
+  if (f.wait <= 0) { const L = FOES.filter(o => o !== f && o.k !== 'perawat' && o.on && o.hp > 0 && !o.uji && !(o.rebah > 0) && o.in <= 0 && dist(o, f) < 7.5); let b = null; for (const o of L) if (o.hp < o.max * .9 && (!b || o.hp / o.max < b.hp / b.max)) b = o;
     if (b) { f.act = 'rawat'; f.q = b; f.t = 0; sfx('rustle', f); return; } b = L.find(o => !(o.perisai > 0) && !KIND[o.k].boss); if (b) { f.act = 'lindung'; f.q = b; f.t = 0; return; }
     if (d < 6.6 && FOES.filter(o => o.act === 'warn' || o.act === 'go').length < tune.attackers) { f.act = 'warn'; f.t = 0; return; } }
   if (Math.abs(dx) > .2) f.right = dx > 0 ? 1 : -1; const s = d < 4.4 ? -1 : d > 6.4 ? 1 : 0; if (s) { const v = tune.perawat_laju * PX; if (s > 0) { const g = arah(f, H.x, H.z, v, dt, 0); if (g) slide(f, g[0] * v * dt, g[1] * v * dt); } else slide(f, -dx / l * v * dt, -dz / l * v * dt); f.moving = 1; f.ph += dt * 3.6; }
@@ -121,8 +122,9 @@ function bukaKutuk() {
   const id = state.area, T = TERKUTUK[id], [x, z] = T.at; pilih('Akar hitam melilit peti ini, dan akarnya bernapas. Begitu dilepas, penjaganya bangun.', [['Lepas akarnya', `${T.w.length} gelombang lawan yang lebih kuat. Isinya tidak ada di tempat lain.`, () => { laku('peti', x); shake = .3; burst(x, .8, z + .3, 50, '#ff4a6a', 4); serbu('Penjaga peti akar', x, z + 1.6, T.w, A.wild * tune.kutuk_kuat, () => { flag('kutuk_' + id); give(T.id); give('ramuan'); coins(60); state.jp++; sfx('chest'); shake = .3; burst(x, .9, z + .3, 80, '#ffd46a', 4.6, { l: 1.2 }); ringAt(x, z + .4, 4, .8, '#ffd46a').soft = 1; banner(BARANG[T.id].n, 'Masuk ke tas, bersama 1 poin jurus'); save(); }); }], ['Nanti saja', 'Petinya tetap menunggu di sini.', () => {}]]);
 }
 // ---- every step, every picture ----------------------------------------------------------------------------------------------------------
-function bersihSiasat() { BAHAYA = []; LEDAK = []; habisUmpan(1); H.racun = 0; if (POLONG[state.area]) taburBom(); pasangPeti(); for (const [x, z, r] of A.kolam || []) BAHAYA.push({ k: 'racun', x, z, r, l: 1e9, t: 1, n: 0 }); }
+function bersihSiasat() { bersihPasukan(); BAHAYA = []; LEDAK = []; habisUmpan(1); H.racun = 0; if (POLONG[state.area]) taburBom(); pasangPeti(); for (const [x, z, r] of A.kolam || []) BAHAYA.push({ k: 'racun', x, z, r, l: 1e9, t: 1, n: 0 }); }
 function siasatStep(dt) {
+  pasukanStep(dt);
   bahayaStep(dt); bomStep(dt); for (const f of FOES) if (f.tanda) { if (f.dead) f.tanda = 0; else if ((f.tandaT -= dt) <= 0) f.tanda = 0; } for (const q of LEDAK) q.t -= dt; const L = LEDAK.filter(q => q.t <= 0); if (L.length) { LEDAK = LEDAK.filter(q => q.t > 0); L.forEach(letusTanda); }
   for (const f of FOES) if (f.panggil !== undefined && f.on && f.hp > 0 && !f.goyah) ibuPanggil(f, dt); if (UMPAN && (UMPAN.t -= dt) <= 0) habisUmpan(); if (BAHAYA.length && !FOES.some(f => f.on && f.hp > 0)) for (const b of BAHAYA) if (b.l < 99) b.l = Math.min(b.l, b.t + .5);
 }
@@ -133,9 +135,8 @@ const GENANG = []; function siasatDraw(t) {
   const T = PETAKA_[state.area]; if (T) { const o = !!state.f['kutuk_' + state.area]; T.R.visible = T.mata.visible = !o; T.lid.rotation.x = o ? -1.9 : 0; if (!o) { T.mata.scale.setScalar(1 + .18 * Math.sin(t * 3)); if (vr() < .05) { const [x, z] = TERKUTUK[state.area].at; burst(x + (vr() - .5) * 1.4, .3 + vr(), z + .4, 1, '#ff4a6a', .4, { g: -1.2, l: 1 }); } } }
   if (UMPAN) { UMPAN.fig.show('depan_diam' + (t / 2.4 * 8 | 0) % 8, UMPAN.x, 0, UMPAN.z, UMPAN.right < 0, 0, .72); UMPAN.fig.glow(.6 + .2 * Math.sin(t * 9), '#8fe6ff'); }
 }
-function siasatHud(u) { // claw marks over a marked foe, a leaf over the one that mends, a green rim for a shield
-  const garis = (x, y, n, m, c) => { const s = 9 * u; hx.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = x + (i - (n - 1) / 2) * s * 1.15; for (const [w, k] of [[5.5 * u, '#0b1418cc'], [2.6 * u, n >= m ? '#ffffff' : c]]) { hx.lineWidth = w; hx.strokeStyle = k; hx.beginPath(); hx.moveTo(a + s * .3, y - s); hx.lineTo(a - s * .3, y + s * .6); hx.stroke(); } } hx.lineCap = 'butt'; };
-  for (const f of FOES) { if (f.dead || f.in > 0 || !f.on || Math.abs(f.x - look.x) > 15) continue; const h = (f.elite ? 4.7 : KIND[f.k].h) + .35 + (f.y || 0), [x, y] = spot(f.x, h, f.z), up = KIND[f.k].boss ? 8 : 32 * u; if (f.tanda) garis(x, y - up, f.tanda, tandaMaks(), ksatria() ? '#ffa04a' : '#8ff3ff');
-    if (f.k === 'perawat') { const a = x, b = y - up - (f.tanda ? 20 * u : 2 * u), r = 7 * u; hx.fillStyle = '#0b1408cc'; hx.beginPath(); hx.arc(a, b, r + 3 * u, 0, 7); hx.fill(); hx.fillStyle = f.act === 'rawat' ? '#e8ffc0' : '#9af05a'; hx.fillRect(a - r * .75, b - r * .24, r * 1.5, r * .48); hx.fillRect(a - r * .24, b - r * .75, r * .48, r * 1.5); }
+function siasatHud(u) { // claw marks over a marked foe, a seed over whoever helps the others, a broken shield over the one that staggers, a rim for a shield
+  for (const f of FOES) { if (f.dead || f.in > 0 || !f.on || Math.abs(f.x - look.x) > 15) continue; const h = (f.elite ? 4.7 : KIND[f.k].h) + .35 + (f.y || 0), [x, y] = spot(f.x, h, f.z), up = KIND[f.k].boss ? 8 : 32 * u; if (f.tanda) for (let i = 0; i < f.tanda; i++) tandaGambar('tanda_cakar', x + (i - (f.tanda - 1) / 2) * 17 * u, y - up, (f.tanda >= tandaMaks() ? 25 + 3 * Math.sin(clock * 12) : 21) * u); if (f.goyah) tandaGambar('tanda_retak', x, y - up - (f.tanda ? 22 * u : 4 * u), 30 * u);
+    if (pembantu(f) && !f.goyah) tandaGambar('tanda_benih', x, y - up - (f.tanda ? 22 * u : 4 * u), (f.act === 'rawat' || f.act === 'lindung' || f.act === 'mantra' ? 28 + 4 * Math.sin(clock * 14) : 24) * u);
     if (f.perisai > 0) { const [, c] = spot(f.x, KIND[f.k].h * .5, f.z), R = Math.max(18, Math.abs(y - c) * .8); hx.lineWidth = 2.4 * u; hx.strokeStyle = `rgba(184,240,106,${.55 + .25 * Math.sin(clock * 6)})`; hx.beginPath(); hx.ellipse(x, c, R * .82, R, 0, 0, 7); hx.stroke(); hx.fillStyle = 'rgba(184,240,106,.1)'; hx.fill(); } }
 }

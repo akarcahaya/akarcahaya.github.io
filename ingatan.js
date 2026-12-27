@@ -27,7 +27,7 @@ function bebas(i, lines, x, z) { // one more goes home
   later(1.1, () => talk(lines, () => { if (ingat() > 2) state.jp++; gather_(); save(); banner(['Ingatan Bram pulang', 'Ingatan Nira pulang', 'Ingatan Laras pulang'][i], ingat() > 2 ? 'Tiga-tiganya bebas. Dengarkan celah di dinding utara' : `${ingat()} dari 3 ingatan bebas`); }));
 }
 // ---- Bram: the anvil ---------------------------------------------------------------------------------------------
-const DASAR_WAVE = [['belut', 'kelelawar', 'penempa'], ['hantu', 'penempa', 'puputan'], ['penempa', 'puputan', 'kelelawar', 'belut']];
+const DASAR_WAVE = [['belut', 'kelelawar', 'penempa'], ['hantu', 'penempa', 'puputan'], ['penempa', 'penabuh', 'anaktungku', 'belut']];
 function jagaLandas() {
   if (SERBU || ING || state.f.ing0) return; const [x, z] = A.landasan; laku('ambil', x); sfx('lonceng1'); lamp(x, 1.4, z + 1, '#ffc060', 24, 8, .8); burst(x, 1.1, z + .3, 40, '#ffe0a0', 3.4); APIJAGA = { api: 1, x, z: z + .9, t: 0, sabar: SABAR++, nama: 'Landasan Bram', kena: 'Landasannya diserang!', gagal: ['Dentingnya hilang', 'Sentuh lagi, dan jangan biarkan mereka mendekat'] };
   serbu('Jaga landasannya', x, z + 2.4, DASAR_WAVE, A.wild * tune.landas_kuat * (1 - .07 * Math.min(5, SABAR - 1)), () => { APIJAGA = null; SABAR = 0; bebas(0, [['', 'Landasan itu bersinar. Di belakangnya berdiri seorang tua yang lebar, dan di sampingnya seorang anak yang harus berjinjit.'], ['Suara', '"Pelan, Bram. Besi juga takut pada orang yang terburu-buru."'], ['', 'Anak itu memukul satu kali. Dentingnya jernih, dan keduanya tertawa sampai lupa memukul lagi.'], [LARAS_, 'Bram tidak tahu ini hilang. Ia hanya merasa ada satu bunyi yang kurang setiap kali bekerja.', 2]], x, z); });
