@@ -52,8 +52,8 @@ function tepis(f) { // the blow has met the blade
 function mulaiBerat() { if (!bayarSp(tune.sp_berat)) return begin('strike'); H.act = 'berat'; H.t = H.did = H.next = H.lepas = H.penuh = H.isi = 0; }
 function beratStep(dt, x, z) { // gives back the push on his feet
   const held = KEY.j || KEY.serang; if (!H.lepas) {
-    H.isi = Math.min(1, H.t / tune.berat_isi); H.last = clock; const f = aim(4.6 + tune.kb_jangkau); if (f) face(H, f.x - H.x, f.z - H.z); else face(H, x, z); if (H.isi >= 1 && !H.penuh) { H.penuh = 1; sfx('nyala'); lamp(H.x, 2, H.z + .5, AMBER, 26, 7, .35); burst(H.x + H.right * -.2, 2.4, H.z, 26, '#ffc060', 3, { g: -1 }); } if (vr() < dt * (14 + 46 * H.isi)) draw_in(H.x, .8, H.z, 1.5, 1, '#ff9a40');
-    if (!held && H.t < tune.berat_min) { H.act = null; begin('strike'); return [0, 0]; } if (!held || H.t > tune.berat_isi + tune.berat_tahan) { H.lepas = 1; H.t = H.did = 0; H.next = 0; H.tg = f; H.dir = ahead(f, 2.2); H.co = 2; H.arc = 0; sfx('swing3'); } return [0, 0]; // both feet planted
+    H.isi = Math.min(1, H.t / tune.berat_isi); H.last = clock; const f = aim(4.6 + tune.kb_jangkau); const q = f || batuLatih(); if (q) face(H, q.x - H.x, q.z - H.z); else face(H, x, z); if (H.isi >= 1 && !H.penuh) { H.penuh = 1; sfx('nyala'); lamp(H.x, 2, H.z + .5, AMBER, 26, 7, .35); burst(H.x + H.right * -.2, 2.4, H.z, 26, '#ffc060', 3, { g: -1 }); } if (vr() < dt * (14 + 46 * H.isi)) draw_in(H.x, .8, H.z, 1.5, 1, '#ff9a40');
+    if (!held && H.t < tune.berat_min) { H.act = null; begin('strike'); return [0, 0]; } if (!held || H.t > tune.berat_isi + tune.berat_tahan) { H.lepas = 1; H.t = H.did = 0; H.next = 0; H.tg = f; H.dir = ahead(f || batuLatih(), 2.2); H.co = 2; H.arc = 0; sfx('swing3'); } return [0, 0]; // both feet planted
   }
   const d = H.dir; if (!H.did && H.t > .1) { H.did = 1; H.arc = .001; pukulBerat(H.x + d.x * 1.25, H.z + d.z, H.isi); } if (H.t > .5) { H.act = null; if ((H.next || held) && scene === 'play') begin('strike'); } return H.t < .1 && (!H.tg || d.l > 1.4) ? [d.x * 9, d.z * 7] : [0, 0];
 }

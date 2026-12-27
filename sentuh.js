@@ -15,7 +15,7 @@ function parting(s, leaf) {
   s.vertexShader = `uniform vec4 uT[${REACH}];uniform float uS;uniform vec4 uF;\n` + s.vertexShader.replace('#include <project_vertex>', PART(leaf) + (leaf ? LIPAT + 'transformed*=1.-tb;' : '') + '\nvec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.xyz+=part;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;');
 }
 const mark = (x, z, r, w = 1, l = .9) => { MARK.push({ x, z, r, w, l, t: 0 }); if (MARK.length > 6) MARK.shift(); };
-function touching(dt) { DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d + 1.5, FILM && KAM.a.d < .9 ? KAM.k : DEPAN.value.w * .9 < .02 ? 0 : DEPAN.value.w * .9); // who is pressing on the green right now, and where it is still springing back
+function touching(dt) { bendaStep(dt); DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d + 1.5, FILM && KAM.a.d < .9 ? KAM.k : DEPAN.value.w * .9 < .02 ? 0 : DEPAN.value.w * .9); // who is pressing on the green right now, and where it is still springing back
   const T = TOUCH.value, R = tune.sibak; let n = 0; const add = (x, z, r, w) => { if (n < REACH) T[n++].set(x, z, r, w); };
   add(H.x, H.z + .06, R, Math.max(0, 1 - H.y * 1.4)); if (state.f.kiru) add(PET.x, PET.z + .05, R * [.55, .7, 1][stage()] * (KIRU.big || 1), 1);
   for (const f of FOES) if (!f.dead && !(f.in > 0) && Math.abs(f.x - look.x) < 11 && n < REACH - MARK.length) add(f.x, f.z + .05, R * KIND[f.k].wide * 1.15, Math.max(0, 1 - (f.y || 0)));
@@ -59,5 +59,5 @@ function feel(dt, went) {
   if (!went && H.run && v > 2 && bumped <= 0 && hardAt(H.x + H.vx * .06, H.z + H.vz * .06)) { bumped = .8; sfx('block'); HERO.kick(-Math.sign(H.vx) * 1.5, -.8); burst(H.x + Math.sign(H.vx) * .4, .6, H.z + .1, 5, '#cfc4a6', 1.6, { g: 6 }); }
 }
 function sweep() { // a cut goes through the green as well
-  const x = H.x + H.right * .9, z = H.z + (H.back ? -.3 : .2); mark(x, z, 1.35, 1, .8); let n = 0; for (const [u, v] of [[0, 0], [.5, .2], [-.4, -.2], [.4, -.4], [0, .5]]) n = Math.max(n, leafAt(x + u, z + v)); if (n > 1) { sfx('rustle'); burst(x, .9, z, tune.daun * 4, A.leafy || '#a9a04a', 2.6, { g: 3, l: 1.1 }); }
+  const x = H.x + H.right * .9, z = H.z + (H.back ? -.3 : .2); mark(x, z, 1.35, 1, .8); pukulBenda(x, z); let n = 0; for (const [u, v] of [[0, 0], [.5, .2], [-.4, -.2], [.4, -.4], [0, .5]]) n = Math.max(n, leafAt(x + u, z + v)); if (n > 1) { sfx('rustle'); burst(x, .9, z, tune.daun * 4, A.leafy || '#a9a04a', 2.6, { g: 3, l: 1.1 }); }
 }

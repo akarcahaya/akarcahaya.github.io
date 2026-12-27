@@ -76,7 +76,7 @@ function dirikanPeti(id, S, W) {
   const q = PETI[id]; if (!q) return; const g = new D3.Group(); g.position.set(q[0], 0, q[1]); S.add(g); const besi = new D3.MeshLambertMaterial({ color: '#5d6a78', emissive: '#10161c' }), emas = new D3.MeshLambertMaterial({ color: '#d9a24e', emissive: '#4a2c0a' });
   box(g, 0, .07, 0, 1.5, .14, .92, M_.stone); box(g, 0, .45, 0, 1.3, .62, .74, M_.wood); for (const x of [-.58, 0, .58]) box(g, x, .45, .005, .11, .65, .78, besi); box(g, 0, .74, 0, 1.36, .07, .8, besi);
   const t = new D3.Group(); t.position.set(0, .78, -.37); g.add(t); box(t, 0, .1, .37, 1.32, .2, .76, M_.wood); box(t, 0, .25, .37, 1.26, .12, .52, M_.wood); for (const x of [-.58, 0, .58]) { box(t, x, .11, .37, .11, .24, .8, besi); box(t, x, .27, .37, .11, .13, .56, besi); }
-  box(t, 0, .02, .77, .24, .26, .06, emas); const n = box(g, 0, .77, 0, 1.12, .05, .56, glowM('#8fe8ff', 1.4)); n.castShadow = false; n.visible = false; W.simpanan = [t, n, 0]; SOLID.push([q[0], q[1], .8, .5]);
+  box(t, 0, .02, .77, .24, .26, .06, emas); const n = box(g, 0, .77, 0, 1.12, .05, .56, glowM('#8fe8ff', 1.4)); n.castShadow = false; n.visible = false; W.simpanan = [t, n, 0]; SOLID.push([q[0], q[1], .8, .5]); bendaLepas(S, S.children.length - 1, SOLID.length - 1, [[q[0], q[1], .8, .52, .95]], 'peti');
 }
 function petiDraw(dt) { const P = WORLD.simpanan; if (!P) return; const to = scene === 'menu' && menu.tab === 'peti' ? 1 : 0; P[2] += (to - P[2]) * Math.min(1, dt * 7); if (P[2] < .004) P[2] = 0; P[0].rotation.x = -1.75 * P[2]; P[1].visible = P[2] > .05; }
 function bukaPeti() { laku('peti', PETI[state.area][0]); tutupAksi(); AKSI.lihat = null; sfx('chest'); state.kepeti = 0; kedai.open('peti'); }

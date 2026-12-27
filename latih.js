@@ -4,6 +4,7 @@
 'use strict';
 let LAT = null; const BATU_ = [[-4.2, 2.6], [4.4, 1.6], [0.6, 5.2]], NYALA_ = ['', 'Nyala pertama: Berat', 'Nyala kedua: Tepis', 'Nyala ketiga: Bara'];
 const balikJob = () => { LAT = null; if (ksatria() && !state.f.jobbara) gantiJob('paladin'); }; // whoever leaves halfway is a Paladin again
+const batuLatih = () => LAT && LAT.s === 1 ? LAT.L.filter(q => !q.off && Math.hypot(q.x - H.x, q.z - H.z) < 3.6).sort((a, b) => Math.hypot(a.x - H.x, a.z - H.z) - Math.hypot(b.x - H.x, b.z - H.z))[0] : null; // the heavy blow turns to the nearest stone by itself
 const latihTuju = () => LAT.s === 1 ? `Pecahkan batu dengan tebasan berat (${LAT.n}/3)` : LAT.s === 2 ? `Tepis bola api Baraya (${LAT.n}/3)` : LAT.naik ? 'Sekarang lepaskan dengan tebasan berat' : 'Serang terus sampai Bara menyala, lalu lepaskan';
 function mulaiLatih() {
   const s = Math.max(1, state.latih || 0), go = () => { gantiJob('bara'); H.hp = maxHp(); H.bara = 0; finish('kbamarah'); shake = .3; sfx('aum_tua'); later(1, () => latihTahap(s)); };

@@ -4,6 +4,7 @@
 'use strict';
 let LAT = null; const BATU_ = [[-4.2, 2.6], [4.4, 1.6], [0.6, 5.2]], NYALA_ = ['', 'First flame: Heavy', 'Second flame: Parry', 'Third flame: Ember'];
 const balikJob = () => { LAT = null; if (ksatria() && !state.f.jobbara) gantiJob('paladin'); }; // whoever leaves halfway is a Paladin again
+const batuLatih = () => LAT && LAT.s === 1 ? LAT.L.filter(q => !q.off && Math.hypot(q.x - H.x, q.z - H.z) < 3.6).sort((a, b) => Math.hypot(a.x - H.x, a.z - H.z) - Math.hypot(b.x - H.x, b.z - H.z))[0] : null; // the heavy blow turns to the nearest stone by itself
 const latihTuju = () => LAT.s === 1 ? `Break stones with a heavy slash (${LAT.n}/3)` : LAT.s === 2 ? `Parry Baraya's fireballs (${LAT.n}/3)` : LAT.naik ? 'Now release it with a heavy slash' : 'Keep attacking until you are Blazing, then release it';
 function mulaiLatih() {
   const s = Math.max(1, state.latih || 0), go = () => { gantiJob('bara'); H.hp = maxHp(); H.bara = 0; finish('kbamarah'); shake = .3; sfx('aum_tua'); later(1, () => latihTahap(s)); };
