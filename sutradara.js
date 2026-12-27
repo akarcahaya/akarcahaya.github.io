@@ -8,9 +8,9 @@ const kameraKe = (x, y, z, d, v = 2, s = 1) => { Object.assign(KAM.a, { x, y, z,
 const redam = (v, s = .4) => { if (audio && audio.bus) { const g = audio.bus.lagu.gain, t = audio.ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(v, t, s); } }; // the music steps back
 const bobot = () => KAM.k * KAM.k * (3 - 2 * KAM.k), alih = (a, b) => a + (b - a) * bobot();
 function kameraFilm(dt, J, wide) { // after the camera of the game has been placed
-  kameraFilm.J = J; bicara(dt);   KAM.k = KAM.to > KAM.k ? Math.min(1, KAM.k + dt / (KAM.obrol ? tune.bicara_masuk : tune.film_masuk)) : Math.max(0, KAM.k - dt / (KAM.obrol ? tune.bicara_keluar * (state.fight || state.bossOn ? .5 : 1) : tune.film_keluar)); if (!KAM.k) return;
+  kameraFilm.J = J; bicara(dt); /* it stops where it was going: a camera that has arrived must not step back again, or every talk trembles */ KAM.k = KAM.to > KAM.k ? Math.min(KAM.to, KAM.k + dt / (KAM.obrol ? tune.bicara_masuk : tune.film_masuk)) : Math.max(KAM.to, KAM.k - dt / (KAM.obrol ? tune.bicara_keluar * (state.fight || state.bossOn ? .5 : 1) : tune.film_keluar)); if (!KAM.k) return;
   const q = 1 - Math.exp(-dt * KAM.v); for (const n of ['x', 'y', 'z', 'd', 's']) KAM[n] += (KAM.a[n] - KAM[n]) * q;
-  const P = CAM.position, d = KAM.d * J, sh = shake * tune.shake * (1 - bobot() + KAM.d); P.set(alih(look.x, KAM.x), alih(OFF.y * J, KAM.y + OFF.y * d * KAM.s), alih(look.z + OFF.z * J, KAM.z + OFF.z * d)); P.x += (vr() - .5) * sh * 2; P.y += (vr() - .5) * sh * 2; CAM.lookAt(alih(look.x, KAM.x), alih(.5, KAM.y), alih(look.z + (wide ? 0 : 1.3), KAM.z));
+  const P = CAM.position, d = KAM.d * J, sh = shake * tune.shake * (1 - bobot() + KAM.d) * (scene === 'talk' ? tune.bicara_getar : 1); P.set(alih(look.x, KAM.x), alih(OFF.y * J, KAM.y + OFF.y * d * KAM.s), alih(look.z + OFF.z * J, KAM.z + OFF.z * d)); P.x += (vr() - .5) * sh * 2; P.y += (vr() - .5) * sh * 2; CAM.lookAt(alih(look.x, KAM.x), alih(.5, KAM.y), alih(look.z + (wide ? 0 : 1.3), KAM.z));
 }
 // ---- every talk: the camera comes to the one who speaks -------------------------------------------------------------
 let TEMU = null, CAKAP = null; // the place he used last; the line the camera is looking at
