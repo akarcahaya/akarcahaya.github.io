@@ -137,6 +137,9 @@ window.CONFIG = {
   dingin_api: v_(8, 1, 60, 0.5), dingin_nyala: v_(46, 5, 300, 1), dingin_es: v_(3.6, 0.5, 20, 0.1),
   kalungtunas_regen: v_(2.2, 0, 20, 0.1), kalungtunas_def: v_(12, 0, 200, 1), kipasdaun_wait: v_(0.86, 0.2, 1, 0.01), kipasdaun_mpt: v_(6, 0, 40, 0.5), syalangin_speed: v_(0.14, 0, 0.6, 0.01), syalangin_dodge: v_(0.82, 0.2, 1, 0.01), zmusim_def: v_(118, 0, 300, 1), zmusim_mpt: v_(8, 0, 40, 0.5), zmusim_regen: v_(1.6, 0, 20, 0.1),
   // The open lands (coba.html): one world unit is 30 of the pixels above
+  // balance (goyah.js): how much a big one can take before he staggers, what shakes him, how long he stands open; the kept button, the roll at the last moment
+  tahan_bos: v_(115, 20, 400, 5), tahan_elite: v_(70, 20, 400, 5), tahan_besar: v_(38, 10, 200, 2), tahan_kebal: v_(0.2, 0, 1, 0.05), tahan_pukul: v_(4.6, 0.5, 20, 0.2), tahan_tepat: v_(28, 0, 100, 1), tahan_elak: v_(15, 0, 100, 1), tahan_sabar: v_(3.5, 0, 15, 0.5), tahan_turun: v_(5, 0, 40, 1), goyah_lama: v_(3.2, 0.5, 8, 0.1), goyah_sp: v_(30, 0, 100, 1),
+  boss_napas: v_(1, 0.2, 4, 0.1), napas_power: v_(1.2, 1, 3, 0.05), boss_limbung: v_(1.1, 0.2, 3, 0.1), antre: v_(0.24, 0, 0.6, 0.02), elak_waktu: v_(0.2, 0.05, 0.5, 0.01), elak_sp: v_(26, 0, 100, 1), hit_stop3: v_(1.5, 1, 4, 0.1),
   mother_warn: v_(0.85, 0.2, 3, 0.05), king_warn: v_(0.7, 0.2, 3, 0.05), mother_speed: v_(34, 5, 120, 1), boss_tired: v_(2.4, 0.5, 6, 0.1), tired_power: v_(1.5, 1, 4, 0.1),
   swing_reach: v_(2.15, 1, 5, 0.05), teen_at: v_(40, 1, 200, 1), adult_at: v_(150, 2, 600, 1), notice: v_(5.6, 1, 14, .2), leash: v_(11, 4, 30, .5), orb_heal: v_(3, 0, 30, 1), hit_stop: v_(0.055, 0, 0.2, 0.005),
 };

@@ -43,7 +43,7 @@ function larasStep(f, dt, d, dx, dz, l, dmg) {
   const hard = f.hp < f.max * .5, warn = tune.laras_warn * (hard ? .82 : 1), look_ = () => { if (Math.abs(dx) > .3) f.right = dx > 0 ? 1 : -1; }; f.t += dt; if (d < .95 && !f.y) slide(H, dx / l * 3 * dt, dz / l * 3 * dt);
   if (hard && !f.mad) { f.mad = 1; sfx('skill'); shake = .25; banner('Lentera Laras menyala biru!', 'Gerakannya makin cepat'); burst(f.x, 1.6, f.z, 60, BEKU, 5, { l: 1, g: -1 }); }
   if (!f.act) { look_(); if (scene !== 'play') return; if (f.wait > 0) { const v = tune.laras_speed * PX; if (d > 3.4) { const q = arah(f, H.x, H.z, v, dt, 0); slide(f, q[0] * v * dt, q[1] * v * dt); f.moving = 1; } else if (d < 2) { slide(f, -dx / l * v * .8 * dt, -dz / l * v * .8 * dt); f.moving = 1; } else { const s = (f.n || 0) % 2 ? 1 : -1; slide(f, -dz / l * s * v * .5 * dt, dx / l * s * v * .5 * dt); f.moving = 1; } f.ph += dt * 5; return; }
-    f.n = (f.n || 0) + 1; f.t = f.did = 0; if (f.n % 5 === 0) { f.act = 'daze'; f.dz = tune.boss_tired; f.wait = .5; say(f.x, KIND.laras.h, f.z, 'Lelah!', '#a8f0a0', 1); return; }
+    f.n = (f.n || 0) + 1; f.t = f.did = 0; if (f.n % 5 === 0) { f.act = 'daze'; f.dz = tune.boss_napas; f.wait = .3; return; }
     f.mv = [0, 1, 2, 0][(f.n - 1 - (f.n / 5 | 0)) % 4]; if (f.mv === 1 && d > 3.2) f.mv = 0; if (f.mv === 0 && d > 6) f.mv = 2; f.act = 'warn'; f.kali = 0; f.sx = H.x; f.sz = H.z; if (f.mv === 1) f.ring = ringAt(f.x, f.z, 2.7, warn, BEKU); if (f.mv === 2) f.ring = ringAt(f.sx, f.sz, 2.2, warn + .5, BEKU); return; }
   if (f.act === 'warn') { if (f.mv === 0) look_(); if (f.t < warn) return; f.act = 'go'; f.t = 0; f.did = 0; f.fx = f.x; f.fz = f.z; f.ax = dx / l; f.az = dz / l; sfx(f.mv === 1 ? 'heavy' : 'swing'); return; }
   let end = .7;

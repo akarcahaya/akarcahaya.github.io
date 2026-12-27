@@ -40,7 +40,7 @@ const layar = (() => {
   function start() { watch(); for (const n of ['resize', 'orientationchange']) addEventListener(n, resize); if (window.visualViewport) visualViewport.addEventListener('resize', resize); }
   // The camera: normal, or far to see more of the land. The choice outlives the journey
   const KEEP = 'akar-cahaya-kamera'; let far = false, now = 0; try { far = localStorage.getItem(KEEP) === 'jauh'; } catch (e) { /* no storage */ }
-  const sign = () => { $('km').classList.toggle('jauh', far); $('km').lastChild.textContent = far ? 'Jauh' : 'Normal'; $('km').setAttribute('aria-label', `Kamera ${far ? 'jauh' : 'normal'}, sentuh untuk mengganti`); };
+  const sign = () => { $('km').classList.toggle('jauh', far); $('km').setAttribute('aria-label', `Kamera ${far ? 'jauh' : 'normal'}, sentuh untuk mengganti`); };
   function kamera() { far = !far; try { localStorage.setItem(KEEP, far ? 'jauh' : 'normal'); } catch (e) { /* no storage */ } sign(); sfx('ui'); }
   const jarak = dt => { const to = far ? tune.kamera_jauh : 1; now = now && dt ? now + (to - now) * (1 - Math.exp(-dt * 6)) : to; return now; }; $('km').onclick = kamera; sign();
   return { titik, kotak, get miring() { return miring; }, kamera, jarak, get jauh() { return far; }, measure, start, can, on, ikon, full, begin };

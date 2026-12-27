@@ -35,7 +35,7 @@ function gerhanaStep(f, dt, d, dx, dz, l, dmg) {
   const hard = f.hp < f.max * .5, warn = tune.gerhana_warn * (hard ? .8 : 1), RED = '#ff6a3a'; f.t += dt; if (d < 1.45 && !f.y) slide(H, dx / l * 3.4 * dt, dz / l * 3.4 * dt);
   if (hard && !f.mad) { f.mad = 1; sfx('aum_gerhana'); shake = .4; banner(`${KING_} menelan cahaya!`); burst(f.x, 1.8, f.z, 90, '#ffd24a', 6, { l: 1, g: -1 }); }
   if (!f.act) { if (Math.abs(dx) > .4) f.right = dx > 0 ? 1 : -1; if (scene !== 'play') return; if (f.wait > 0) { if (d > 2.6) { const v = tune.gerhana_speed * PX, o = f.ph | 0, q = arah(f, H.x, H.z, v, dt, 0); slide(f, q[0] * v * dt, q[1] * v * dt); f.moving = 1; f.ph += dt * 4; if ((f.ph | 0) !== o && (f.ph | 0) % 2 === 0) { shake = Math.max(shake, .05); burst(f.x, .1, f.z, 3, '#a8804a', 1.2, { g: 3 }); } } return; }
-    f.n = (f.n || 0) + 1; f.t = f.did = f.two = 0; if (f.n % 5 === 0) { f.act = 'daze'; f.dz = tune.boss_tired * 1.15; f.wait = .5; say(f.x, KIND.gerhana.h, f.z, 'Lelah!', '#a8f0a0', 1); return; }
+    f.n = (f.n || 0) + 1; f.t = f.did = f.two = 0; if (f.n % 5 === 0) { f.act = 'daze'; f.dz = tune.boss_napas; f.wait = .3; return; }
     f.mv = [0, 1, 3, 2][(f.n - 1 - (f.n / 5 | 0)) % 4]; if (!f.mv && d > 4.2) f.mv = 1; f.act = 'warn'; f.sx = H.x; f.sz = H.z; const c = dx / l, s = dz / l;
     if (!f.mv) { const m = Math.min(l, 2.3); f.sx = f.x + c * m; f.sz = f.z + s * m; f.ring = ringAt(f.sx, f.sz, 2.1, warn, RED); }
     if (f.mv === 1) f.ring = ringAt(f.sx, f.sz, 2.5, warn + .6, RED);
