@@ -1,5 +1,5 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Going from one land to the next: the screen dims while the place is built, then the place itself is seen, live, with the Paladin and Kiru running along a root of light.
+// Going from one land to the next: the last sight of the old place stays on the screen while the new one is built, then melts into it, never through the dark. The place is seen, live, with the Paladin and Kiru running along a root of light.
 'use strict';
 const TO_ = { padang: 'adegan0', hutan: 'tempat_hutan', rawa: 'tempat_rawa', puncak: 'pohon_jurus', tebing: 'adegan10', kawah: 'adegan11', kota: 'adegan12', dasar: 'adegan13', telaga: 'adegan13', tepihutan: 'sela_tepihutan', akarbasah: 'sela_akarbasah', lerengkering: 'sela_lerengkering', celahangus: 'sela_celahangus', jalantempa: 'sela_jalantempa', tanggaturun: 'sela_tanggaturun' };
 const TIPS = [
@@ -30,15 +30,18 @@ function strip(c, img, B, names, W, T, key) {
   if (strip_[c.id] === key) return; strip_[c.id] = key; c.width = W * names.length; c.height = T; const q = c.getContext('2d');
   names.forEach((n, i) => { const [x, y, w, h, px, py] = B[n]; (typeof img === 'function' ? img : (g, ...a) => g.drawImage(img, ...a))(q, x, y, w, h, Math.round(W * (i + .5) - px), T - 6 - py, w, h); });
 }
+function potret_() { // the screen as it is now, held still: a phone needs a moment to build a land, and a black screen in between blinks
+  const c = $('fi'), g = $('c'); if (scene === 'title' || !A) { c.width = 1; c.height = 1; return; } const n = Math.min(1, 900 / g.width); c.width = Math.round(g.width * n); c.height = Math.round(g.height * n); draw(TIME.value, 0); c.getContext('2d').drawImage(g, 0, 0, c.width, c.height);
+}
 function curtain(id) { // hang the picture and set the two runners off
   const s = stage(); $('fn').textContent = LANDS[id].name; $('fn').append(Object.assign(document.createElement('small'), { textContent: `Monster level ${tingkat('', 0, id)}` })); $('ft').textContent = LANDS[id].sela ? LANDS[id].sub : TIPS[state.tip = ((state.tip ?? -1) + 1) % TIPS.length]; // the short roads are crossed too fast to read a tip
-  strip($('fp'), pakaian, SH[badan()].b, [...Array(12)].map((_, i) => 'depan_lari' + i), 210, 206, dressed);
+  potret_(); strip($('fp'), pakaian, SH[badan()].b, [...Array(12)].map((_, i) => 'depan_lari' + i), 210, 206, dressed);
   strip($('fk'), lembar().im, lembar().b, larinya(), 210, 206, s + (state.w || '')); $('fk').parentNode.hidden = !state.f.kiru;
   const f = $('f'); f.classList.toggle('kiri', H.right < 0); f.classList.remove('on', 'jalan', 'tampak'); void f.offsetWidth; f.classList.add('on', 'jalan'); document.body.classList.add('pindah'); f.setAttribute('aria-hidden', 'false');
 }
 async function travel(id, x, z) {
   if (STILL) return enter(id, x, z); scene = 'fade'; joy.x = joy.y = joy.far = 0; const lama = LANDS[id].sela ? tune.jalan_sela : A && A.sela ? tune.jalan_lama * .75 : tune.jalan_lama; curtain(id); const t = performance.now(); await wait_(420);
-  enter(id, x, z); sorot(); await gambar_(3); $('f').classList.add('tampak'); await wait_(180); KAM.a.x = H.x; KAM.a.z = H.z; KAM.a.d = 1; // the first frames are drawn in the dark: they are the slow ones
+  enter(id, x, z); sorot(); await gambar_(3); $('f').classList.add('tampak'); await wait_(180); KAM.a.x = H.x; KAM.a.z = H.z; KAM.a.d = 1; // the first pictures of a land are the slow ones: they are drawn behind the old sight
   await wait_(Math.max(LANDS[id].sela ? 700 : 1500, lama * 1000 - (performance.now() - t))); KAM.to = 0; document.body.classList.remove('pindah');
   $('f').classList.remove('on'); $('f').setAttribute('aria-hidden', 'true'); scene = 'play';
 }

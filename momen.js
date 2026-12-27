@@ -14,11 +14,11 @@ Object.assign(SFX, {
 });
 // ---- the two halves close: the heart is whole again -----------------------------------------------------------------
 function momenMenyatu(usai) {
-  const X = 1.7, Y = 1.85, Z = -3.2, R = WORLD.relic, dua = R.clone(); dua.userData.live = 1; dua.matrixAutoUpdate = true; SC.add(dua); let a = 0, r = .95, w = .7, utuh = 0, naik = 0, besar = 1; const biru = R.material.color.clone(), emas = lin('#ffdf8a').multiplyScalar(2.4);
+  const X = 1.7, Y = 1.85, Z = -3.2, R = WORLD.relic, dua = papanBenda('half2', .95, { halo: '#6fe9ff', k: 1.25 }); SC.add(dua); let a = 0, r = .95, w = .7, utuh = 0, naik = 0, besar = 1; const biru = R.material.color.clone(), emas = lin('#ffeec4').multiplyScalar(2.2);
   const alir = (x, y, z, n, c = '#ffe9a0') => burst(x, y, z, n, c, .5, { g: -.6, l: .9, s: 4 });
   const gambar = (t, dt) => {
     a += w * dt; const p = landai(naik), q = utuh ? 0 : r; R.position.set(X - Math.cos(a) * q * p, 1.62 + (Y - 1.62) * p + Math.sin(a * 2) * .06 * p, Z - Math.sin(a) * q * .55 * p);
-    if (utuh) { besar += (1.5 - besar) * Math.min(1, dt * 5); const b = besar * (1 + .5 * Math.exp(-utuh * 5) * Math.cos(utuh * 22)); utuh += dt; R.scale.set(b, b * 1.6, b); dua.visible = false; R.material.color.copy(emas).lerp(biru, ruas(utuh, 5, 12)); R.rotation.y = utuh * 1.6; return; }
+    R.ganti(utuh ? 'fused' : 'half1'); if (utuh) { besar += (1.5 - besar) * Math.min(1, dt * 5); const b = besar * (1 + .5 * Math.exp(-utuh * 5) * Math.cos(utuh * 22)); utuh += dt; R.scale.set(b, b * 1.6, b); dua.visible = false; R.material.color.copy(emas).lerp(biru, ruas(utuh, 5, 12)); R.rotation.y = utuh * 1.6; return; }
     R.scale.set(1, 1.6, .5); R.rotation.y = -a; dua.visible = naik > 0; const T = [X + Math.cos(a) * q, Y + Math.sin(a * 2 + 3) * .06, Z + Math.sin(a) * q * .55], S_ = [H.x + .3, 1.15, H.z + .25]; dua.scale.set(1, 1.6, .5); dua.rotation.y = -a; dua.position.set(S_[0] + (T[0] - S_[0]) * p, S_[1] + (T[1] - S_[1]) * p + Math.sin(p * Math.PI) * .55, S_[2] + (T[2] - S_[2]) * p);
     if (dt && naik > 0 && vr() < dt * 30) alir(dua.position.x, dua.position.y, dua.position.z, 1, '#8ff3ff'); if (dt && naik > .9 && vr() < dt * 30) alir(R.position.x, R.position.y, R.position.z, 1);
   };

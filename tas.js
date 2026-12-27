@@ -33,7 +33,7 @@ const count = id => state.bag[id] || 0;
 const muatan = id => id === 'ramuanbiru' ? tune.rb_maks : 99;
 function give(id, n = 1) { state.bag[id] = Math.max(count(id), Math.min(muatan(id), count(id) + n)); save(); }
 function useItem(id) { const b = BARANG[id]; if (!count(id) || b.k !== 'pakai' || scene === 'over') return ''; const no = b.use(); if (no) return no; state.bag[id]--; save(); return ''; }
-function quick() { if (UJI || scene !== 'play' || H.act === 'down') return; const no = count('ramuan') ? useItem('ramuan') : 'Ramuan habis'; if (no) say(H.x, 2.7, H.z, no, '#ffd9c0'); else { laku('minum'); biasa('embun', 14); } }
+function quick() { if (UJI || scene !== 'play' || H.act === 'down') return; const no = count('ramuan') ? useItem('ramuan') : 'Ramuan habis'; if (no) say(H.x, 2.7, H.z, no, '#ffd9c0'); else { laku('minum'); biasa('embun', 14); tergoda(); } }
 function equip(id) { const s = BARANG[id].k; if (!SLOT[s] || !count(id) || !pantas(id)) return; state.gear[s] = s === 'aksesori' && state.gear[s] === id ? null : id; H.hp = Math.min(H.hp, maxHp()); dress(); save(); sfx('perfect'); }
 const LOOT = [['ramuan', .15], ['roti', .45], ['embun', .7], ['sari', 1]];
 function loot(f) { const K = KIND[f.k]; if (K.boss) { give('ramuan'); give('ramuanbiru'); state.jp++; const id = { mother: 'pedangembun', king: 'pedangbara', gerhana: 'pedanggerhana', ngengat: 'pedangabu' }[f.k]; if (!id) return; give(id); later(2.5, () => { banner(BARANG[id].n, 'Masuk ke tas, bersama 1 poin jurus'); sfx('perfect'); }); return; } if (rng() > tune.drop_chance * (K.big ? 2 : 1)) return; const r = rng(); DROP.push({ item: LOOT.find(q => r < q[1])[0], x: f.x, z: f.z, y: .9, vx: (rng() - .5) * 2, vz: rng(), vy: 3.6, t: 0 }); }

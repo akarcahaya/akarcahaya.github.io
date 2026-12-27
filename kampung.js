@@ -14,7 +14,7 @@ function buildKampung(S) {
   V.rumah = S.children.slice(awal).filter(o => o.visible && !o.isLight); // what people built here; the opening tells of a time before them
   // the cage that held the smith, and the nail that broke the king's door
   V.cage = kurungan(S, CAGE[0], CAGE[1]);
-  V.nail = put(S, new D3.ConeGeometry(.16, 1.3, 6), glowM('#9fe8ff', 1.6), 0); V.nail.position.set(23.5, 1.25, 5.3); V.nail.rotation.z = 1.9; V.nail.userData.live = 1;
+  V.nail = papanBenda('paku', 1.35, { halo: '#7fdcff', balik: 1, miring: .5 }); V.nail.position.set(23.5, 1.25, 5.3); S.add(V.nail);
   return V;
 }
 const BARA_ = [lin('#1d1112'), lin('#ff8a2e').multiplyScalar(1.9)], KUAH_ = [lin('#1a2b27'), lin('#3fae74').multiplyScalar(.5)];

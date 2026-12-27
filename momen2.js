@@ -26,7 +26,7 @@ function momenNgengat(usai) {
 }
 // ---- sixty years late --------------------------------------------------------------------------------------------------
 function momenPulang(usai) {
-  const K = PEOPLE.find(q => q.k === 'kakek'), X = K.x, Z = Math.max(K.z + 1.6, 5.2), P = [pemain(), pemain(), pemain()], T = new D3.Group(), tiang = new D3.Mesh(new D3.CylinderGeometry(.028, .034, 2.5, 6), new D3.MeshStandardMaterial({ color: lin('#6b4426') })), mata = new D3.Mesh(new D3.ConeGeometry(.075, .42, 5), new D3.MeshStandardMaterial({ color: lin('#c8d4dc') })); mata.position.y = 1.42; T.add(tiang, mata); T.rotation.z = -Math.PI / 2 + .1; T.visible = false; T.userData.live = 1; SC.add(T);
+  const K = PEOPLE.find(q => q.k === 'kakek'), X = K.x, Z = Math.max(K.z + 1.6, 5.2), P = [pemain(), pemain(), pemain()], T = new D3.Group(), tiang = new D3.Mesh(new D3.CylinderGeometry(.028, .034, 2.5, 6), new D3.MeshStandardMaterial({ color: lin('#6b4426') })), mata = new D3.Mesh(bilahG(.5, .085, .03), new D3.MeshStandardMaterial({ color: lin('#c8d4dc') })); mata.position.y = 1.42; T.add(tiang, mata); T.rotation.z = -Math.PI / 2 + .1; T.visible = false; T.userData.live = 1; SC.add(T);
   let kek = 'temu5', kak = 'temu0', dua = '', lx = X - 4.3, jauh = 0; const jalan = melangkah(X - 1.7, Z + .15, .7), sisih = () => melangkah(X - 2.4, Z - 1.35, 1.1); let geser = null;
   const gambar = (t, dt) => {
     if (dua) { P[0].hide(); P[1].hide(); P[2].show(dua, X - .55, 0, Z - jauh, 0, 0, dua === 'temu11' ? 1 : 1.15); P[2].glow(.05, '#ffe2b0'); } else { P[2].hide(); P[0].show(kek, X, 0, Z, true, 0, .6); P[1].show(kak, lx, 0, Z + .05, 0, 0, .72); P[0].glow(0); P[1].glow(0); }

@@ -10,9 +10,9 @@ const THINGS = {
 const openWay = e => e.to && (!e.when || e.when());
 const shows = id => { const f = state.f; if (f[id]) return false; if (id.startsWith('serpih')) return f.laras2; if (id.startsWith('mata')) return f.janji_ && !f.janji; return id.startsWith('kaca') ? f.tempa1 && !f.lentera : id === 'palu' ? f.palu0 : f.jamur_; };
 function setThings(S) { // meshes for the things, each on the nearest place where one can stand
-  const glass = glowM('#8ff2ff', 1.2), emas_ = new D3.MeshLambertMaterial({ color: '#ffd08a', emissive: '#d06a14', emissiveIntensity: 1.1, flatShading: true }), biru_ = new D3.MeshLambertMaterial({ color: '#9fc6ff', emissive: '#2f66e0', emissiveIntensity: 1.2, flatShading: true }), can = ground(), iron = new D3.MeshLambertMaterial({ color: '#8c9aa2' }); if (WORLD.jerat) S.add(WORLD.jerat); return (THINGS[state.area] || []).map(([id, x, z]) => {
-    const [a, b] = near_(x, z, .5, can), g = new D3.Group(); g.position.set(a, 0, b); const m = (o, c, u, v, w, s = 1) => { const q = new D3.Mesh(o, c); q.position.set(u, v, w); q.scale.setScalar(s); q.castShadow = true; g.add(q); return q; };
-    if (id[0] === 'm') { const q = m(new D3.ConeGeometry(.2, 1.25, 4), biru_, 0, .6, 0); q.scale.z = .4; q.rotation.z = .42 + x % 1; const w = m(new D3.ConeGeometry(.13, .5, 4), biru_, .34, .2, .12); w.scale.z = .4; w.rotation.z = -1; } else if (id[0] === 'k' || id[0] === 's') { for (const [u, w, s, r] of [[0, 0, .34, 0], [.26, .1, .2, .5], [-.24, .06, .24, -.4]]) { const q = m(new D3.OctahedronGeometry(1), id[0] === 's' ? emas_ : glass, u, s * 1.7, w, s); q.scale.y = s * 2; q.rotation.z = -r; } } else if (id === 'palu') { m(new D3.CylinderGeometry(.06, .06, 1.1, 6), M_.wood, 0, .5, 0).rotation.z = .5; m(new D3.BoxGeometry(.6, .34, .34), iron, .28, .14, .02).rotation.z = .5; } else { caps(); g.userData.fig = 1; for (const [u, v, h] of [[0, 0, .82], [.34, .12, .5], [-.3, .16, .42], [.12, .3, .28]]) shroom(g, u, v, h, 0); }
+  const jalan = ground(), can = (x, z) => jalan(x, z) && !SOLID.some(q => Math.abs(q[0] - x) < .75 && q[1] > z - .1 && q[1] < z + 1.9); /* reachable, and nothing stands between it and the eye */ if (WORLD.jerat) S.add(WORLD.jerat); return (THINGS[state.area] || []).map(([id, x, z]) => {
+    const [a, b] = near_(x, z, .5, can), g = new D3.Group(); g.position.set(a, 0, b);
+    if (!rupaBenda(id, g)) { caps(); g.userData.fig = 1; for (const [u, v, h] of [[0, 0, .82], [.34, .12, .5], [-.3, .16, .42], [.12, .3, .28]]) shroom(g, u, v, h, 0); }
     S.add(g); return { id, x: a, z: b, g };
   });
 }
@@ -33,17 +33,22 @@ function folkStep(dt) {
 }
 function folkDraw(t) {
   const f = state.f; for (const p of PEOPLE) { if (FILM && FILM.sembunyi && FILM.sembunyi.includes(p.k) || Math.abs(p.x - look.x) > 16 || ((SERBU || PALU) && ROAM[p.k]) || PALU && 'nirasura'.includes(p.k)) { p.fig.hide(); continue; } const [pose, y, lean] = folkPose(p, t); p.fig.move(lean || 0, 0, 0); p.fig.show(pose, p.x, y || 0, p.z, p.right < 0, 0, p.k === 'bram' ? .66 : p.k === 'anak' || p.k === 'tala' ? .4 : p.k === 'laras' ? .72 : p.k === 'cerek' ? .6 : WARGAS[p.k] ? WARGAS[p.k].k : .52); p.fig.glow(0); if (WARGAS[p.k]) ronaSenja(p); minggir(p); }
-  for (const q of WORLD.things || []) { q.g.visible = !!shows(q.id); if (q.g.visible && !q.g.userData.fig) q.g.rotation.y = Math.sin(t * .8 + q.x) * .3; } const V = WORLD.kampung; if (V) kampungDraw(V, t);
+  for (const q of WORLD.things || []) { q.g.visible = !!shows(q.id); if (q.g.visible) bendaDraw(q, t); } const V = WORLD.kampung; if (V) kampungDraw(V, t);
   if (WORLD.bells) for (const [i, b] of WORLD.bells.entries()) { b.t += 1 / 60; const on = f.benih || SONG_.includes(i); b.g.swing(Math.sin(b.t * 7) * .42 * Math.exp(-b.t * .9)); b.g.glow((on ? .3 : 0) + Math.exp(-b.t * 2) * 1.2); b.l.intensity = (on ? 7 : 0) + Math.exp(-b.t * 2) * 22; } if (WORLD.jerat) WORLD.jerat.visible = !f.sura;
 }
 // ---- waves of foes -----------------------------------------------------------------------------------
 function serbu(n, x, z, waves, pow, then, dark = 0) { SERBU = { n, x, z, waves, pow, then, dark, i: -1, t: 1.1 }; sfx('roar'); }
-function putFoe(k, x, z, pow, o = {}) { let a = x, b = z; for (let i = 0; i < 40; i++) { const g = rng() * 6.283, r = 4.6 + rng() * 2.6; a = x + Math.cos(g) * r; b = z + Math.sin(g) * r * .8; if (free3(a, b) && Math.hypot(a - H.x, b - H.z) > 2.6) break; } const f = spawn(k, { x: a, z: b, pow, near: .4 }, -1, 0); Object.assign(f, { on: 1, wave: 1, in: .9, wait: 1 + rng() * .9, late: 0 }, o); if (o.dark) f.fig.m.color.set('#5b4f96'); burst(f.x, .6, f.z, 18, o.dark ? '#8a6cff' : '#c8a070', 3); return f; }
+const dekatBebas = (x, z) => { for (let r = .4; r < 9; r += .5) for (let i = 0; i < 12; i++) { const g = i / 12 * 6.283 + r, a = x + Math.cos(g) * r, b = z + Math.sin(g) * r * .8; if (free3(a, b)) return [a, b]; } return [x, z]; }, diLuar = f => !!(A.shut && A.shut(f.x, f.z)) || Math.abs(f.x) > A.w - .3 || f.z > frontZ(f.x) || f.z < backZ(f.x) + .3;
+function kejar_(f, dt) { // nobody who was called to a fight may watch it from outside
+  const d = dist(f, H); f.late = d > 6.5 && !f.act ? (f.late || 0) + dt : 0; f.luar = diLuar(f) ? (f.luar || 0) + dt : 0; if (!(d > 14 || f.late > 5 || f.idle > 7 || f.luar > .8)) return; f.idle = 0;
+  for (let i = 0; i < 24; i++) { const g = rng() * 6.283, x = H.x + Math.cos(g) * 5, z = H.z + Math.sin(g) * 4; if (free3(x, z)) { f.x = x; f.z = z; f.in = .5; f.late = f.luar = 0; break; } }
+}
+function putFoe(k, x, z, pow, o = {}) { let a = x, b = z; for (let i = 0; i < 40; i++) { const g = rng() * 6.283, r = 4.6 + rng() * 2.6; a = x + Math.cos(g) * r; b = z + Math.sin(g) * r * .8; if (free3(a, b) && Math.hypot(a - H.x, b - H.z) > 2.6) break; } if (!free3(a, b)) [a, b] = dekatBebas(x, z); const f = spawn(k, { x: a, z: b, pow, near: .4 }, -1, 0); Object.assign(f, { on: 1, wave: 1, in: .9, wait: 1 + rng() * .9, late: 0 }, o); if (o.dark) f.fig.m.color.set('#5b4f96'); burst(f.x, .6, f.z, 18, o.dark ? '#8a6cff' : '#c8a070', 3); return f; }
 function endServe() { for (const f of FOES) if (f.wave && !f.dead) { f.fig.hide(); f.fig.busy = 0; f.gone = 1; } FOES = FOES.filter(f => !f.gone); SERBU = null; }
 function waveStep(dt) {
   const S = SERBU; if (!S || scene !== 'play') return; if (Math.hypot(H.x - S.x, H.z - S.z) > 17) { endServe(); banner('Kamu terlalu jauh', 'Kembalilah untuk mencoba lagi'); return; } const L = FOES.filter(f => f.wave && f.hp > 0); S.left = L.length;
   if (!L.length) { S.t -= dt; if (S.t > 0) return; if (++S.i >= S.waves.length) { const f = S.then; SERBU = null; f(); return; } S.t = 1.3; for (const k of S.waves[S.i]) putFoe(k, S.x, S.z, S.pow, { dark: S.dark }); banner(S.waves.length > 1 ? `Gelombang ${S.i + 1} dari ${S.waves.length}` : 'Mereka datang!', S.n); sfx('roar'); return; }
-  for (const f of L) { const d = dist(f, H); f.late = d > 6.5 && !f.act ? (f.late || 0) + dt : 0; if (d > 14 || f.late > 5 || f.idle > 7) { f.idle = 0; for (let i = 0; i < 24; i++) { const g = rng() * 6.283, x = H.x + Math.cos(g) * 5, z = H.z + Math.sin(g) * 4; if (free3(x, z)) { f.x = x; f.z = z; f.in = .5; f.late = 0; break; } } } }
+  for (const f of L) kejar_(f, dt);
 }
 function summon(test) { A.packs.forEach((p, i) => { if (test(p) && !FOES.some(f => f.p === i && !f.dead)) p.of.forEach((k, j) => spawn(k, p, i, j)); }); }
 // ---- what fallen foes leave --------------------------------------------------------------------------
