@@ -24,7 +24,7 @@ const LANDS = {
     exits: [{ s: 1, z: 5, to: 'padang', at: [-25.6, 4] }, { s: -1, z: 13.4, to: 'rawa', at: [23.2, 4.7], when: () => state.f.duri }], start: [23.4, 6.4], lair: { x: -22.4, z: 5, r: 6.1 }, wards: [[18, -4.4], [.5, 13.6], [-12.6, -4.6]],
     bare: [[18, -4.2, 1.5], [.5, 13.4, 1.5], [-12.6, -4.4, 1.5], [24.8, 8, 1.2], [-22.4, 5, 4.6]],
     keep: [[18, -3.6, 3.6], [.5, 13, 3.6], [-12.6, -3.8, 3.6], [24.8, 7.6, 3.6], [-22.4, 5, 9.4], [8.2, 5, 3], [26, -4.6, 2], [12.8, 14, 2], [-15.4, 15, 2], [14.6, 7.4, 1.8], [-6.8, 8.4, 1.8], [-18.6, -4.8, 1.8]],
-    packs: [{ x: 15, z: 3, of: ['beetle', 'spitter'] }, { x: 18, z: -2.4, of: ['prowler', 'spitter'] }, { x: 1, z: 11.4, of: ['spitter', 'beetle', 'beetle'] }, { x: -12, z: -2, of: ['golem'] }, { x: 1, z: 1, of: ['prowler'] }, { x: -13, z: 12.6, of: ['prowler', 'prowler'] }, { x: -4, z: 7.4, of: ['beetle', 'spitter'] }, { x: -23.4, z: 5, of: ['mother'], when: () => !state.f.half1 }],
+    packs: [{ x: 15, z: 3, of: ['beetle', 'spitter'] }, { x: 18, z: -2.4, of: ['prowler', 'spitter'] }, { x: 1, z: 11.4, of: ['spitter', 'beetle', 'beetle', 'perawat'] }, { x: -12, z: -2, of: ['golem', 'perawat'] }, { x: 1, z: 1, of: ['prowler'] }, { x: -13, z: 12.6, of: ['prowler', 'prowler'] }, { x: -4, z: 7.4, of: ['beetle', 'spitter'] }, { x: -23.4, z: 5, of: ['mother'], when: () => !state.f.half1 }],
     wild: 2.5, chests: [[26, -4.6], [12.8, 14], [-15.4, 15]], lore: [[14.6, 7.4], [-6.8, 8.4], [-18.6, -4.8]],
   },
 };

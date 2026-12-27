@@ -19,7 +19,7 @@ function tahanStep(dt) {
 }
 // ---- a roll at the last moment ------------------------------------------------------------------------------------------
 function elakTepat(f) {
-  if (H.act !== 'dodge' || H.t > tune.elak_waktu || H.elak || UJI || scene !== 'play') return; H.elak = 1; H.g = Math.min(tune.guard_max, H.g + tune.elak_sp); H.lelah = 0; H.wait = Math.min(H.wait, .18); sfx('perfect'); stop = Math.max(stop, .07); say(H.x, 2.6, H.z, 'Elak!', '#9df2ff', 1); burst(H.x, .9, H.z, 18, '#bff6ff', 3.4, { g: 1 }); if (f) guncang(f, tune.tahan_elak);
+  if (H.act !== 'dodge' || H.t > tune.elak_waktu || H.elak || UJI || scene !== 'play') return; H.elak = 1; H.g = Math.min(tune.guard_max, H.g + tune.elak_sp); H.lelah = 0; H.wait = Math.min(H.wait, .18); sfx('perfect'); stop = Math.max(stop, .07); say(H.x, 2.6, H.z, 'Elak!', '#9df2ff', 1); burst(H.x, .9, H.z, 18, '#bff6ff', 3.4, { g: 1 }); if (f) guncang(f, tune.tahan_elak); lepasUmpan();
 }
 // ---- hands that listen ---------------------------------------------------------------------------------------------------
 const antre = (a, i = 0) => { H.antre = { a, i, t: tune.antre }; }; // too early: kept for a moment
