@@ -56,7 +56,7 @@ const musimPose = f => { const t = f.t, k = clock / 2.6 * 8 | 0; if (f.dead) ret
 TOKOH.musim = [musimStep, musimPose];
 const musimTahan = (f, n) => f.y > 1.4 ? n * tune.musim_terbang : n;
 function bangunkanMusim() {
-  const p = near_(0, 6.2, .3); H.x = p[0]; H.z = p[1]; state.rest = ['pucuk', p[0], p[1]]; H.hp = maxHp(); segar(); H.cd = {}; H.saved = H.abu = 0; state.bag.ramuan = Math.max(count('ramuan'), tune.ramuan_api); save(); MA.sembunyi = 1; const f = spawn('musim', { x: 0, z: .8, near: .01 }, -1, 0); f.x = f.hx = 0; f.z = f.hz = .8; f.in = 0;
+  const p = near_(0, 6.2, .3); H.x = p[0]; H.z = p[1]; state.rest = ['pucuk', p[0], p[1]]; H.hp = maxHp(); segar(); H.cd = {}; H.saved = H.abu = 0; jatahRamuan(tune.ramuan_api); save(); MA.sembunyi = 1; const f = spawn('musim', { x: 0, z: .8, near: .01 }, -1, 0); f.x = f.hx = 0; f.z = f.hz = .8; f.in = 0;
   f.hp = f.max = Math.round(f.max * (1 - tune.musim_kendur * Math.min(6, state.mbcoba || 0))); state.mbcoba = (state.mbcoba || 0) + 1; save(); wake(f); f.wait = 1.6; MA.on = f; ringAt(0, .8, 9, 1.1, '#bfe8ff').soft = 1; burst(0, 2.4, .8, 90, '#dff4ff', 6, { l: 1.3 }); return f; }
 function kalahMusim(f) { // it lies down, and nobody has died
   const x = f.x, z = f.z; if (f.ring) f.ring.dead = 1; for (const q of FOES) { q.fig.hide(); q.fig.busy = 0; } FOES = []; SHOT = SHOT.filter(s => s.mine); for (const r of RING) r.dead = 1; LATER.length = 0; BILAH = []; MA.gel = []; H.tg = null; stop = .3; shake = .6; suaraMonster('sapa_', f, 1); flash(.7); burst(x, 1.6, z, 150, '#dff4ff', 6, { l: 1.6, g: .6 }); menangkan();

@@ -29,20 +29,22 @@ const koma = v => String(v).replace('.', ','), EFFECT = { mpk: v => `Tebasan yan
 const effects = id => Object.keys(EFFECT).filter(k => BARANG[id][k]).map(k => EFFECT[k](BARANG[id][k]()));
 // What all worn gear adds up to; with from = 1 the values are multiplied (waiting times)
 function worn(k, from = 0) { let v = from + (k === 'regen' && state.up.aksesori > 4 ? tune.tempa_aks_pulih : 0); for (const s in SLOT) { const b = BARANG[state.gear[s]], q = b && b[k]; if (q) v = from ? v * q() : v + q(); } return v; }
-const count = id => state.bag[id] || 0;
-const muatan = id => id === 'ramuanbiru' ? tune.rb_maks : 99;
-function give(id, n = 1) { state.bag[id] = Math.max(count(id), Math.min(muatan(id), count(id) + n)); save(); }
+const count = id => BARANG[id] && BARANG[id].k === 'bahan' ? milikku(id) : state.bag[id] || 0; // materials lying in the chest count as well
+const muatan = id => id === 'ramuanbiru' ? tune.rb_maks : { pakai: tune.tumpuk_pakai, bahan: tune.tumpuk_bahan, misi: 99 }[BARANG[id].k] || 1; // how many fit in one place of the bag
 function useItem(id) { const b = BARANG[id]; if (!count(id) || b.k !== 'pakai' || scene === 'over') return ''; const no = b.use(); if (no) return no; state.bag[id]--; save(); return ''; }
 function quick() { if (UJI || scene !== 'play' || H.act === 'down') return; const no = count('ramuan') ? useItem('ramuan') : 'Ramuan habis'; if (no) say(H.x, 2.7, H.z, no, '#ffd9c0'); else { laku('minum'); biasa('embun', 14); tergoda(); } }
-function equip(id) { const s = BARANG[id].k; if (!SLOT[s] || !count(id) || !pantas(id)) return; state.gear[s] = s === 'aksesori' && state.gear[s] === id ? null : id; H.hp = Math.min(H.hp, maxHp()); dress(); save(); sfx('perfect'); }
+function equip(id) { // gives back why not, or nothing
+  const s = BARANG[id].k, lama = state.gear[s]; if (!SLOT[s] || !milikku(id) || !pantas(id)) return ''; if (s === 'aksesori' && lama === id) { if (kosong() < 1) return 'Tas penuh. Simpan atau buang barang lain dulu.'; state.gear[s] = null; } else { keluarPeti(id); state.gear[s] = id; rapikanTas(state, lama); }
+  H.hp = Math.min(H.hp, maxHp()); dress(); save(); sfx('perfect'); return '';
+}
 const LOOT = [['ramuan', .15], ['roti', .45], ['embun', .7], ['sari', 1]];
 function loot(f) { const K = KIND[f.k]; if (K.boss) { give('ramuan'); give('ramuanbiru'); state.jp++; const id = { mother: 'pedangembun', king: 'pedangbara', gerhana: 'pedanggerhana', ngengat: 'pedangabu' }[f.k]; if (!id) return; give(id); later(2.5, () => { banner(BARANG[id].n, 'Masuk ke tas, bersama 1 poin jurus'); sfx('perfect'); }); return; } if (rng() > tune.drop_chance * (K.big ? 2 : 1)) return; const r = rng(); DROP.push({ item: LOOT.find(q => r < q[1])[0], x: f.x, z: f.z, y: .9, vx: (rng() - .5) * 2, vz: rng(), vy: 3.6, t: 0 }); }
-function pickUp(d) { if (!d.item) return kumpul(); if (count(d.item) >= muatan(d.item)) return say(H.x, 2.8, H.z, `Kantong ${BARANG[d.item].n} penuh`, '#ffd9c0'); give(d.item); sfx('pick'); say(H.x, 2.8, H.z, '+ ' + BARANG[d.item].n, '#ffe27a'); }
+function pickUp(d) { if (!d.item) return kumpul(); give(d.item); sfx('pick'); say(H.x, 2.8, H.z, '+ ' + BARANG[d.item].n, '#ffe27a'); }
 // A journey starts, or an older save is brought up to date
 const FIND = { padang: ['zakar', 'zbara', 'sayap'], hutan: ['jubah', 'kalung', 'halo'], rawa: ['pedanglumut', 'zspora', 'kantong'] };
 function outfit(s) {
-  if (s.lv) return lengthen(s); Object.assign(s, { lv: 1, xp: 0, sp: 0, jp: 0, st: { kuat: 0, tahan: 0, vital: 0, ikat: 0, jiwa: 0 }, know: { cahaya: 1 }, pohon: 2, slot: ['cahaya', null, null], cepat: null, mb: 1, bag: { ramuan: tune.potions, ramuanbiru: tune.rb_awal, penjaga: 1, zpenjaga: 1 }, gear: { senjata: 'penjaga', zirah: 'zpenjaga', aksesori: null } });
-  const n = Object.keys(s.f).length; if (n) { for (const a in FIND) FIND[a].forEach((id, i) => { if (s.f[a + 'chest' + i]) s.bag[id] = 1; }); if (s.f.half1) s.bag.pedangembun = 1; if (s.f.half2) s.bag.pedangbara = 1; if (s.f.fused) s.bag.zfajar = 1; const l = Math.min(9, 1 + (n * .5 | 0)); s.lv = l; s.sp = (l - 1) * tune.status_points; s.jp = l - 1 + (s.f.half1 ? 1 : 0) + (s.f.half2 ? 1 : 0); s.hp = s.dmg = 0; } return lengthen(s);
+  if (s.lv) return rapikanTas(lengthen(s)); Object.assign(s, { lv: 1, xp: 0, sp: 0, jp: 0, st: { kuat: 0, tahan: 0, vital: 0, ikat: 0, jiwa: 0 }, know: { cahaya: 1 }, pohon: 2, slot: ['cahaya', null, null], cepat: null, mb: 1, bag: { ramuan: tune.potions, ramuanbiru: tune.rb_awal, penjaga: 1, zpenjaga: 1 }, gear: { senjata: 'penjaga', zirah: 'zpenjaga', aksesori: null } });
+  const n = Object.keys(s.f).length; if (n) { for (const a in FIND) FIND[a].forEach((id, i) => { if (s.f[a + 'chest' + i]) s.bag[id] = 1; }); if (s.f.half1) s.bag.pedangembun = 1; if (s.f.half2) s.bag.pedangbara = 1; if (s.f.fused) s.bag.zfajar = 1; const l = Math.min(9, 1 + (n * .5 | 0)); s.lv = l; s.sp = (l - 1) * tune.status_points; s.jp = l - 1 + (s.f.half1 ? 1 : 0) + (s.f.half2 ? 1 : 0); s.hp = s.dmg = 0; } return rapikanTas(lengthen(s));
 }
 // ---- the look: steel, trim, cloth and blade are told apart by colour and painted anew -----------------------
 let DRESS = null, dressed = '', wasPlain = true, KAIN = null, WARNA = new Map(); const toHsv = (r, g, b) => { const m = Math.max(r, g, b), d = m - Math.min(r, g, b); return [d ? 60 * (m === r ? ((g - b) / d + 6) % 6 : m === g ? (b - r) / d + 2 : (r - g) / d + 4) : 0, m ? d / m : 0, m / 255]; }, toRgb = (h, s, v) => [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return Math.round(255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)))); });

@@ -16,7 +16,7 @@ function oborTelaga(on) { // the moth only comes down where a flame is
 }
 function mulaiUlang(k) {
   if (k === 'hampa' && !SH[badan3()]) return muatZirah(ok => ok && scene === 'play' && state.area === 'telaga' ? mulaiUlang(k) : banner('Ingatan itu belum jelas', 'Periksa sambungan internetmu, lalu coba lagi'));
-  state.rest = ['telaga', 0, 7]; state.fase = 0; H.x = 0; H.z = 6.6; H.back = 1; H.hp = maxHp(); segar(); H.cd = {}; H.saved = H.abu = 0; state.bag.ramuan = Math.max(count('ramuan'), tune.ramuan_api); PET.x = -1; PET.z = 7; save(); ULANG = { k, t: 0 }; let f;
+  state.rest = ['telaga', 0, 7]; state.fase = 0; H.x = 0; H.z = 6.6; H.back = 1; H.hp = maxHp(); segar(); H.cd = {}; H.saved = H.abu = 0; jatahRamuan(tune.ramuan_api); PET.x = -1; PET.z = 7; save(); ULANG = { k, t: 0 }; let f;
   if (k === 'tua') { mulaiTua(); f = TUA.f; } else { if (k === 'perak') siapPerak(); if (k === 'kembar') KIND.kembar.s = lembarKembar(); if (k === 'hampa') KIND.hampa.s = lembarHampa(); oborTelaga(k === 'ngengat'); f = spawn(k, { x: 0, z: .6, near: .01 }, -1, 0); f.x = f.hx = 0; f.z = f.hz = .6; if (k === 'perak') f.fig.big = 1.22; if (k === 'kembar') { f.fig.big = 1; f.ke = undefined; } if (k === 'hampa') hampaBaru(f); }
   const l = Math.max(f.lvl, state.lv + tune.ulang_level - (state.lunak || 0)), p = kuatnya(k, l), hp = f.hp / f.max, x = LAWAN[k].x ? LAWAN[k].x() : 1; f.lvl = l; f.max = Math.round(tune[k + '_hp'] * p * tune.ulang_hp * x); f.hp = Math.round(f.max * hp); f.pow = p * tune.ulang_dmg * x; f.ulang = 1; if (k !== 'tua') { wake(f); f.wait = 1.4; f.fig.m.color.set('#e8b49a'); burst(0, 1.2, .6, 90, AMBER, 4, { g: -1.4, l: 1.2 }); } flash(.4); finish('kbabu', 0, .6);
   banner('Ingatan: ' + LAWAN[k].n, `Level ${l}`);
