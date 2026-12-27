@@ -19,7 +19,7 @@ const mutu = (() => {
     tawar = false; tulis_(TANYA_, '1'); pilih('Gambarnya tersendat di perangkat ini. Pakai grafik yang lebih ringan?', [['Pakai grafik Rendah', 'Permainan lebih lancar, gambar sedikit lebih sederhana', () => pilihan(1)], ['Tetap Normal', 'Bisa diganti kapan saja di Menu, Pengaturan', () => {}]]);
   }
   function ukur(dt) { // after every picture: how long it took. Too long: fewer pixels first, then the question
-    if (++seen <= 40) return; slow = slow * .95 + dt * .05; if (tawar && berat > 1 && tenang()) return ajak(); if (seen % 60) return; const batas = low ? 1 / tune.mutu_gambar + .009 : .024; if (slow <= batas) { berat = 0; return; }
+    if (scene === 'fade' || ++seen <= 40) return; slow = slow * .95 + dt * .05; if (tawar && berat > 1 && tenang()) return ajak(); if (seen % 60) return; const batas = low ? 1 / tune.mutu_gambar + .009 : .024; if (slow <= batas) { berat = 0; return; }
     if (mutu.piksel > lantai_()) { cap = Math.max(lantai_(), mutu.piksel * .72); resize(); if (slow > .045) berat++; } else berat++;
   }
   return { pasang, tata, ukur, pilih: pilihan, tukar() { pilihan(!low); sfx('ui'); }, lewati: dt => low && dt < 1 / tune.mutu_gambar - .004, get rendah() { return low; }, get piksel() { return cap || penuh(); }, get hud() { return low ? 1.5 : 2; } };

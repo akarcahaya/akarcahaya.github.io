@@ -38,7 +38,7 @@ const AKSI = { id: null, buang: 0, tab: 'tas', rak: 'pakai' }; // what is open n
 const dekatPeti = () => { const q = PETI[state.area]; return !!q && Math.hypot(q[0] - H.x, q[1] - H.z) < 3.4 && !state.fight; };
 function aksiTas(id, diRak) { // what can be done with this thing: [sign, word, data, class]
   const B = BARANG[id], n = diRak ? diPeti(id) : diTas(id), L = []; if (B.k === 'misi') return L;
-  if (AKSI.buang) return n > 1 ? [['buang', 'Satu', `data-buang="${id}" data-n="1"`, 'awas'], ['buang', 'Semua', `data-buang="${id}" data-n="${n}"`, 'awas'], ['batal', 'Batal', 'data-batal']] : [['buang', 'Ya, buang', `data-buang="${id}" data-n="1"`, 'awas'], ['batal', 'Batal', 'data-batal']];
+  if (AKSI.buang) return n > 1 ? [['buang', 'Satu', `data-buang="${id}" data-n="1"`, 'awas'], ['buang', 'Semua', `data-buang="${id}" data-n="${n}"`, 'awas'], ['batal', 'Batal', 'data-urung']] : [['buang', 'Ya, buang', `data-buang="${id}" data-n="1"`, 'awas'], ['batal', 'Batal', 'data-urung']];
   if (diRak) { L.push(['lepas', n > 1 ? 'Ambil 1' : 'Ambil', `data-ambil="${id}" data-n="1"`]); if (n > 1) L.push(['lepas', 'Semua', `data-ambil="${id}" data-n="${n}"`]); if (SLOT[B.k] && pantas(id)) L.push(['kenakan', 'Kenakan', `data-wear="${id}"`]); return L; }
   if (B.k === 'pakai') L.push(['pakai', 'Pakai', `data-use="${id}"`]); if (CEPAT.includes(id)) L.push(['cepat', state.cepat === id ? 'Lepas' : 'Cepat', `data-cepat="${id}"`, state.cepat === id ? 'nyala' : '']);
   if (dipakai(id)) { if (B.k === 'aksesori') L.push(['lepas', 'Lepas', `data-wear="${id}"`]); return L; } if (SLOT[B.k] && pantas(id)) L.push(['kenakan', 'Kenakan', `data-wear="${id}"`]);
@@ -53,10 +53,10 @@ function kisi(L, k, n, pilih, diRak, batas = .2) { // batas: up to here in the r
 const hitung = (a, b) => `<b class="${a >= b ? 'penuh' : ''}">${a}/${b}</b>`;
 function aksiKlik(d) { // 1: ours, done
   if (d.rak) { const k = 'p:' + d.rak; AKSI.id = AKSI.id === k ? null : k; AKSI.buang = 0; AKSI.lihat = d.rak; sfx('ui'); return 1; }
-  if ('tanya' in d) { AKSI.buang = 1; sfx('ui'); return 1; } if ('batal' in d) { AKSI.buang = 0; AKSI.id = null; sfx('ui'); return 1; }
+  if ('tanya' in d) { AKSI.buang = 1; sfx('ui'); return 1; } if ('urung' in d) { AKSI.buang = 0; AKSI.id = null; sfx('ui'); return 1; }
   if (d.buang) { buang(d.buang, +d.n); AKSI.buang = 0; if (!diTas(d.buang)) AKSI.id = null; return 1; }
   if (d.taruh) { AKSI.kata = pindah(d.taruh, +d.n); if (!diTas(d.taruh)) AKSI.id = null; return 1; } if (d.ambil) { AKSI.kata = pindah(d.ambil, -d.n); if (!diPeti(d.ambil)) AKSI.id = null; return 1; }
-  if ('bahan' in d) { for (const k of isiTas()) if (BARANG[k].k === 'bahan') AKSI.kata = pindah(k, diTas(k)); AKSI.id = null; return 1; }
+  if ('semuabahan' in d) { for (const k of isiTas()) if (BARANG[k].k === 'bahan') AKSI.kata = pindah(k, diTas(k)); AKSI.id = null; return 1; }
   if (d.saku) { AKSI.tab = d.saku; AKSI.id = null; sfx('ui'); return 1; } if (d.laci) { AKSI.rak = d.laci; AKSI.id = null; sfx('ui'); return 1; } return 0;
 }
 const tutupAksi = () => { AKSI.id = null; AKSI.buang = 0; AKSI.kata = ''; };
@@ -65,7 +65,7 @@ const tutupAksi = () => { AKSI.id = null; AKSI.buang = 0; AKSI.kata = ''; };
 const LACI = [['pakai', 'ramuan', 'Barang'], ['bahan', 'duri', 'Bahan'], ['senjata', 'penjaga', 'Senjata'], ['zirah', 'zpenjaga', 'Zirah'], ['aksesori', 'kalung', 'Aksesori']];
 kedai.PAGE.peti = () => {
   const T = isiTas(), P = isiPeti(), rak = P.filter(k => BARANG[k].k === AKSI.rak), k = 6, m = AKSI.lihat && milikku(AKSI.lihat) ? AKSI.lihat : T[0] || P[0], B = m && BARANG[m];
-  return `<div class="pti"><section><div class="pj"><h3>${lambang('tas_', 1.5)}Tas ${hitung(T.length, tune.tas_slot)}</h3>${T.some(q => BARANG[q].k === 'bahan') ? `<button class="kc" data-bahan>${lambang('peti', 1.3)}<span>Simpan semua bahan</span></button>` : ''}</div>${kisi(T, k, tune.tas_slot, m, 0, .6)}</section><section><div class="pj"><h3>${lambang('peti', 1.5)}Peti ${hitung(P.length, tune.peti_slot)}</h3><div class="lc">${LACI.map(([q, i, n]) => { const j = P.filter(z => BARANG[z].k === q).length; return `<button data-laci="${q}" class="${AKSI.rak === q ? 'pick' : ''}" aria-pressed="${AKSI.rak === q}" aria-label="${n}, ${j}" title="${n}">${gambarB(i)}${j ? `<small>${j}</small>` : ''}</button>`; }).join('')}</div></div>${kisi(rak, k, tune.tas_slot, m, 1)}</section><p class="kt_" role="status">${AKSI.kata ? `<span class="warn">${AKSI.kata}</span>` : B ? `<b>${B.n}</b> ${B.d()}${effects(m).length ? ` <span class="ok">${effects(m).join(' · ')}</span>` : ''}` : 'Tas dan petimu masih kosong.'}</p></div>`;
+  return `<div class="pti"><section><div class="pj"><h3>${lambang('tas_', 1.5)}Tas ${hitung(T.length, tune.tas_slot)}</h3>${T.some(q => BARANG[q].k === 'bahan') ? `<button class="kc" data-semuabahan>${lambang('peti', 1.3)}<span>Simpan semua bahan</span></button>` : ''}</div>${kisi(T, k, tune.tas_slot, m, 0, .6)}</section><section><div class="pj"><h3>${lambang('peti', 1.5)}Peti ${hitung(P.length, tune.peti_slot)}</h3><div class="lc">${LACI.map(([q, i, n]) => { const j = P.filter(z => BARANG[z].k === q).length; return `<button data-laci="${q}" class="${AKSI.rak === q ? 'pick' : ''}" aria-pressed="${AKSI.rak === q}" aria-label="${n}, ${j}" title="${n}">${gambarB(i)}${j ? `<small>${j}</small>` : ''}</button>`; }).join('')}</div></div>${kisi(rak, k, tune.tas_slot, m, 1)}</section><p class="kt_" role="status">${AKSI.kata ? `<span class="warn">${AKSI.kata}</span>` : B ? `<b>${B.n}</b> ${B.d()}${effects(m).length ? ` <span class="ok">${effects(m).join(' · ')}</span>` : ''}` : 'Tas dan petimu masih kosong.'}</p></div>`;
 };
 LAMBANG.misi_ = ['.xxxxxxxxx.', 'xx.......xx', '.x.xxxxx.x.', '.x.......x.', '.x.xxxxx.x.', '.x.......x.', '.x.xxx...x.', 'xx.......xx', '.xxxxxxxxx.'];
 LAMBANG.tas_ = ['...xxxxx...', '...x...x...', '.xxxxxxxxx.', 'xxxxxxxxxxx', 'xxxx...xxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', '.xxxxxxxxx.'];

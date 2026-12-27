@@ -3,8 +3,8 @@
 // and the child who asked. It is not to be killed, only held until it is tired enough for the knot to be untied.
 'use strict';
 const MUSIM_ = 'Musim Terakhir'; Object.assign(ORANG, { [MUSIM_]: 'musim', [TALA_]: 'tala' }); TUBUH[MUSIM_] = [.34, 1.2];
-KIND.musim = { s: 'musim', i: 0, r: 1.35, h: 4.7, es: 0, n: MUSIM_, wide: 1.7, big: 1, boss: 1 }; TINGKAT_BOS.musim = 30; BAHAN_BUNYI.musim = 'kena_daun' in SFX ? 'daun' : 'daging';
-KIND.kuncup = { ...KIND.spitter, n: 'Kuncup Sulur', es: 0 }; BAHAN.kuncup = BAHAN.spitter; BAHAN_BUNYI.kuncup = BAHAN_BUNYI.spitter; LAWAN.musim = { n: MUSIM_, bab: 3, h: 'syalmerah', ada: () => state.f.musimusai };
+KIND.musim = { s: 'musim', i: 0, r: 1.35, h: 4.7, es: 0, n: nama_(MUSIM_), wide: 1.7, big: 1, boss: 1 }; TINGKAT_BOS.musim = 30; BAHAN_BUNYI.musim = 'kena_daun' in SFX ? 'daun' : 'daging';
+KIND.kuncup = { ...KIND.spitter, n: 'Kuncup Sulur', es: 0 }; BAHAN.kuncup = BAHAN.spitter; BAHAN_BUNYI.kuncup = BAHAN_BUNYI.spitter; LAWAN.musim = { n: nama_(MUSIM_), bab: 3, h: 'syalmerah', ada: () => state.f.musimusai };
 Object.assign(BARANG, { syalmerah: { k: 'aksesori', n: 'Syal Merah', d: () => 'Dulu menahan seekor burung supaya tidak pergi. Sekarang hanya menghangatkan leher, dan itu sudah cukup.', atk: () => tune.syalmerah_atk, regen: () => tune.syalmerah_regen, def: () => tune.syalmerah_def } });
 const MUSIMAN = [ // what each season does to the air, and the word for it
   { n: 'Musim Dingin', c: '#9fe0ff', a: '#8fd0ff', haze: [.34, .36, .56], back: '#8a90c4', rona: '#c8dcff' }, { n: 'Musim Semi', c: '#c8f08a', a: '#8fd05a', haze: [.36, .46, .36], back: '#a8c4a4', rona: '#d8f4bc' },

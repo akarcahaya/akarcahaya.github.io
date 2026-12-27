@@ -24,7 +24,7 @@ function momenMenyatu(usai) {
   };
   let jalan;
   adegan_([
-    { l: 2, in() { redam(.1, .5); dim(.7, 99); jalan = melangkah(X - .1, -1.45); H.back = 1; kameraKe(X, 1.3, -2.1, .5, 1.6); }, saat: [[.5, () => sfx('degup')], [1.5, () => sfx('degup')]], tiap: (p, t, dt) => { jalan(t); PET.x += (X - 2.15 - PET.x) * Math.min(1, dt * 4); PET.z += (-2.35 - PET.z) * Math.min(1, dt * 4); PET.right = 1; } },
+    { l: 2, in() { redam(.1, .5); dim(.7, 99); jalan = melangkah(X - .1, -1.45); H.back = 1; kameraKe(X, 1.3, -2.1, .5, 1.6); }, saat: [[.5, () => sfx('degup')], [1.5, () => sfx('degup')]], tiap: (p, t, dt) => { jalan(t); PET.x += (X - 1.75 - stage() * .32 - PET.x) * Math.min(1, dt * 4); PET.z += (-2.35 - PET.z) * Math.min(1, dt * 4); PET.right = 1; } },
     { l: 2.5, in() { H.back = 0; H.right = 1; FILM.pose = 4; sfx('jelang'); kameraKe(X + .15, 1.45, -2.3, .36, 1.3); }, tiap: (p, t, dt) => { naik = ruas(t, .3, 2.3); lamp(dua.position.x, dua.position.y, dua.position.z + .5, '#8ff3ff', 6, 4, .3); } },
     { kata: [['', 'Kedua belahan saling mencari, lalu menutup seperti luka yang sembuh.']], in() { naik = 1; kameraKe(X, 1.5, -2.6, .32, .8); }, tiap: () => { w = 1.5; } },
     { l: 2.7, in() { naik = 1; sfx('jelang'); redam(.02, .3); kameraKe(X, 1.75, -2.9, .24, .7); }, tiap: (p, t, dt) => { w = 1.5 + p * p * 15; r = .95 - .62 * p * p; shake = Math.max(shake, p * .03); lamp(X, Y, Z + .6, '#ffe9c0', 4 + p * 20, 6, .2); if (vr() < dt * 40 * p) alir(X + (vr() - .5) * 2, .4 + vr() * 2.4, Z + .3 + vr(), 1); } },
@@ -52,13 +52,14 @@ function momenMalam(usai) {
     for (let i = 0; i < N; i++) { const s = bin[i], on = Math.max(0, Math.min(1, nyala * 2.4 - s.o * .5)), off = mati > s.o ? 0 : mati > s.o - .12 ? 2.5 : 1, v = s.b * on * off * (.75 + .25 * Math.sin(t * 3 + s.k)); if (!off && !s.d && on) { s.d = 1; if (hitung++ % 4 === 0) sfx('padam'); } C.set([v * .8, v * .92, v * 1.2], i * 3); } g.attributes.color.needsUpdate = true;
   };
   const atas = (d, v) => { langit = 1; G.position.set(T - .6, 16.2, -13); kameraKe(T - .5, 7.6, -.4, d, v, -.42); };
+  const jalan = melangkah(10.7, 1.5, 1); // beside the trunk: neither the fire nor a roof stands before him
   adegan_([
-    { kata: [[TREE_, 'Tunggu. Lihat ke atas, Penjaga.', 2]], in() { redam(.15, .5); H.right = T > H.x ? 1 : -1; kameraKe(T - .2, 2.2, .5, .66, 1.8); } },
+    { kata: [[TREE_, 'Tunggu. Lihat ke atas, Penjaga.', 2]], in() { redam(.15, .5); H.right = -1; H.back = 0; kameraKe(T + .6, 2.2, .5, .7, 1.8); }, tiap: (_, t, dt) => { jalan(t); hanyut([12.2, 1.9], dt * 4); } },
     { l: 4.6, in() { FILM.pose = null; H.back = 1; atas(.62, 1.5); redam(0, .6); }, saat: [[.9, () => sfx('telan')]], tiap: (p, t) => { tutup = ruas(t, 1, 4.3); m = ruas(t, 1.3, 4.4); nyala = ruas(t, 3, 4.6); } },
     { l: 1.5, in() { tutup = m = 1; api = 1; flash(.5); sfx('temu'); shake = .12; }, tiap: (p, t, dt) => { api = Math.exp(-t * 2.2); nyala = 1; } },
     { kata: [['', 'Bintang padam satu per satu. Bukan malam yang datang. Ada yang menelan langit.']], in() { mati = 0; kameraKe(T - .5, 8, -.4, .56, .6, -.42); }, tiap: (p, t) => { mati = t * .62; } },
     { l: 2.6, in() { mati = 9; }, saat: [[.5, () => { sfx('aum_gerhana'); shake = .42; api = 1.4; for (let i = 0; i < 40; i++) burst(T + (vr() - .5) * 9, 5 + vr() * 4, vr() * 2, 1, vr() < .5 ? '#6f8f4a' : '#c78a3a', .7, { g: 1.6, l: 2.6, s: 6 }); }], [.7, () => { PET.happy = 0; KIRU.kick(0, -1.6); }]], tiap: (p, t, dt) => { api = Math.max(0, api - dt * .7); } },
-    { kata: [[TREE_, 'Raja Gerhana. Lebih tua dari Ibu, lebih tua dari Bara. Ia menunggu jantungku utuh supaya bisa menelannya sekaligus.', 1], [TREE_, 'Ia sudah di puncakku. Pergilah berpamitan pada kampung, lalu kembalilah. Yang di atas sana tidak semua orang pulang darinya.']], in() { langit = 0; H.back = 0; kameraKe(T - .3, 1.9, .8, .7, 1.3); redam(.25, 1); } },
+    { kata: [[TREE_, 'Raja Gerhana. Lebih tua dari Ibu, lebih tua dari Bara. Ia menunggu jantungku utuh supaya bisa menelannya sekaligus.', 1], [TREE_, 'Ia sudah di puncakku. Pergilah berpamitan pada kampung, lalu kembalilah. Yang di atas sana tidak semua orang pulang darinya.']], in() { langit = 0; H.back = 0; H.right = -1; kameraKe(T + .8, 1.9, .8, .7, 1.3); redam(.25, 1); } },
     { l: .5 },
   ], usai, { gambar, beres() { SC.remove(G); for (const q of [sun, korona, hitam]) { q.material.map.dispose(); q.material.dispose(); q.geometry.dispose(); } g.dispose(); titik.material.dispose(); air(); } });
 }
@@ -71,7 +72,7 @@ function momenRaja(usai) {
   };
   const tapak = k => () => { sfx('tapak'); shake = Math.max(shake, .06 + k * .06); burst(X, .1, 2.4, 8 + k * 6, '#a8804a', 2 + k, { g: 5 }); lamp(X, 1.4, -3, '#ffc255', 10, 9, .4); };
   adegan_([
-    { l: 2.8, in() { redam(.05, .5); dim(.8, 99); jalan = melangkah(-.2, 4.7); H.back = 1; PET.x = H.x - 1.1; kameraKe(X, 1.1, 1.2, .62, 1.5); PET.right = 1; }, saat: [[1.1, () => sfx('degup')], [2.1, () => sfx('degup')]], tiap: (p, t, dt) => { jalan(t); PET.x += (-1.35 - PET.x) * Math.min(1, dt * 4); PET.z += (4.95 - PET.z) * Math.min(1, dt * 4); lari = landai(p); for (let i = 0; i < 3; i++) if (vr() < dt * 50) { const a = vr() * 6.28, r = 5.4 * (1 - lari) + .6; asap(X + Math.cos(a) * r, .4 + Math.sin(a) * r * .7); } } },
+    { l: 2.8, in() { redam(.05, .5); dim(.8, 99); jalan = melangkah(-.2, 4.7); H.back = 1; PET.x = H.x - 1.1; kameraKe(X, 1.1, 1.2, .62, 1.5); PET.right = 1; }, saat: [[1.1, () => sfx('degup')], [2.1, () => sfx('degup')]], tiap: (p, t, dt) => { jalan(t); PET.x += (-1.15 - stage() * .42 - PET.x) * Math.min(1, dt * 4); PET.z += (4.95 - PET.z) * Math.min(1, dt * 4); lari = landai(p); for (let i = 0; i < 3; i++) if (vr() < dt * 50) { const a = vr() * 6.28, r = 5.4 * (1 - lari) + .6; asap(X + Math.cos(a) * r, .4 + Math.sin(a) * r * .7); } } },
     { l: 3.2, in() { kameraKe(X, 2.2, -2.2, .48, 1); redam(0, .4); }, saat: [[.4, tapak(0)], [1.3, tapak(1)], [2.1, tapak(2)], [2.75, () => { sfx('breath'); kameraKe(X, 4.4, -1, .74, 2.4, .35); }]], tiap: (p, t, dt) => { hisap = .5 * p; if (vr() < dt * 45) asap(X + (vr() - .5) * 3, -2.4); } },
     { l: .5, in() { ada = 1; y = 9; pose = 'akhir5'; ringAt(X, Z, 2.6, .5, '#ff6a3a'); }, tiap: p => { y = 9 * (1 - p * p); } },
     { l: 2.1, in() { y = 0; pose = 'akhir6'; F.sq = -.22; putih = .5; sfx('slam'); sfx('tapak'); flash(.7); shake = .75; wave(X, .6, Z, 1.8, .9); burst(X, .1, Z + .3, 90, '#ffc860', 7, { l: 1, g: 6 }); burst(X, .1, Z + .5, 60, '#8a6a44', 6, { l: 1.2, g: 7, s: 8, up: 2.4 }); ringAt(X, Z, 6, .9, '#ffe2a0').soft = 1; H.back = 1; kameraKe(X, 2.1, 1.1, .7, 4, .55); dim(.5, 99); }, saat: [[.8, () => { pose = 'akhir7'; }], [1.5, () => { pose = 'diam'; }]], tiap: (p, t, dt) => { const k = Math.min(1, t / .4); H.z = 4.7 + .55 * (1 - (1 - k) ** 2); PET.z = 4.95 + .5 * (1 - (1 - k) ** 2); } },
@@ -80,7 +81,7 @@ function momenRaja(usai) {
     { l: 2.2, in() { pose = 'akhir8'; F.sq = .12; putih = .9; sfx('aum_gerhana'); shake = .6; flash(.35); wave(X, 2.4, Z, 1.5, 1); rays(X, 2.6, Z + .6, 7, '#ffc255', 1.1); burst(X, 2.4, Z + .4, 80, '#ffd24a', 6, { l: 1, g: 0 }); kameraKe(X, 2, 1.6, .78, 1.6, .6); }, tiap: (p, t, dt) => { shake = Math.max(shake, .22 * (1 - p)); H.z = Math.min(5.7, H.z + dt * .25); } },
   ], usai, { gambar, beres() { F.hide(); F.busy = 0; H.back = 1; } });
 }
-const rajaDatang = lompat => { if (lompat) { sfx('aum_gerhana'); shake = .4; } banner(KING_, 'Yang menelan cahaya'); summon(p => p.of[0] === 'gerhana'); for (const f of FOES) if (f.k === 'gerhana' && !f.dead) { f.x = f.hx = 0; f.z = f.hz = -.5; f.in = 0; f.wait = Math.max(f.wait, 1.4); f.on = 1; f.n = f.mad = 0; } };
+const rajaDatang = lompat => { if (lompat) { sfx('aum_gerhana'); shake = .4; } banner(nama_(KING_), 'Yang menelan cahaya'); summon(p => p.of[0] === 'gerhana'); for (const f of FOES) if (f.k === 'gerhana' && !f.dead) { f.x = f.hx = 0; f.z = f.hz = -.5; f.in = 0; f.wait = Math.max(f.wait, 1.4); f.on = 1; f.n = f.mad = 0; } };
 if (typeof CONTOH_ !== 'undefined') Object.assign(CONTOH_, { // ?adegan=...: one moment alone, nothing is saved
   menyatu: () => { siapContoh('padang', 1.7, -.6, { half2: 1, fused: 0, malam: 0 }); momenMenyatu(() => { flag('fused'); usaiContoh(); }); },
   malam: () => { siapContoh('padang', 8, .9, { malam: 0, naik: 0 }); momenMalam(() => { flag('malam'); air(); usaiContoh(); }); },

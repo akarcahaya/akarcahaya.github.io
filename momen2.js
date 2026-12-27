@@ -5,37 +5,37 @@
 const GANTI_ = { adegan0: 'kegiatan8', adegan1: 'depan_diam0', adegan2: 'kegiatan5', adegan3: 'kegiatan4', adegan4: 'depan8', adegan5: 'depan_diam0', adegan6: 'kegiatan5', adegan7: 'kegiatan7', adegan8: 'belakang_diam0', adegan9: 'belakang_diam0', adegan10: 'belakang_diam0', adegan11: 'belakang_diam0' };
 const polah = (n, b = SHEETS[badan()]) => b[n] ? n : b[GANTI_[n]] ? GANTI_[n] : 'depan_diam0';
 const pemain = () => { const f = figure('temu'); f.hide(); return f; }, pulangkan = f => { f.hide(); f.busy = 0; }; // a figure from the sheet of Laras and the elder, only for the scene
-const hanyut = (k, v = 1.6) => { const b = stage(), q = Math.min(1, v); PET.x += (k[0] - b * .28 - PET.x) * q; PET.z += (k[1] - b * .75 - PET.z) * q; /* a grown one stands farther back, so that he hides nobody */ PET.right = H.x > PET.x ? 1 : -1; };
+const hanyut = (k, v = 1.6) => { const b = stage(), q = Math.min(1, v), g = .95 + b * .42; let x = k[0] - b * .28; if (Math.abs(x - H.x) < g) x = H.x + (k[0] <= H.x ? -g : g); /* never one body over the other */ PET.x += (x - PET.x) * q; PET.z += (k[1] - b * .75 - PET.z) * q; /* a grown one stands farther back, so that he hides nobody */ PET.right = H.x > PET.x ? 1 : -1; };
 Object.assign(SFX, {
   kepak: (t, o) => { for (const [a, v] of [[0, .5], [.34, .4], [.66, .3]]) { hiss(t + a, .3, v * .5, 260, o, 'lowpass', 70, .8); voice(62, t + a, .24, 'sine', v * .7, o, { slide: 38, a: .02 }); } },
   tongkat: (t, o) => { pukul('tak', t, .4, o, .7); pukul('tak', t + .17, .24, o, .82); pukul('tak', t + .27, .14, o, .94); }, tunas: (t, o) => { arpa(t, o, [62, 66, 69, 74, 78, 81, 86], .11, .12, 'saron', 1.8); for (const n of [50, 57, 62, 66]) nada('vokal', n, t, 2.4, .07, o, { a: .8, r: 1.6 }); },
 });
 // ---- the moth comes to the third light ------------------------------------------------------------------------------
 function momenNgengat(usai) {
-  const p = A.packs.find(q => q.of[0] === 'ngengat') || { x: H.x + 4, z: H.z }, G = figure('ngengat'), L = PEOPLE.find(q => q.k === 'laras'); G.hide(); G.big = 1.1; let u = -1, naung = 0; const jalan = melangkah(p.x - 3.6, p.z + .5);
+  const p = A.packs.find(q => q.of[0] === 'ngengat') || { x: H.x + 4, z: H.z }, G = figure('ngengat'), L = PEOPLE.find(q => q.k === 'laras'); G.hide(); G.big = 1.1; let u = -1, naung = 0; const jalan = melangkah(p.x - 3.1, p.z + .5);
   const gambar = (t, dt) => {
     if (dt && vr() < dt * 26) burst(H.x + (vr() - .4) * 14, 4 + vr() * 3, H.z - 3 + vr() * 5, 1, vr() < .4 ? '#ffb45a' : '#9aa0b4', 1.2, { g: .8, l: 1.6 }); if (u < 0) return G.hide();
     const q = landai(u), x = p.x + 12 * (1 - q) * (1 - q) - Math.sin(q * Math.PI) * 5, y = 7.5 * (1 - q) + Math.sin(t * 5) * .12, z = p.z - 4.5 * (1 - q); G.show('ngengat' + (t * 9 | 0) % 4, x, Math.max(.1, y), z, true, 0, 1.4 * (1 - naung)); G.glow(.25 + .2 * Math.sin(t * 6), '#ffb45a'); if (dt && vr() < dt * 30) burst(x + (vr() - .5) * 2, y + 1 + vr(), z, 1, '#ffcf80', .6, { g: .6, l: 1.2 });
   };
   adegan_([
-    { l: 2.6, in() { FILM.lagu = 'genting'; redam(.4, .4); dim(.45, 99); H.right = 1; H.back = 0; if (L) { L.x = H.x - 1.2; L.z = H.z - .6; L.right = 1; } kameraKe(p.x - 3, 1.7, p.z - .5, .62, 1.6); }, saat: [[1.1, () => sfx('padam')], [1.7, () => sfx('padam')]], tiap: (_, t, dt) => { jalan(t); hanyut([p.x - 4.8, p.z + .7], dt * 4); } },
+    { l: 2.6, in() { FILM.lagu = 'genting'; redam(.4, .4); dim(.45, 99); H.right = 1; H.back = 0; if (L) { L.x = p.x - 7; L.z = p.z - .3; L.right = 1; } kameraKe(p.x - 3, 1.7, p.z - .5, .62, 1.6); }, saat: [[1.1, () => sfx('padam')], [1.7, () => sfx('padam')]], tiap: (_, t, dt) => { jalan(t); hanyut([p.x - 4.5, p.z + .7], dt * 4); } },
     { l: 2.4, in() { FILM.pose = 'adegan5'; sfx('kepak'); kameraKe(p.x - 2.6, 3.1, p.z - 2.4, .74, 1.3, -.1); }, saat: [[.9, () => { u = 0; sfx('kepak'); }], [1.7, () => sfx('kepak')]], tiap: (_, t, dt) => { if (u >= 0) u = Math.min(1, u + dt / 4.2); } },
-    { l: 2.7, in() { u = Math.max(0, u); kameraKe(p.x - .4, 1.9, p.z - .8, .66, 1.8); }, saat: [[.4, () => sfx('kepak')], [1.1, () => sfx('kepak')]], tiap: (_, t, dt) => { u = Math.min(1, u + dt / 3.4); if (L) L.x += (p.x - 5 - L.x) * dt * 2; } },
-    { l: 2.2, in() { u = 1; sfx('roar'); shake = .5; flash(.35); FILM.pose = 'adegan4'; ringAt(p.x, p.z, 9, .9, '#ffb45a').soft = 1; wave(p.x, 1.6, p.z, 1.4, .8); burst(p.x, 1.4, p.z, 110, '#cfb79a', 7, { l: 1.2, g: 1 }); lamp(p.x, 2, p.z + .8, '#ffa040', 40, 11, 1.6); kameraKe(p.x - 1.8, 1.4, p.z - .2, .56, 2.6); dim(.25, 99); }, tiap: (_, t, dt) => { PET.x += (H.x - .75 - PET.x) * Math.min(1, dt * 6); if (vr() < dt * 60) burst(p.x - 1 - vr() * 3, .4 + vr() * 2, p.z + .2, 1, '#d8c8b0', 3, { g: 0, l: .5 }); } },
+    { l: 2.7, in() { u = Math.max(0, u); kameraKe(p.x - .4, 1.9, p.z - .8, .66, 1.8); }, saat: [[.4, () => sfx('kepak')], [1.1, () => sfx('kepak')]], tiap: (_, t, dt) => { u = Math.min(1, u + dt / 3.4); if (L) L.x += (p.x - 6.5 - L.x) * dt * 2; } },
+    { l: 2.2, in() { u = 1; sfx('roar'); shake = .5; flash(.35); FILM.pose = 'adegan4'; ringAt(p.x, p.z, 9, .9, '#ffb45a').soft = 1; wave(p.x, 1.6, p.z, 1.4, .8); burst(p.x, 1.4, p.z, 110, '#cfb79a', 7, { l: 1.2, g: 1 }); lamp(p.x, 2, p.z + .8, '#ffa040', 40, 11, 1.6); kameraKe(p.x - 1.8, 1.4, p.z - .2, .56, 2.6); dim(.25, 99); }, tiap: (_, t, dt) => { PET.x += (H.x - .8 - stage() * .42 - PET.x) * Math.min(1, dt * 6); if (vr() < dt * 60) burst(p.x - 1 - vr() * 3, .4 + vr() * 2, p.z + .2, 1, '#d8c8b0', 3, { g: 0, l: .5 }); } },
   ], usai, { gambar, beres() { pulangkan(G); } });
 }
 // ---- sixty years late --------------------------------------------------------------------------------------------------
 function momenPulang(usai) {
-  const K = PEOPLE.find(q => q.k === 'kakek'), X = K.x, Z = Math.max(K.z + 1.6, 5.2), P = [pemain(), pemain(), pemain()], T = new D3.Group(), tiang = new D3.Mesh(new D3.CylinderGeometry(.028, .034, 2.5, 6), new D3.MeshStandardMaterial({ color: lin('#6b4426') })), mata = new D3.Mesh(bilahG(.5, .085, .03), new D3.MeshStandardMaterial({ color: lin('#c8d4dc') })); mata.position.y = 1.42; T.add(tiang, mata); T.rotation.z = -Math.PI / 2 + .1; T.visible = false; T.userData.live = 1; SC.add(T);
-  let kek = 'temu5', kak = 'temu0', dua = '', lx = X - 4.3, jauh = 0; const jalan = melangkah(X - 1.7, Z + .15, .7), sisih = () => melangkah(X - 2.4, Z - 1.35, 1.1); let geser = null;
+  const X = -.9, Z = 9.6 /* the open green, whatever path the old one was walking: nothing stands between the two */, P = [pemain(), pemain(), pemain()], T = new D3.Group(), tiang = new D3.Mesh(new D3.CylinderGeometry(.028, .034, 2.5, 6), new D3.MeshStandardMaterial({ color: lin('#6b4426') })), mata = new D3.Mesh(bilahG(.5, .085, .03), new D3.MeshStandardMaterial({ color: lin('#c8d4dc') })); mata.position.y = 1.42; T.add(tiang, mata); T.rotation.z = -Math.PI / 2 + .1; T.visible = false; T.userData.live = 1; SC.add(T);
+  let kek = 'temu5', kak = 'temu0', dua = '', lx = X - 4.3, jauh = 0, balik = 0; H.x = X + 2; H.z = Z - .1; PET.x = X + 4; PET.z = Z - .5;
   const gambar = (t, dt) => {
-    if (dua) { P[0].hide(); P[1].hide(); P[2].show(dua, X - .55, 0, Z - jauh, 0, 0, dua === 'temu11' ? 1 : 1.15); P[2].glow(.05, '#ffe2b0'); } else { P[2].hide(); P[0].show(kek, X, 0, Z, true, 0, .6); P[1].show(kak, lx, 0, Z + .05, 0, 0, .72); P[0].glow(0); P[1].glow(0); }
+    if (dua) { P[0].hide(); P[1].hide(); P[2].show(dua, X - .55, 0, Z - jauh, 0, 0, dua === 'temu11' ? 1 : 1.15); P[2].glow(.05, '#ffe2b0'); } else { P[2].hide(); P[0].show(kek, X, 0, Z, !!balik, 0, .6); P[1].show(kak, lx, 0, Z + .05, 0, 0, .72); P[0].glow(0); P[1].glow(0); }
     if (dt && dua && vr() < dt * 9) burst(X + (vr() - .5) * 3, .2 + vr() * 2.2, Z + (vr() - .3), 1, '#ffe2a0', .3, { g: -.7, l: 1.4 });
   };
   adegan_([
-    { kata: [[KAKEK_, 'Penjaga! Aku ingat! Nira, rambutnya tembaga! Pohon Tua, namanya panjang sekali! Aku ingat semua...', 3]], in() { FILM.lagu = 'sedih'; FILM.sembunyi = PEOPLE.filter(q => 'kakeklaras'.includes(q.k) || q.z > Z - 1.7).map(q => q.k); /* the others look on from behind */ H.back = 0; H.right = 1; kameraKe(X - .7, 1.15, Z - .1, .46, 1.8); }, tiap: (_, t, dt) => { jalan(t); hanyut([X - 2.7, Z + .5], dt * 4); } },
-    { kata: [['', 'Ia berhenti. Ia melihat orang di belakangmu.']], in() { kek = 'temu4'; geser = sisih(); redam(.25, .6); kameraKe(X - 4, 1.2, Z, .4, 1.5); }, tiap: (_, t) => geser(t) },
-    { kata: [[KAKEK_, 'Zirah itu.', 2]], in() { H.right = 1; kameraKe(X - .2, 1.2, Z, .34, 1.7); }, tiap: (_, t, dt) => hanyut([X - 3.2, Z - 1], dt * 3) },
+    { kata: [[KAKEK_, 'Penjaga! Aku ingat! Nira, rambutnya tembaga! Pohon Tua, namanya panjang sekali! Aku ingat semua...', 3]], in() { FILM.lagu = 'sedih'; FILM.sembunyi = PEOPLE.filter(q => 'kakeklaras'.includes(q.k) || q.z > Z - 1.7).map(q => q.k); /* the others look on from behind */ H.back = 0; H.right = -1; KAM.k = 1; kameraKe(X + 1, 1.15, Z - .1, .46, 1.8); Object.assign(KAM, KAM.a); }, tiap: (_, t, dt) => hanyut([X + 3.6, Z + .5], dt * 4) },
+    { kata: [['', 'Ia berhenti. Ia melihat orang yang datang bersamamu.']], in() { kek = 'temu4'; balik = 1; redam(.25, .6); kameraKe(X - 2.2, 1.2, Z, .46, 1.5); } },
+    { kata: [[KAKEK_, 'Zirah itu.', 2]], in() { kameraKe(X - .2, 1.2, Z, .34, 1.7); } },
     { kata: [[LARAS_, 'Maaf, Kek. Aku mencari adikku. Ia masih kecil. Ia suka menggambar matahari.', 2]], in() { kameraKe(lx + .2, 1.25, Z, .34, 1.7); } },
     { kata: [[KAKEK_, 'Dulu... dulu aku menunggu di jembatan setiap sore. Enam puluh tahun yang lalu.', 2]], in() { kek = 'temu7'; kameraKe(X - .1, 1.15, Z, .33, 1.4); } },
     { kata: [[KAKEK_, 'Kau terlambat pulang, Kak.', 2]], in() { kek = 'temu6'; sfx('tongkat'); redam(.02, .3); kameraKe(X, 1.2, Z, .28, 1.1); } },
@@ -44,8 +44,8 @@ function momenPulang(usai) {
     { l: 1.7, in() { kak = 'temu3'; sfx('land'); lx = X - 1.35; kameraKe(X - .7, .95, Z, .36, 1.4); } },
     { l: 2.6, in() { dua = 'temu8'; redam(1, 1); kameraKe(X - .5, 1, Z, .3, .8); } },
     { l: 4.2, in() { dua = 'temu9'; FILM.pose = 'adegan0'; sfx('nina'); lamp(X - .4, 1.4, Z + .9, '#ffd9a0', 16, 6, 4); kameraKe(X - .6, 1, Z - .1, .27, .35); } },
-    { kata: [[KIRU_, 'Piip...', 1]], in() { kameraKe(X - 2, .95, Z - .8, .4, 1.2); PET.happy = 1; } },
-    { l: 3, in() { dua = 'temu11'; FILM.pose = 'adegan1'; H.right = 1; H.x = X - 2.6; kameraKe(X - .8, 1.3, Z - .6, .56, .8); }, tiap: p => { jauh = 1.1 * p; } },
+    { kata: [[KIRU_, 'Piip...', 1]], in() { kameraKe(X + 1.6, 1, Z - .2, .44, 1.2); PET.happy = 1; } },
+    { l: 3, in() { dua = 'temu11'; FILM.pose = 'adegan1'; kameraKe(X + .4, 1.3, Z - .6, .58, .8); }, tiap: p => { jauh = 1.7 * p; } },
   ], usai, { gambar, beres() { P.forEach(pulangkan); SC.remove(T); } });
 }
 // ---- the one who wears his own face --------------------------------------------------------------------------------------
@@ -54,12 +54,12 @@ function momenHadap(usai) {
   const gambar = (t, dt) => { if (KEMBAR) { KEMBAR.right = -1; if (dt && api && vr() < dt * 40 * api) burst(KEMBAR.x + (vr() - .5) * 1.4, .1 + vr() * 2, KEMBAR.z + .1, 1, '#ff8a35', 1, { g: -2.4, l: 1 }); } };
   adegan_([
     { l: 2.6, in() { FILM.lagu = 'genting'; pose('adegan10'); redam(.35, .5); dim(.5, 99); H.right = 1; H.back = 0; kameraKe(x + 1.2, 1.5, z, .7, .8); }, tiap: (_, t, dt) => { jalan(t); hanyut([x - 3.3, z + .4], dt * 4); } },
-    { kata: [[KEMBAR_, 'Kau menyalakan tungku-tungkunya. Ia tadi tersenyum. Sudah lama sekali tidak.']], in() { kameraKe(x + 1.5, 1.35, z, .34, 1); } },
+    { kata: [[KEMBAR_, 'Kau menyalakan tungku-tungkunya. Ia tadi tersenyum. Sudah lama sekali tidak.']], in() { kameraKe(x + .7, 1.35, z, .4, 1); } },
     { kata: [[HERO_, 'Kembalikan yang kau ambil.', 1]], in() { FILM.pose = 'adegan3'; kameraKe(H.x + .3, 1.35, z, .36, 1.8); } },
-    { kata: [[KEMBAR_, 'Mengambil? Aku hanya membawakan. Satu pohon apel. Satu lagu. Bau hujan di depan rumah. Ia menggigil, dan kalian semua punya begitu banyak.']], in() { pose('adegan1'); FILM.pose = null; sfx('jelang'); lamp(x + 1.6, 1.4, z + .8, '#ff8a35', 26, 6, 1.4); kameraKe(x + 1.5, 1.35, z, .32, 1.3); } },
+    { kata: [[KEMBAR_, 'Mengambil? Aku hanya membawakan. Satu pohon apel. Satu lagu. Bau hujan di depan rumah. Ia menggigil, dan kalian semua punya begitu banyak.']], in() { pose('adegan1'); FILM.pose = null; sfx('jelang'); lamp(x + 1.6, 1.4, z + .8, '#ff8a35', 26, 6, 1.4); kameraKe(x + .7, 1.35, z, .38, 1.3); } },
     { kata: [[HERO_, 'Itu milik orang.', 1]], in() { kameraKe(H.x + .3, 1.35, z, .36, 1.8); } },
-    { kata: [[KEMBAR_, 'Aku juga terbuat dari itu. Kalau kau ambil semuanya, apa yang tersisa dariku?']], in() { pose('adegan0'); redam(.12, .6); kameraKe(x + 1.5, 1.4, z, .27, 1); } },
-    { kata: [[KIRU_, 'Piip...', 2]], in() { kameraKe(PET.x + .5, .8, PET.z, .4, 1.8); } },
+    { kata: [[KEMBAR_, 'Aku juga terbuat dari itu. Kalau kau ambil semuanya, apa yang tersisa dariku?']], in() { pose('adegan0'); redam(.12, .6); kameraKe(x + .9, 1.4, z, .34, 1); } },
+    { kata: [[KIRU_, 'Piip...', 2]], in() { kameraKe(PET.x + 1.3, 1, PET.z, .42, 1.8); } },
     { kata: [[KEMBAR_, 'Tunjukkan padaku. Semua yang kau bisa, aku juga bisa.']], in() { pose('adegan5'); redam(.6, .8); kameraKe(x + 1.3, 1.4, z, .4, 1.4); } },
     { l: 1.8, in() { api = 1; pose('depan8'); FILM.pose = 'depan8'; sfx('fuse'); shake = .2; dim(.1, 99); for (const a of [H.x, x + 1.6]) ringAt(a, z, 3.4, .7, a === H.x ? '#ffe2a0' : '#ff8a35').soft = 1; lamp(x + 1.6, 1.4, z + .8, '#ff8a35', 44, 8, 1.6); lamp(H.x, 1.4, z + .8, '#ffe2a0', 30, 8, 1.6); kameraKe(x - .3, 1.3, z, .52, 2.4); } },
   ], usai, { gambar, beres() { if (KEMBAR) KEMBAR.pose = null; } });
@@ -91,7 +91,7 @@ function momenNama(usai) {
 // ---- a town that stopped at one evening --------------------------------------------------------------------------------------
 function momenKota(usai) {
   const [tx, tz] = LANDS.senja.menara, x0 = H.x, z0 = H.z; adegan_([
-    { kata: [['', 'Di balik gerbang, kota itu utuh. Meja-meja pesta. Bendera kecil. Lampu-lampu di jendela. Dan tidak satu pun bergerak.']], in() { redam(.3, .5); H.right = 1; H.back = 1; FILM.pose = 'adegan8'; kameraKe(x0 + 1, 1.7, z0 - 1.2, .55, 1.2); }, tiap: (_, t, dt) => { H.x = x0 + .5 * landai(t / 2); H.z = z0 + .5 * landai(t / 2); hanyut([x0 - .6, z0 + .8], dt * 4); if (t > 1.6) kameraKe(Math.min(tx - 3, x0 + 1 + (t - 1.6) * 1.5), 1.8, z0 - 1.8, .72, .9); } },
+    { kata: [['', 'Di balik gerbang, kota itu utuh. Meja-meja pesta. Bendera kecil. Lampu-lampu di jendela. Dan tidak satu pun bergerak.']], in() { redam(.3, .5); H.right = 1; H.back = 1; FILM.pose = 'adegan8'; kameraKe(-24.6, 1.7, 5.2, .58, 1.2); }, tiap: (_, t, dt) => { const p = landai(t / 2.2); H.x = x0 + (-23.1 - x0) * p; H.z = z0 + (6.6 - z0) * p; /* out of the gate, into the square */ hanyut([H.x - 1.2, H.z + .5], dt * 4); if (t > 1.6) kameraKe(Math.min(tx - 3, x0 + 1 + (t - 1.6) * 1.5), 1.8, z0 - 1.8, .72, .9); } },
     { kata: [['', 'Salju menggantung di udara, seperti lupa cara jatuh.']], in() { kameraKe(-21.2, 1.3, 6.4, .42, 1); redam(.12, .8); }, tiap: (_, t, dt) => { KAM.a.d = .42 - Math.min(.1, t * .012); if (vr() < dt * 8) burst(-21.2 + (vr() - .5) * 4, .6 + vr() * 2.4, 6.9, 1, PUTIH, .02, { g: 0, l: 2.4 }); } },
     { l: 3, in() { sfx('ketuk'); kameraKe(tx, 3.4, tz + 1, .86, .9, .4); }, saat: [[1, () => sfx('ketuk')], [2, () => sfx('ketuk')]] },
     { kata: [[KIRU_, 'Piip...?', 1]], in() { H.back = 0; FILM.pose = null; kameraKe(PET.x + .4, .85, PET.z, .4, 2.2); } },

@@ -4,7 +4,7 @@
 const TANDA_ = { // kind: [name below the map, colour of the rim, painted picture or pixel drawing, how big]
   aku: ['Kamu', '#ffffff'], tujuan: ['Tujuan', '#ffe27a'], bos: ['Bos', '#ff3b2b', 'bos', 1.25], monster: ['Monster', '#ff5a44', 'taring', 1], istirahat: ['Api unggun', '#ff9a3a', 'api', 1], peti: ['Peti', '#ffd46a', 0, 1], simpanan: ['Peti simpanan', '#8fdcff', 0, 1], prasasti: ['Prasasti', '#58dcea', 0, 1], bicara: ['Bicara', '#b6e468', 0, 1],
   nyala: ['Lentera', '#9ff6ff', 'lentera', 1], ambil: ['Barang', '#8ff2ff', 'kantong', 1], altar: ['Altar', '#7fffd8', 'fused', 1], lonceng: ['Lonceng', '#f0c060', 'lonceng', 1], jejak: ['Jejak', '#dfe8ff', 'tapak', 1], jalan: ['Jalan', '#e8dcc0', 0, 1], lain: ['Bisa disentuh', '#e8c98a', 'roda', 1] };
-const JENIS_ = { Istirahat: 'istirahat', 'Buka peti': 'peti', 'Simpan barang': 'simpanan', Baca: 'prasasti', Nyalakan: 'nyala', Bicara: 'bicara', Bebaskan: 'bicara', Ambil: 'ambil', 'Ambil api': 'ambil', Gali: 'ambil', 'Sentuh telur': 'ambil', Altar: 'altar', Bunyikan: 'lonceng', Redam: 'lonceng', 'Bunyikan mundur': 'lonceng', 'Ikuti jejak': 'jejak', 'Buka jalan': 'jalan', Naik: 'jalan', Turun: 'jalan', Masuk: 'jalan', 'Ke utara': 'jalan' };
+const JENIS_ = Object.fromEntries([['Istirahat', 'istirahat'], ['Buka peti', 'peti'], ['Simpan barang', 'simpanan'], ['Baca', 'prasasti'], ['Nyalakan', 'nyala'], ['Bicara', 'bicara'], ['Bebaskan', 'bicara'], ['Ambil', 'ambil'], ['Ambil api', 'ambil'], ['Gali', 'ambil'], ['Sentuh telur', 'ambil'], ['Altar', 'altar'], ['Bunyikan', 'lonceng'], ['Redam', 'lonceng'], ['Bunyikan mundur', 'lonceng'], ['Ikuti jejak', 'jejak'], ['Buka jalan', 'jalan'], ['Naik', 'jalan'], ['Turun', 'jalan'], ['Masuk', 'jalan'], ['Ke utara', 'jalan']]);
 const tandaPeta = (() => {
   // Three marks that have no painted picture yet, dot by dot
   const TITIK = {
@@ -23,7 +23,7 @@ const tandaPeta = (() => {
   // What can be seen in this land now: [kind, x, z]; marks of one kind that would cover each other become one
   function daftar(rapat) {
     const L = [], tambah = (k, x, z, d) => { if (!L.some(o => o[0] === k && Math.hypot(o[1] - x, o[2] - z) < d)) L.push([k, x, z]); };
-    for (const q of spots()) if (isSeen(q[0], q[1]) && !/^(Periksa|Sapa)/.test(q[3])) tambah(JENIS_[q[3]] || 'lain', q[0], q[1], rapat * .7);
+    for (const q of spots()) if (isSeen(q[0], q[1]) && !/^(Periksa|Sapa|Look|Greet)/.test(q[3])) tambah(JENIS_[q[3]] || 'lain', q[0], q[1], rapat * .7);
     for (const f of FOES) if (!f.dead && (f.on || KIND[f.k].boss && isSeen(f.x, f.z))) tambah(KIND[f.k].boss ? 'bos' : 'monster', f.x, f.z, rapat);
     tambah('aku', H.x, H.z, 0); const t = target(); if (t) tambah('tujuan', jepit(t.x, 1 - A.w, A.w - 1), t.z, 0); return L;
   }

@@ -38,11 +38,11 @@ function ketuk(i) {
 }
 function berbunyi(i, rapi) {
   const q = A.retak[i], n = landas(); flag('landas' + i); if (n > 1) flag('landas2_'); shake = .5; flash(.45); sfx('lonceng1'); ringAt(q.x, q.z, 9, 1.2, '#ffcf80').soft = 1; burst(q.x, 1.2, q.z, 80, '#ffb050', 5, { l: 1.1, g: 2 }); coins(rapi ? 60 : 30); if (rapi) give('jimat', 1); H.hp = Math.min(maxHp(), H.hp + maxHp() * .3);
-  later(1, () => talk([NYANYI3[n], ...(n === 1 ? [['', 'Di seberang sungai timur, seseorang mengangkat kepala. Ia berdiri persis seperti kau berdiri.']] : [])], () => { gather_(); banner(`Landasan berbunyi: ${n + 1} dari 3`, n > 1 ? 'Batu pijakan muncul di sungai timur' : rapi ? 'Tanpa meleset! 60 keping dan 1 Jimat Tempa' : 'Batu di sungai timur mulai naik'); }));
+  later(1, () => talk([NYANYI3[n], ...(n === 1 ? [['', 'Di seberang sungai timur, seseorang mengangkat kepala. Ia berdiri persis seperti kau berdiri.']] : [])], () => { gather_(); banner(`Landasan berbunyi: ${n + 1} dari 3`, n > 1 ? 'Batu pijakan muncul di sungai timur' : rapi ? `Tanpa meleset! ${kali_(60)} keping dan 1 Jimat Tempa` : 'Batu di sungai timur mulai naik'); }));
 }
 // ---- the riddle of the four bowls ------------------------------------------------------------------------------
 function sulutNama(k) {
-  const f = state.f, [x, z] = A.mangkuk[k]; if (SULUT.includes(k)) return; laku('lentera', x); if (URUT_NAMA[SULUT.length] === k) { SULUT.push(k); sfx('fuse'); lamp(x, 1.6, z + .6, '#ffb450', 24, 8, .8); burst(x, 1.7, z, 30, '#ffc060', 3); if (SULUT.length < 4) return banner(`Mangkuk ${k} menyala`, `${SULUT.length} dari 4`); return later(1, namaPertama); }
+  const f = state.f, [x, z] = A.mangkuk[k]; if (SULUT.includes(k)) return; laku('lentera', x); if (URUT_NAMA[SULUT.length] === k) { SULUT.push(k); sfx('fuse'); lamp(x, 1.6, z + .6, '#ffb450', 24, 8, .8); burst(x, 1.7, z, 30, '#ffc060', 3); if (SULUT.length < 4) return banner(`Mangkuk ${nama_(k)} menyala`, `${SULUT.length} dari 4`); return later(1, namaPertama); }
   SULUT = []; salah++; sfx('no'); shake = .25; burst(x, 1.4, z, 30, '#5a4a46', 2.4); serbu('Bukan begitu urutannya', 24.4, 5, [salah % 2 ? ['belut', 'kelelawar', 'kelelawar'] : ['penempa', 'belut', 'kelelawar']], A.wild, () => banner('Mangkuknya padam', salah > 1 ? 'Baca ketiga prasasti, atau tanya Laras' : 'Prasasti di kawah menulis urutannya'));
 }
 function namaPertama() {
@@ -62,7 +62,7 @@ function goalKawah(W) {
   if (!f.nama1) return [`Nyalakan empat mangkuk menurut urutan di prasasti (${SULUT.length}/4)`, K(23.8, 5)]; return ['Dekati gerbang Kota Penempa', K(26.6, 5)];
 }
 function spotsKawah(o) {
-  const f = state.f; if (state.area !== 'kawah') return; o.push([-24.5, 11.1, 1.8, 'Istirahat', rest]); if (SERBU) return; A.retak.forEach((q, i) => { if (!f['landas' + i]) o.push([q.x, q.z + .7, 1.6, f.palubara ? 'Pukul' : 'Periksa', () => ketuk(i)]); }); if (!f.nama1) for (const k of URUT_NAMA) if (!SULUT.includes(k)) o.push([A.mangkuk[k][0], A.mangkuk[k][1] + .75, 1.5, `Nyalakan ${k}`, () => sulutNama(k)]);
+  const f = state.f; if (state.area !== 'kawah') return; o.push([-24.5, 11.1, 1.8, 'Istirahat', rest]); if (SERBU) return; A.retak.forEach((q, i) => { if (!f['landas' + i]) o.push([q.x, q.z + .7, 1.6, f.palubara ? 'Pukul' : 'Periksa', () => ketuk(i)]); }); if (!f.nama1) for (const k of URUT_NAMA) if (!SULUT.includes(k)) o.push([A.mangkuk[k][0], A.mangkuk[k][1] + .75, 1.5, `Nyalakan ${nama_(k)}`, () => sulutNama(k)]);
   if (landas() < 3) o.push([11, 5, 1.6, 'Periksa', () => talk([['', landas() ? 'Beberapa batu pijakan sudah naik, tapi belum cukup untuk menyeberang. Landasan yang lain masih diam.' : 'Sungai lahar yang lebar. Di dasarnya terlihat batu-batu pijakan, terlalu dalam untuk diinjak. Batu itu bergetar mengikuti sesuatu.']])]);
 }
 function langkahKawah() { // true when something began

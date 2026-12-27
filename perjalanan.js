@@ -21,7 +21,7 @@ const TIPS = [
   'Di Kawah Bara, dua ketukan berarti lahar segera naik. Batu yang pucat dan tinggi selalu kering.',
   'Lahar juga melukai penempa dan puputan. Belut dan kelelawar tidak peduli.',
   'Binatang puputan menarik napas dulu sebelum meniup. Bertahan membuatmu tidak mudah terseret.',
-  'Batu, peti, dan semak bisa dilompati. Pohon dan dinding tidak.',
+  'Pohon, semak, dan batu kecil bisa dilewati begitu saja. Batu besar dan peti harus dilompati.',
   'Zirah dan senjata baru langsung mengubah penampilan Paladin.',
 ];
 const wait_ = n => new Promise(f => setTimeout(f, n)), strip_ = {};
@@ -31,7 +31,7 @@ function strip(c, img, B, names, W, T, key) {
   names.forEach((n, i) => { const [x, y, w, h, px, py] = B[n]; (typeof img === 'function' ? img : (g, ...a) => g.drawImage(img, ...a))(q, x, y, w, h, Math.round(W * (i + .5) - px), T - 6 - py, w, h); });
 }
 function potret_() { // the screen as it is now, held still: a phone needs a moment to build a land, and a black screen in between blinks
-  const c = $('fi'), g = $('c'); if (scene === 'title' || !A) { c.width = 1; c.height = 1; return; } const n = Math.min(1, 900 / g.width); c.width = Math.round(g.width * n); c.height = Math.round(g.height * n); draw(TIME.value, 0); c.getContext('2d').drawImage(g, 0, 0, c.width, c.height);
+  const c = $('fi'), g = $('c'); if (scene === 'title' || !A) { c.width = 1; c.height = 1; return; } const n = Math.min(1, 1500 / g.width); c.width = Math.round(g.width * n); c.height = Math.round(g.height * n); draw(TIME.value, 0); c.getContext('2d').drawImage(g, 0, 0, c.width, c.height);
 }
 function curtain(id) { // hang the picture and set the two runners off
   const s = stage(); $('fn').textContent = LANDS[id].name; $('fn').append(Object.assign(document.createElement('small'), { textContent: `Monster level ${tingkat('', 0, id)}` })); $('ft').textContent = LANDS[id].sela ? LANDS[id].sub : TIPS[state.tip = ((state.tip ?? -1) + 1) % TIPS.length]; // the short roads are crossed too fast to read a tip

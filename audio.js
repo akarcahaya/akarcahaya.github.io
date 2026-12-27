@@ -87,7 +87,7 @@ const lastS = {}, kiru = { usia: () => typeof state === 'object' && state && sta
   suara(t, o, f, dur, v, up = 1.3, end = .8) { const u = kiru.usia(), k = [1, .62, .36][u]; voice(f * k, t, dur * (1 + u * .25), u ? 'sawtooth' : 'triangle', v * (u ? .8 : 1), o, { mid: f * k * up, slide: f * k * end, lp: [4200, 1700, 950][u], q: 2, a: .02 }); if (u) hiss(t, dur, v * .22, 700, o, 'bandpass', 400); },
   gigit(t, o) { kiru.suara(t, o, 760, .15, .17, 1.25, .6); pukul('tak', t + .03, .14, o, 1.1 - kiru.usia() * .15); }, senang(t, o) { kiru.suara(t, o, 820, .12, .13, 1.4, 1.2); kiru.suara(t + .15, o, 980, .16, .13, 1.35, 1); }, gumam(t, o) { kiru.suara(t, o, 640, .2, .07, 1.12, .9); }, lolong(t, o) { const k = [1, .66, .42][kiru.usia()]; for (const [m, v] of [[1, .2], [1.006, .12], [2, .05]]) voice(520 * k * m, t, 1.5, 'triangle', v, o, { mid: 900 * k * m, at: .35, slide: 600 * k * m, a: .16, tahan: .5 }); }, sakit(t, o) { kiru.suara(t, o, 1050, .22, .16, .9, .5); },
 };
-Object.assign(SFX, { kiru_gigit: kiru.gigit, kiru_senang: kiru.senang, kiru_gumam: kiru.gumam, kiru_lolong: kiru.lolong, kiru_sakit: kiru.sakit });
+Object.assign(SFX, { kiru_gigit: kiru.gigit, kiru_senang: kiru.senang, kiru_gumam: kiru.gumam, kiru_lolong: kiru.lolong, kiru_sakit: kiru.sakit, kiru_tanya: kiru.gumam, kiru_rengek: kiru.sakit });
 function tempatkan(at, bus) { // from where it is heard: softer far away, and on its own side
   const ac = audio.ac, dx = at.x - H.x, d = Math.hypot(dx, (at.z - H.z) * 1.2), g = ac.createGain(); g.gain.value = (at.v || 1) / (1 + (d / 6.5) ** 2); if (!ac.createStereoPanner) { g.connect(bus); return g; } const p = ac.createStereoPanner(); p.pan.value = clamp(dx / 10, -.75, .75); g.connect(p); p.connect(bus); return g;
 }

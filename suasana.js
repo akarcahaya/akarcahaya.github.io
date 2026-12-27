@@ -32,7 +32,7 @@ function suasana(now) { // called with the music, a few times a second it looks 
 let gumam_ = 0;
 // ---- feet -----------------------------------------------------------------------------------------------------
 function pijak(x, z, lari) { // the ground answers, and the plates of the armour with it
-  if (!audio || !audio.bus) return; const a = dekatnya(), w = waterD(x, z), v = lari ? 1 : .62, lahar = A.lahar || A.stream && A.stream.lahar; sfx(diEs(x, z) || lantaiLicin() ? 'kaki_es' : a === 'lembah' || a === 'senja' && !(A.cair && A.cair(x, z)) ? 'kaki_salju' : onBridge(x, z) ? 'kaki_kayu' : !lahar && !(A.stream && A.stream.jurang) && w < 1.25 ? 'kaki_air' : ['kawah', 'kota', 'dasar', 'telaga', 'senja', 'pucuk', ...LANTAI].includes(a) ? 'kaki_batu' : a === 'tebing' ? 'kaki_abu' : a === 'puncak' ? 'kaki_kayu' : leafAt(x, z) > .5 ? 'kaki_rumput' : a === 'rawa' ? 'kaki_becek' : 'kaki_rumput', { x, z, v }, 'suasana');
+  if (!audio || !audio.bus) return; const a = dekatnya(), w = waterD(x, z), v = lari ? 1 : .62, lahar = A.lahar || A.stream && A.stream.lahar; sfx(diEs(x, z) || lantaiLicin() ? 'kaki_es' : a === 'lembah' || a === 'senja' && !(A.cair && A.cair(x, z)) ? 'kaki_salju' : onBridge(x, z) ? 'kaki_kayu' : !lahar && !(A.stream && A.stream.jurang) && w < 1.25 ? 'kaki_air' : naikBatu(x, z) > .06 || ['kawah', 'kota', 'dasar', 'telaga', 'senja', 'pucuk', ...LANTAI].includes(a) ? 'kaki_batu' : a === 'tebing' ? 'kaki_abu' : a === 'puncak' ? 'kaki_kayu' : leafAt(x, z) > .5 ? 'kaki_rumput' : a === 'rawa' ? 'kaki_becek' : 'kaki_rumput', { x, z, v }, 'suasana');
 }
 const zirah_ = (t, o) => pukul('kecrek', t + .015, .05, o, .42 + vr() * .1);
 Object.assign(SFX, {

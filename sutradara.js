@@ -4,13 +4,16 @@
 'use strict';
 let FILM = null; // the scene being played: moments, which one, seconds in it, and what the figures were told
 const KAM = { k: 0, to: 0, x: 0, y: 0, z: 0, d: 1, s: 1, v: 2, a: { x: 0, y: 0, z: 0, d: 1, s: 1 } }; // the scene's own camera: how much it rules, its aim, distance, slope and speed
-const kameraKe = (x, y, z, d, v = 2, s = 1) => { Object.assign(KAM.a, { x, y, z, d, s }); KAM.v = v; if (KAM.k < .01) Object.assign(KAM, KAM.a); };
+let RUANG = 0; // how far the picture is lifted, so that the words cover nobody's feet
+const kotakKata = L => 66 + 27 * (Math.ceil(L[1].length * 9.6 / (Math.min(680, LAYAR.w - 28) - 60)) + (L[0] ? 1 : 0)), kameraKe = (x, y, z, d, v = 2, s = 1) => { Object.assign(KAM.a, { x, y, z, d, s }); KAM.v = v; if (KAM.k < .01) Object.assign(KAM, KAM.a); };
 const redam = (v, s = .4) => { if (audio && audio.bus) { const g = audio.bus.lagu.gain, t = audio.ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(v, t, s); } }; // the music steps back
 const bobot = () => KAM.k * KAM.k * (3 - 2 * KAM.k), alih = (a, b) => a + (b - a) * bobot();
 function kameraFilm(dt, J, wide) { // after the camera of the game has been placed
   kameraFilm.J = J; bicara(dt); /* it stops where it was going: a camera that has arrived must not step back again, or every talk trembles */ KAM.k = KAM.to > KAM.k ? Math.min(KAM.to, KAM.k + dt / (KAM.obrol ? tune.bicara_masuk : tune.film_masuk)) : Math.max(KAM.to, KAM.k - dt / (KAM.obrol ? tune.bicara_keluar * (state.fight || state.bossOn ? .5 : 1) : tune.film_keluar)); if (!KAM.k) return;
   const q = 1 - Math.exp(-dt * KAM.v); for (const n of ['x', 'y', 'z', 'd', 's']) KAM[n] += (KAM.a[n] - KAM[n]) * q;
-  const P = CAM.position, d = KAM.d * J, sh = shake * tune.shake * (1 - bobot() + KAM.d) * (scene === 'talk' ? tune.bicara_getar : 1); P.set(alih(look.x, KAM.x), alih(OFF.y * J, KAM.y + OFF.y * d * KAM.s), alih(look.z + OFF.z * J, KAM.z + OFF.z * d)); P.x += (vr() - .5) * sh * 2; P.y += (vr() - .5) * sh * 2; CAM.lookAt(alih(look.x, KAM.x), alih(.5, KAM.y), alih(look.z + (wide ? 0 : 1.3), KAM.z));
+  { const S = LAYAR.h, to = FILM && SAY && KAM.a.d < .72 && KAM.a.s > .5 ? Math.max(0, Math.min(.12, (kotakKata(SAY.lines[SAY.i]) + 8 - S * .16) / 2 / S)) : 0; RUANG += (to - RUANG) * (1 - Math.exp(-dt * 2.4)); }
+  const D_ = Math.hypot(OFF.y, OFF.z), naik_ = RUANG * 2 * D_ * J * KAM.d * Math.tan(CAM.fov * Math.PI / 360) * D_ / OFF.y;
+  const P = CAM.position, d = KAM.d * J, sh = shake * tune.shake * (1 - bobot() + KAM.d) * (scene === 'talk' ? tune.bicara_getar : 1); P.set(alih(look.x, KAM.x), alih(OFF.y * J, KAM.y + OFF.y * d * KAM.s), alih(look.z + OFF.z * J, KAM.z + naik_ + OFF.z * d)); P.x += (vr() - .5) * sh * 2; P.y += (vr() - .5) * sh * 2; CAM.lookAt(alih(look.x, KAM.x), alih(.5, KAM.y), alih(look.z + (wide ? 0 : 1.3), KAM.z + naik_));
 }
 // ---- every talk: the camera comes to the one who speaks -------------------------------------------------------------
 let TEMU = null, CAKAP = null; // the place he used last; the line the camera is looking at
@@ -19,15 +22,21 @@ function dimana(w) { // where the one who speaks stands, when he can be seen
   if (w === HERO_) return H; let p = w === KIRU_ ? state.f.kiru && !PET.masuk && PET : w === KEMBAR_ ? KEMBAR : w === TREE_ ? state.area === 'padang' && { x: 8.6, z: -1.2 } : w === MUSIM_ && !MA.on ? !MA.sembunyi && state.area === 'pucuk' && MA : w === KING_ || w === TUNGKU_ || w === MUSIM_ ? FOES.find(f => KIND[f.k].boss && !f.dead) : PEOPLE.find(q => q.k === (w === LARAS_ ? 'laras' : ORANG[w] || w.toLowerCase())) || KAWAN && KAWAN.k === w.toLowerCase() && KAWAN;
   if (!p && TEMU) p = { x: TEMU[0], z: TEMU[1] }; return p && Math.hypot(p.x - H.x, p.z - H.z) < 7.5 ? p : null;
 }
+let TEMPAT = null; // where he steps to when a talk begins, so that he neither covers the one he speaks with nor hides behind them
+function samping(q) {
+  TEMPAT = null; if (!q || q === H || q === PET || !q.fig || H.act || H.y || KIND[q.k] && KIND[q.k].boss) return; const dx = H.x - q.x, dz = H.z - q.z, g = tune.bicara_jarak; if (Math.abs(dx) >= g - .12 && Math.abs(dz) < 1.1) return;
+  const s = Math.abs(dx) > .15 ? Math.sign(dx) : -H.right; for (const depan of [1, 0]) for (const [a, z] of [[s, .12], [s, .5], [-s, .12], [-s, .5], [s, .9], [-s, .9]]) { const x = q.x + a * g; if (depan && ![.9, 1.6].every(d => free3(x, q.z + z + d))) continue; /* first a spot with nothing standing before it */ if ([0, .5].every(p => free3(H.x + (x - H.x) * (1 - p), H.z + (q.z + z - H.z) * (1 - p) + (p ? .3 : 0))) && !PEOPLE.some(o => o !== q && Math.hypot(o.x - x, o.z - q.z - z) < .8)) { TEMPAT = [x, q.z + z, q]; return; } }
+}
+function geserKe(dt) { if (!TEMPAT) return; const [x, z, q] = TEMPAT, a = x - H.x, b = z - H.z, l = Math.hypot(a, b), v = 3.4 * dt; if (l <= v || l < .03) { H.x = x; H.z = z; H.ph = 0; H.right = q.x > x ? 1 : -1; TEMPAT = null; return; } H.x += a / l * v; H.z += b / l * v; if (Math.abs(a) > .2) H.right = a > 0 ? 1 : -1; H.ph = (H.ph || 0) + dt * 5; }
 function bicara(dt) {
   if (FILM) { if (CAKAP) { CAKAP = null; document.body.classList.remove('cakap', 'panjang'); } return; }
   const s = scene === 'talk' && !TALE && SAY, L = s && s.lines, ada = s && L.some(l => l[0] && l[0] !== RUNE); // a sign or a hint is only read
   if (!ada) { if (CAKAP) { CAKAP = null; document.body.classList.remove('cakap', 'panjang'); KAM.to = 0; redam(1, .7); } return; }
-  if (!CAKAP) { document.body.classList.add('cakap'); redam(.5, .5); } if (CAKAP && CAKAP.s === s && CAKAP.i === s.i) { KAM.a.d = Math.max(KAM.a.d - dt * .006, CAKAP.d - .06); return; } // it creeps closer while the line lasts
-  const baru = !CAKAP || CAKAP.s !== s, w = L[s.i][0], lawan = L.find(l => l[0] && l[0] !== HERO_ && l[0] !== RUNE && l[0] !== KIRU_), q = lawan && dimana(lawan[0]) || state.f.kiru && L.some(l => l[0] === KIRU_) && dimana(KIRU_) || H; if (baru) { document.body.classList.toggle('panjang', L.length > 2); if (Math.abs(q.x - H.x) > .3 && !H.act) H.right = q.x > H.x ? 1 : -1; }
+  if (!CAKAP) { document.body.classList.add('cakap'); redam(.5, .5); } geserKe(dt); if (CAKAP && CAKAP.s === s && CAKAP.i === s.i) { KAM.a.d = Math.max(KAM.a.d - dt * .006, CAKAP.d - .06); return; } // it creeps closer while the line lasts
+  const baru = !CAKAP || CAKAP.s !== s, w = L[s.i][0], lawan = L.find(l => l[0] && l[0] !== HERO_ && l[0] !== RUNE && l[0] !== KIRU_), q = lawan && dimana(lawan[0]) || state.f.kiru && L.some(l => l[0] === KIRU_) && dimana(KIRU_) || H; if (baru) { document.body.classList.toggle('panjang', L.length > 2); if (Math.abs(q.x - H.x) > .3 && !H.act) H.right = q.x > H.x ? 1 : -1; samping(q); }
   const p = w && dimana(w) || (w ? q : null), o = p === H || !p ? q : H, u = p ? .64 : .5, a = p || H, [jauh, tinggi] = TUBUH[w] || TUBUH[lawan && lawan[0]] || [0, 0], d = Math.min(1, (L.length < 2 ? .72 : tune.bicara_dekat) + Math.max(0, Math.abs(a.x - o.x) - 1.6) * .07 + Math.abs(a.z - o.z) * .03 + jauh);
   // The words and the face take the bottom of the screen: the figures are set in the middle of what is left
-  const S = LAYAR.h, kotak = 66 + 27 * (Math.ceil(L[s.i][1].length * 9.6 / (Math.min(680, LAYAR.w - 28) - 60)) + (w ? 1 : 0)) + (w ? 105 : 0), naik = Math.max(0, Math.min(.34, (kotak + 22 - S * .04) / 2 / S)), J = kameraFilm.J || 1, D = Math.hypot(OFF.y, OFF.z), lihat = 2 * D * J * d * Math.tan(CAM.fov * Math.PI / 360);
+  const S = LAYAR.h, kotak = LAYAR.h <= 430 ? 34 + 20.4 * (Math.ceil(L[s.i][1].length * 7.3 / (Math.min(560, LAYAR.w - 24) - 66)) + (w ? 1 : 0)) : kotakKata(L[s.i]) + (w ? 105 : 0) /* a phone on its side: a low box, the face stands beside the figures */, naik = Math.max(0, Math.min(.34, (kotak + 22 - S * .04) / 2 / S)), J = kameraFilm.J || 1, D = Math.hypot(OFF.y, OFF.z), lihat = 2 * D * J * d * Math.tan(CAM.fov * Math.PI / 360);
   KAM.obrol = KAM.to = 1; kameraKe(a.x * u + o.x * (1 - u), .9 + tinggi, a.z * u + o.z * (1 - u) + naik * lihat * D / OFF.y, d, 1.7); CAKAP = { s, i: s.i, d };
 }
 function minggir(p) { // a neighbour who stands before the ones who talk dissolves until they are done

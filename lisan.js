@@ -17,11 +17,12 @@ const lisan = (() => {
     for (const [a_, b_, c_, d, j] of L) { const a = a_ * besar, b = b_ * besar, c = c_ * besar; const n = d * LAJU | 0; let p = 0; for (let i = 0; i < n; i++) { const u = i / n, f = u < .45 ? a + (b - a) * Math.sin(u / .9 * Math.PI) : b + (c - b) * (1 - Math.cos((u - .45) / .55 * Math.PI)) / 2, g = Math.min(1, i / 260, (n - i) / 700) * (1 - (k === 'takut' ? .45 : .14) * (.5 + .5 * Math.sin(i / LAJU * (k === 'takut' ? 88 : 190)))); p += 6.283185 * f / LAJU; y[at + i] = g * (Math.sin(p) + .3 * Math.sin(2 * p) + .1 * Math.sin(3 * p) + (vr() - .5) * .16); } at += (d + j) * LAJU | 0; }
     return rapat(y);
   }
+  const tutur = t => { const u = stage(); return u ? t.replace(/(?:Piip|Peep)(?=!)/g, u > 1 ? 'Auuu' : 'Wuuf').replace(/Piip|Peep/g, u > 1 ? 'Grrm' : 'Wuuf') : t; }; // what Kiru says is written as it sounds at his age
   const minta = {}, hilang = new Set(), buka = new Map(); // packs asked for, lines without a voice, sounds ready to play
   const muat = b => minta[b] || (minta[b] = new Promise(ok => { if (SUARA_['bab' + b]) return ok(1); const s = document.createElement('script'); s.src = `assets/suara${b}.js`; s.onload = () => ok(1); s.onerror = () => { delete minta[b]; s.remove(); ok(0); }; document.head.append(s); }));
   const siapkan = a => muat(a === 'pembuka' ? 0 : ['kawah', 'kota', 'dasar', 'telaga'].includes(a) ? 2 : ['lembah', 'senja', 'pucuk', ...LANTAI].includes(a) ? 3 : 1); // the voices of the chapter we are in
   async function ambil(w, t) { // the sound of a line, or null
-    const k = w + '|' + pembuka(t); if (buka.has(k)) return buka.get(k); if (!SUARA_[k]) for (const b of w ? [1, 2, 3] : [0]) { await muat(b); if (SUARA_[k]) break; } if (!SUARA_[k]) { hilang.add(k); return null; }
+    const A_ = window.ASAL_ || {}, k = w + '|' + (A_[t] || A_[pembuka(t)] || pembuka(t)); /* the voices speak Indonesian, whatever is written */ if (buka.has(k)) return buka.get(k); if (!SUARA_[k]) for (const b of w ? [1, 2, 3] : [0]) { await muat(b); if (SUARA_[k]) break; } if (!SUARA_[k]) { hilang.add(k); return null; }
     const s = atob(SUARA_[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); const b = await new Promise((ok, no) => { const p = audio.ac.decodeAudioData(u.buffer, ok, no); if (p && p.catch) p.catch(no); }); buka.set(k, b); if (buka.size > 24) buka.delete(buka.keys().next().value); return b;
   }
   let kini = null, giliran = 0; const siap = () => audio && audio.bus && !audio.dead && !muted && audio.ac.state === 'running';
@@ -30,7 +31,8 @@ const lisan = (() => {
   }
   function diam() { giliran++; if (kini && audio) { const t = audio.ac.currentTime; kini.g.gain.setTargetAtTime(0, t, .02); try { kini.s.stop(t + .15); } catch (e) { /* over already */ } } kini = null; }
   function cicit(k, at, tutup) { // tutup: heard through a shell
-    if (!siap()) return; let o = at ? tempatkan(at, audio.bus.efek) : audio.bus.efek; if (tutup) { const f = audio.ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.connect(o); o = f; } putar(kicau(k, [1, .74, .5][stage()]), tutup ? .4 : .15, o);
+    if (!siap()) return; if (stage() && !tutup && gema.buka.k_tanya) return sfx({ takut: 'kiru_rengek', tanya: 'kiru_tanya', senang: 'kiru_senang', rindu: 'kiru_gumam' }[k], at); // grown: a deep chest, recorded
+    let o = at ? tempatkan(at, audio.bus.efek) : audio.bus.efek; if (tutup) { const f = audio.ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.connect(o); o = f; } putar(kicau(k, [1, .74, .5][stage()]), tutup ? .4 : .15, o);
   }
   function mulai(w, t, rasa, m) { // a new line is on the page; m: the face beside it
     diam(); if (!w && !(FILM && FILM.narasi) || !siap()) return; if (w === KIRU_) return cicit(KICAU[rasa] ? rasa : kicauDari(t)); if (w === RUNE) return mulaiUcap(w); const g = giliran, at = performance.now();
@@ -40,5 +42,5 @@ const lisan = (() => {
     if (!siap()) return; diam(); const g = giliran, at = performance.now(); ambil(w, t).then(b => { if (b && g === giliran && siap() && scene === 'play' && performance.now() - at < 1500) kini = putar(b, tune.suara_tokoh * tune.sapa_keras * KUAT[rasaDari(t, 0)], tempatkan({ x: p.x, z: p.z }, audio.bus.efek)); }).catch(() => { /* then only the words are seen */ });
   }
   const lanjut = (w, n, t) => { if (w === RUNE) ucap(w, n, t[n - 1]); }; // only the old stones murmur on
-  return { mulai, sapa, lanjut, diam, cicit, kicau, pembuka, siapkan, ambil, rasaDari, hilang };
+  return { tutur, mulai, sapa, lanjut, diam, cicit, kicau, pembuka, siapkan, ambil, rasaDari, hilang };
 })();

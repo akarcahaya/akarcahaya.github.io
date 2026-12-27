@@ -8,7 +8,7 @@ Object.assign(BARANG, {
   bomduri: { k: 'pakai', n: 'Bom Duri', d: () => 'Dilempar ke musuh terdekat. Durinya melukai dan melimbungkan semua di sekitarnya.', use: () => lemparBom() },
 });
 const RESEP = [ // k: what it makes, j: how many, b: from what, buka: when it is known, dari: who teaches it
-  { k: 'ramuan', j: 2, b: [['getah', 2], ['embun', 1]], buka: () => true, dari: '' },
+  { k: 'ramuan', j: 1, b: [['getah', 3], ['embun', 1]], buka: () => true, dari: '' },
   { k: 'roti', j: 1, b: [['cendawan', 2], ['getah', 1]], buka: () => state.f.nira, dari: 'Berkenalan dengan Nira di Hutan Kabut' },
   { k: 'jimat', j: 1, b: [['inti', 2], ['embun', 1]], buka: () => state.f.tempa1, dari: 'Menempa sekali di tungku Bram' },
   { k: 'bomduri', j: 2, b: [['duri', 3], ['inti', 1]], buka: () => state.f.lidah, dari: 'Mengalahkan Golem Rawa' },
