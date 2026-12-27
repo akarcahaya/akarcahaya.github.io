@@ -15,7 +15,7 @@ const TIPS = [
   'Monster berkilau emas lebih kuat, tapi hadiahnya berlipat.',
   'Tekan pedang saat melompat untuk menghantam sekeliling dari udara.',
   'Makin tinggi tempaan, makin besar risikonya. Jimat Tempa menahan penurunan.',
-  'Tanda seru biru di atas warga berarti ada misi sampingan atau hadiah.',
+  'Tanda buku biru di atas warga berarti ada misi sampingan atau hadiah.',
   'Ngengat Bara lemah saat hinggap di api. Pancing ia ke mangkuk yang menyala.',
   'Angin di jembatan tebing tidak bisa mendorong orang yang mengangkat perisai.',
   'Di Kawah Bara, dua ketukan berarti lahar segera naik. Batu yang pucat dan tinggi selalu kering.',

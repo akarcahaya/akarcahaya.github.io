@@ -9,7 +9,7 @@ const guide = (() => {
   // when: may it appear; done: has it been done; hold: seconds after which reading counts as done; at: what glows
   const STEP = [
     { id: 'jalan', kb: 'W A S D', i: 'sepatu', n: 'Berjalan', d: () => A_('Geser roda gerak ke arah tujuanmu.', 'Tekan W A S D atau tombol panah.'), at: '#pad', when: () => 1, go: () => was.x = [H.x, H.z], done: () => Math.hypot(H.x - was.x[0], H.z - was.x[1]) > 2.4 },
-    { id: 'misi', at: () => { const t = target(); return drawHud.arrow || t && spot(t.x, 1.6, t.z); }, i: 'cerita', n: 'Ikuti tanda seru', d: () => 'Tanda seru emas adalah misimu. Panah kuning menunjuk arahnya.', when: () => knows('jalan') && goal(), hold: 7 },
+    { id: 'misi', at: () => { const t = target(); return drawHud.arrow || t && spot(t.x, 1.6, t.z); }, i: 'jurnal', n: 'Ikuti tanda buku', d: () => 'Tanda buku emas adalah misimu. Panah kuning menunjuk arahnya.', when: () => knows('jalan') && goal(), hold: 7 },
     { id: 'pakai', kb: 'E', i: 'cerita', n: 'Bicara dan memakai', d: () => A_('Sentuh tombol kayu yang muncul di bawah.', 'Tekan E saat tulisannya muncul.'), at: '#e', when: () => HERE, done: () => did.pakai, stay: () => HERE },
     { id: 'serang', kb: 'J', f: 1, i: 'kuat', n: 'Menyerang', d: () => A_('Sentuh tombol pedang. Ketuk beruntun untuk tiga tebasan.', 'Tekan J. Tekan beruntun untuk tiga tebasan.'), at: '#s', when: () => near(7), done: () => H.act === 'strike' && H.co > 1 },
     { id: 'tangkis', kb: 'L', f: 1, i: 'tahan', n: 'Menangkis', d: () => `${A_('Tahan tombol perisai', 'Tahan L')} saat tanda seru muncul.`, at: '#g', when: () => !ksatria() && knows('serang') && near(6), done: () => H.gt > .15, hold: 14 },
@@ -44,7 +44,7 @@ const guide = (() => {
     { id: 'tempa', at: () => who('bram'), i: 'tempa', n: 'Tungku Bram', d: () => 'Tempaan pertama pasti berhasil. Sesudah itu baca dulu peluangnya.', when: () => state.f.tungku && !near(9), done: () => did.tempa, hold: 12 },
     { id: 'bahan', i: 'duri', n: 'Bahan tempa', d: () => 'Tiap jenis monster menjatuhkan bahan yang berbeda.', when: () => knows('tempa') && state.f.tempa1 && !near(9), hold: 9 },
     { id: 'jurnal', kb: 'Q', i: 'jurnal', n: 'Halaman Misi', d: () => `${A_('Buka Menu, lalu Misi', 'Tekan Q')} untuk melihat semua misi.`, at: '#mo', when: () => SIDE.some(s => state.f[s.on]) && !near(9), done: () => did.misi, hold: 20 },
-    { id: 'warga', at: () => { const p = PEOPLE.find(p => offers({ bram, nira, sura }[p.k])); return p && who(p.k); }, i: 'seru', n: 'Tanda seru biru', d: () => 'Warga ini punya misi sampingan atau hadiah.', when: () => PEOPLE.some(p => offers({ bram, nira, sura }[p.k]) && Math.hypot(p.x - H.x, p.z - H.z) < 7) && !near(9), hold: 9 },
+    { id: 'warga', at: () => { const p = PEOPLE.find(p => offers({ bram, nira, sura }[p.k])); return p && who(p.k); }, i: 'jurnal', n: 'Tanda buku biru', d: () => 'Warga ini punya misi sampingan atau hadiah.', when: () => PEOPLE.some(p => offers({ bram, nira, sura }[p.k]) && Math.hypot(p.x - H.x, p.z - H.z) < 7) && !near(9), hold: 9 },
     { id: 'gelombang', now: 1, i: 'seru', n: 'Bertahan', d: () => 'Kalahkan semua gelombang, dan jangan pergi terlalu jauh.', when: () => SERBU, hold: 7 },
     { id: 'api', at: () => HERE && spot(HERE[0], .9, HERE[1]), i: 'api', n: 'Api unggun', d: () => 'Istirahat memulihkan darah, menyimpan, dan memanggil monster kembali.', when: () => HERE && HERE[3] === 'Istirahat' && knows('pakai'), hold: 9, stay: () => HERE },
   ];
@@ -92,13 +92,13 @@ const guide = (() => {
     ['jiwa', 'MP', `Batang biru, dipakai semua jurus termasuk jurus Kiru. Biayanya tertulis di halaman Jurus. MP tidak pulih sendiri di perjalanan. Yang mengisinya: beristirahat di api unggun (penuh), Ramuan Biru (${A_('botol biru', 'tombol B')}) dan perlengkapan yang bertuliskan MP di Tas. Racik Ramuan Biru di api unggun mana pun dari 3 Cangkang Duri. Sifat Jiwa menambah MP maksimal.`],
     ['sepatu', 'SP', `Batang kuning, dipakai untuk menghindar, menangkis, serangan berat, serangan dari udara, dan berlari saat bertarung. Pulih sendiri dengan cepat. Kalau habis, kamu terengah sebentar. Tebasan biasa selalu gratis.`],
     ['ramuan', 'Ramuan', `${A_('Botol merah', 'Tombol H')} memulihkan darah. Racik dari Getah Merah dan Embun Jernih, beli dari Nira, atau temukan di peti. Kalau habis, api unggun memberimu ${tune.ramuan_api}. Ramuan Biru memulihkan ${pct(tune.rb_pulih)} MP, paling banyak dibawa ${tune.rb_maks}. Pasang di tombol cepat dari Tas.`, 'ramuan'],
-    ['cerita', 'Misi', 'Tanda seru emas menandai tujuan cerita, di layar, di dunia, dan di peta. Panah kuning menunjuk arahnya.', 'misi'],
+    ['jurnal', 'Misi', 'Tanda buku emas menandai tujuan cerita, di layar, di dunia, dan di peta. Panah kuning menunjuk arahnya.', 'misi'],
     ['gulungan', 'Peta', `${A_('Sentuh peta bulat', 'Tombol P')} untuk peta wilayah. Tombol Peta negeri di sana membawamu ke tempat yang pernah dikunjungi.`, 'peta'],
     ['vital', 'Level dan status', 'Mengalahkan monster memberi pengalaman. Naik level memberi 2 poin status dan 1 poin jurus.', 'poin'],
     ['tas', 'Perlengkapan', 'Peti dan bos memberi senjata, zirah, dan aksesori. Yang dikenakan langsung mengubah tampilan Paladin.'],
     ['tempa', 'Menempa', 'Bram menempa pedang dan zirah sampai +5. Makin tinggi, makin besar kemungkinan gagal, dan +4 serta +5 bisa turun tingkat. Peluang dan risikonya tertulis di setiap tempaan. Jimat Tempa menahan penurunan.'],
     ['keping', 'Keping dan bahan', 'Monster menjatuhkan keping dan bahan. Nira menjual ramuan dan punya meja racik. Sura memberi buruan berhadiah keping.'],
-    ['seru', 'Misi sampingan', 'Tanda seru biru di atas warga berarti ada misi atau hadiah. Semuanya tercatat di halaman Misi.'],
+    ['jurnal', 'Misi sampingan', 'Tanda buku biru di atas warga berarti ada misi atau hadiah. Semuanya tercatat di halaman Misi.'],
     ['buru', 'Monster emas dan sarang', 'Monster berkilau emas lebih kuat dan membawa hadiah berlipat. Sarang yang sering dibersihkan juga dihuni monster yang lebih kuat.'],
     ['ikat', 'Kiru', 'Bertarung sendiri di sampingmu. Supaya tumbuh, ia harus cukup makan sari cahaya dan lulus ujian di pelita Hutan Kabut. Pertumbuhannya boleh ditunda.'],
     ['sari', 'Sari cahaya', 'Dijatuhkan monster. Makanan supaya Kiru tumbuh, lalu bahan untuk menaikkan jurusnya. Buka Menu, lalu Kiru.', 'sari'],

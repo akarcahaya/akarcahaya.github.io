@@ -17,7 +17,7 @@ const tandaPeta = (() => {
     const s = UI.icon(TANDA_[k][2]); if (!s) return null; G[k] = Object.assign(new Image(), { src: s }); return null;
   }
   function cap(k, x, y, r) { // one mark, its middle at x, y
-    if (k === 'tujuan') return seru(hx, x, y + r * 1.15, r * 2.3); const [, c, , b = 1] = TANDA_[k]; r *= k === 'aku' ? 1.12 : b; const bulat = (q, f) => { hx.fillStyle = f; hx.beginPath(); hx.arc(x, y, q, 0, 7); hx.fill(); }; bulat(r + 1.6, '#120c08'); bulat(r, c); bulat(r * .84, k === 'monster' || k === 'bos' ? '#5a120c' : '#241a14');
+    if (k === 'tujuan') return tandaMisi(hx, x, y + r, r * 2, TANDA_.tujuan[1]); const [, c, , b = 1] = TANDA_[k]; r *= k === 'aku' ? 1.12 : b; const bulat = (q, f) => { hx.fillStyle = f; hx.beginPath(); hx.arc(x, y, q, 0, 7); hx.fill(); }; bulat(r + 1.6, '#120c08'); bulat(r, c); bulat(r * .84, k === 'monster' || k === 'bos' ? '#5a120c' : '#241a14');
     if (k === 'aku') return UI.face(hx, x, y, r * .84); const m = gambar(k); if (!m) return; const w = m.naturalWidth || m.width, h = m.naturalHeight || m.height, s = r * 1.44 / Math.max(w, h); hx.imageSmoothingEnabled = true; hx.imageSmoothingQuality = 'high'; hx.drawImage(m, x - w * s / 2, y - h * s / 2, w * s, h * s);
   }
   // What can be seen in this land now: [kind, x, z]; marks of one kind that would cover each other become one
