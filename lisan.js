@@ -36,6 +36,9 @@ const lisan = (() => {
     diam(); if (!w && !(FILM && FILM.narasi) || !siap()) return; if (w === KIRU_) return cicit(KICAU[rasa] ? rasa : kicauDari(t)); if (w === RUNE) return mulaiUcap(w); const g = giliran, at = performance.now();
     ambil(w, t).then(b => { if (b && g === giliran && siap() && performance.now() - at < 1500) kini = putar(b, tune.suara_tokoh * KUAT[rasa || rasaDari(t, m)], audio.bus.efek, RUANG[w] || 0); }).catch(() => { /* a line without a voice is still a line */ });
   }
+  function sapa(w, t, p) { // a few words in passing, from where the speaker stands; a real talk silences them
+    if (!siap()) return; diam(); const g = giliran, at = performance.now(); ambil(w, t).then(b => { if (b && g === giliran && siap() && scene === 'play' && performance.now() - at < 1500) kini = putar(b, tune.suara_tokoh * tune.sapa_keras * KUAT[rasaDari(t, 0)], tempatkan({ x: p.x, z: p.z }, audio.bus.efek)); }).catch(() => { /* then only the words are seen */ });
+  }
   const lanjut = (w, n, t) => { if (w === RUNE) ucap(w, n, t[n - 1]); }; // only the old stones murmur on
-  return { mulai, lanjut, diam, cicit, kicau, pembuka, siapkan, ambil, rasaDari, hilang };
+  return { mulai, sapa, lanjut, diam, cicit, kicau, pembuka, siapkan, ambil, rasaDari, hilang };
 })();

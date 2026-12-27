@@ -12,7 +12,7 @@ const tirai = (() => { let d = null; return k => { if (!d) { d = document.create
 function momenPembuka(usai) {
   const dari = [H.x, H.z]; if (free3(H.x - .75, H.z + 1.9)) { H.x -= .75; H.z += 1.9; } // he wakes beside the lantern, not behind its post
   const X = 9.75, Y = 4.55, Z = -.75, KI = 6.75, KA = 12.75, GZ = .5, EMAS = '#ffdf8a', [x0, z0] = [H.x, H.z], E = WORLD.egg, kulit = E.children[0].material, asal = kulit.emissiveIntensity, buang = [];
-  const kam = (x, y, z, d, v, s) => kameraKe(x, y - (innerWidth > innerHeight ? d * 1.1 : 0), z, d, v, s); // on a wide screen the words lie over the lower half
+  const kam = (x, y, z, d, v, s) => kameraKe(x, y - (LAYAR.w > LAYAR.h ? d * 1.1 : 0), z, d, v, s); // on a wide screen the words lie over the lower half
   // the heart: two halves whose broken edges fit
   const retak = [[0, .3], [.09, .16], [-.08, .02], [.07, -.16], [-.1, -.36], [.05, -.56], [-.05, -.76], [0, -1]], G = new D3.Group(), bel = [-1, 1].map(s => {
     const q = new D3.Shape(); for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI, u = 16 * Math.sin(a) ** 3 / 17 * s, v = (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17; i ? q.lineTo(u, v) : q.moveTo(u, v); } for (const [u, v] of [...retak].reverse()) q.lineTo(u, v);

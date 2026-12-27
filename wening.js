@@ -63,6 +63,12 @@ function bicaraRanu() {
   if (!f.gerigi) return talk([[RANU_, 'Kau berdiri di depan benda itu dan tidak lari.', 1], [HERO_, 'Aku takut juga. Aku hanya mulai duluan.'], ['', 'Ranu tertawa pendek. Lalu ia meletakkan gerigi itu di tanganmu, dan mengangkat biolanya sebelum sempat berpikir.'], ['', 'Nada pertamanya sumbang. Nada keduanya tidak.'], [RANU_, 'Ambil geriginya. Aku sudah mulai, jadi sudah tidak perlu alasan.']], () => { give('gerigi'); upah(260, 'gerigi'); usaiBagian('gerigi'); });
   return talk([[RANU_, 'Jangan ditanya sekarang, nanti aku ingat bahwa aku gugup.', 1]]);
 }
+// in passing (sapaan.js): only what fits the hour they are in
+Object.assign(SALAM, {
+  wening: f => !f.senja1 ? [] : f.senjausai ? [[WENING_, 'Dengar, jamnya berdetak lagi.']] : [[WENING_, 'Kau tepat waktu.']],
+  rumi: f => !f.rumi1 ? [] : [[RUMI_, 'Rotinya masih hangat!'], [RUMI_, 'Makan dulu, baru pergi.']], damar: f => !f.damar1 ? [] : [[DAMAR_, 'Selamat malam, Penjaga.'], ...f.lampu3 || f.senjausai ? [[DAMAR_, 'Lampunya terang malam ini.']] : []],
+  ranu: f => !f.gerigi ? [] : [[RANU_, 'Mau dengar satu lagu?'], [RANU_, 'Eh, kau menonton, ya?']], banyu: f => !f.banyu1 ? [] : [[BANYU_, 'Lihat, tasku muat semua!'], [BANYU_, 'Laut itu jauh, tidak?']],
+});
 const BICARA_ = { wening: bicaraWening, damar: bicaraDamar, rumi: bicaraRumi, banyu: bicaraBanyu, ranu: bicaraRanu };
 function loncengPertama() { talk([['', 'Bunyinya merambat seperti air hangat. Di mana pun ia lewat, salju lenyap, dan jendela-jendela menyala.'], [DAMAR_, '...jadi yang penting sumbunya, bukan apinya. Kalau miring...'], [HERO_, 'Mereka melanjutkan kalimatnya.'], [KIRU_, 'Piip?', 1]], () => banner('Kota mencair', 'Tapi kanal juga ikut mencair. Lihat jam kecil di atas kepalamu')); }
 // ---- three lamps in one breath of the bell -------------------------------------------------------------------------------

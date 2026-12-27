@@ -59,6 +59,7 @@ const perakPose = f => f.dead ? 'musuh_serang11' : f.act === 'daze' || f.ouch > 
 TOKOH.perak = [perakStep, perakPose];
 // ---- she can stand no longer -----------------------------------------------------------------------------------
 function takluk(f) {
+  suaraMonster('sapa_', f, 1);
   const x = f.x, z = f.z; if (f.ring) f.ring.dead = 1; f.fig.hide(); f.fig.busy = 0; FOES = FOES.filter(q => q !== f); SHOT = SHOT.filter(s => s.mine); for (const r of RING) r.dead = 1; H.tg = null; stop = .25; shake = .5; sfx('chest'); burst(x, 1.2, z, 90, PERAK_C, 5, { l: 1.2, g: 3 }); gain(tune.xp_perak); give('ramuan'); indukDi(x, z, 'musuh_serang11'); H.hp = Math.max(H.hp, Math.round(maxHp() * .5)); state.bossOn = state.fight = 0;
   const s = near_(H.x + (H.x > x ? 1.6 : -1.6), H.z + .3, .3); PEOPLE.push({ k: 'sura', x: s[0], z: s[1], tx: s[0], tz: s[1], right: x > s[0] ? 1 : -1, ph: 0, wait: 99, i: 0, o: 0, fig: figure('warga') });
   talk([['', 'Penerkam itu jatuh, lalu mencoba bangkit. Ia tidak menatapmu. Ia menatap ke belakangnya.'], ['', 'Ranting patah. Sura keluar dari balik kabut dengan busur terentang.'], [SURA_, 'Tiga musim. Satu anak panah lagi, dan selesai.', 1], ['', 'Lalu Sura melihat dua gumpal bulu itu. Busurnya turun sedikit.'], [SURA_, 'Kau yang menjatuhkannya, Penjaga. Kau yang memutuskan.', 2]], () => pilih('Penerkam Perak tidak melawan lagi.', [['Lepaskan', 'Mungkin ia akan mengingatmu', lepaskan], ['Kalahkan', 'Taringnya bahan pedang yang langka', kalahkan]]));

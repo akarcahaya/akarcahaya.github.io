@@ -47,8 +47,16 @@ const SAPA = {
   penggali: (t, o, m) => { geram(t, o, m ? 150 : 95, m ? .35 : .6, .2, 1.3); hiss(t, .25, .1, 1600, o, 'bandpass', 700, .04); }, bekuan: (t, o, m) => { pukul('kaca', t, .24, o, m ? .5 : .75); geram(t + .05, o, 58, .8, .16, .8); if (m) for (let i = 0; i < 5; i++) pukul('kaca', t + .1 + i * .08, .16, o, .7 + i * .15); }, landak: (t, o, m) => { for (let i = 0; i < 5; i++) pukul('kaca', t + i * .04, .09, o, (m ? 1.5 - i * .12 : 1.1 + i * .12)); voice(m ? 420 : 560, t, .2, 'triangle', .1, o, { slide: m ? 200 : 760 }); }, pencuri: (t, o, m) => { for (const k of [1, 1.5]) voice((m ? 700 : 480) * k, t, .6, 'sine', .08, o, { mid: 620 * k, slide: (m ? 240 : 760) * k, a: .1, tahan: .3 }); },
   penempa: (t, o, m) => { pukul('landasan', t, .22, o, .5); pukul('landasan', t + .2, .14, o, m ? .36 : .6); geram(t, o, 70, .6, .12); }, kelelawar: (t, o, m) => { pukul('kaca', t, m ? .3 : .12, o, 1.3); voice(3100, t, .12, 'sine', .07, o, { slide: 4200 }); voice(3300, t + .14, .1, 'sine', .06, o, { slide: 4500 }); }, puputan: (t, o, m) => { hiss(t, .5, .32, 260, o, 'lowpass', m ? 120 : 800, .2); voice(82, t, .5, 'sawtooth', .12, o, { slide: m ? 40 : 120, lp: 400, a: .1 }); }, belut: (t, o, m) => { hiss(t, .4, .2, 600, o, 'bandpass', m ? 300 : 2400, .08); voice(130, t + .1, .3, 'sine', .22, o, { slide: m ? 60 : 250 }); },
 };
-function sapa(f, mati = 0) { const g = SAPA[f.k]; if (!g) return sfx(mati ? 'hit' : 'ui', f); const n = 'sapa_' + f.k + mati; if (!SFX[n]) SFX[n] = (t, o) => g(t, o, mati); sfx(n, f); }
+const seruan = f => f.elite && f.k === 'golem' ? 'rawa' : f.k; // whose voice
+function sapa(f, mati = 0) { const g = SAPA[f.k] || SAPA[(SERU_[f.k] || [])[0]]; if (!g) return SERU_[f.k] ? suaraMonster('sapa_', f, mati) : sfx(mati ? 'hit' : 'ui', f); const n = 'sapa_' + seruan(f) + mati; if (!SFX[n]) SFX[n] = (t, o) => g(t, o, mati); sfx(n, f); }
 const aum = f => sfx(SFX['aum_' + f.k] ? 'aum_' + f.k : 'roar', f), kenai = f => sfx('kena_' + bunyiDari(f), f);
+// a call that only the recordings know: where they are missing, the blows made in code say enough
+function suaraMonster(n, f, m = '') { const k = seruan(f); if (!SERU_[k]) return; n += k + m; if (!SFX[n]) SFX[n] = () => {}; sfx(n, f); }
+let seruT = 0; // not all at once: a whole pack takes turns
+function seruSerang(f) { // once for each blow it winds up for
+  const w = f.act === 'warn'; if (w && !f.seruan && clock - seruT > tune.seru_sela && Math.hypot(f.x - H.x, f.z - H.z) < 16) { seruT = clock; suaraMonster('serang_', f); } f.seruan = w;
+}
+function seruSakit(f, keras) { if (clock - (f.seruK ?? -9) < (KIND[f.k].boss ? 2.4 : .9) || !keras && vr() > tune.seru_sakit) return; f.seruK = clock; suaraMonster('sakit_', f); }
 function menangkan() { sfx('chest'); if (audio) audio.menang = audio.ac.currentTime + 9.4; }
 // ---- voices: a short sound every few letters, high or low by who is speaking ------------------------------------
 const LISAN = { Paladin: [128, .9], 'Pohon Tua': [66, .8], Kiru: [0, 0], Prasasti: [-1, 0], Bram: [104, 1.1], Nira: [236, 1.7], Sura: [205, 1.4], Laras: [222, 1.5], Kakek: [96, .8], Cerek: [176, 1.5], 'Raja Gerhana': [58, .7], 'Penjaga Bara': [116, .7], 'Tungku Tua': [50, .7], Baraya: [262, 1.8], 'Suara di balik gerbang': [198, 1.3], Wening: [198, 1.3] }; let huruf_ = 0;

@@ -22,6 +22,7 @@ function mulaiUlang(k) {
   banner('Ingatan: ' + LAWAN[k].n, `Level ${l}`);
 }
 function menangUlang(f) {
+  suaraMonster('sapa_', f, 1);
   const k = ULANG ? ULANG.k : f.k, n = menangKe(k), o = LAWAN[k], x = k === 'tua' ? 0 : f.x, z = k === 'tua' ? 0 : f.z; if (f.ring) f.ring.dead = 1; for (const q of FOES) { q.fig.hide(); q.fig.busy = 0; } FOES = []; SHOT = SHOT.filter(s => s.mine); for (const r of RING) r.dead = 1; LATER.length = 0; BILAH = []; H.tg = null; stop = .3; shake = .7; sfx('chest'); flash(.6); burst(x, 1.4, z, 150, AMBER, 6, { l: 1.4, g: -.6 }); finish('kbabu', x, z);
   ulangBersih(); buangHampa(); state.bossOn = state.fight = 0; (state.ulang = state.ulang || {})[k] = n + 1; state.lunak = 0; H.hp = Math.max(H.hp, Math.round(maxHp() * .6)); H.safe = 2; gain(tune.xp_ulang); const c = coins(n ? 90 : 220); if (n) { give('inti', 2); give(rng() < .5 ? 'taring' : 'duri', 2); if (rng() < .34) give('jimat'); } else { state.jp++; give(o.h, o.h === 'jimat' ? 2 : 1); } save();
   later(.8, () => { banner(n ? 'Ingatan itu tenang lagi' : `${o.n} dikenang`, n ? `+${c} keping dan bahan tempa` : `${BARANG[o.h].n}, 1 poin jurus, ${c} keping`); sfx('fuse'); });
