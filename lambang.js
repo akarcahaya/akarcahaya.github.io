@@ -12,6 +12,7 @@ const LAMBANG = {
   grafik: ['.....x.....', '.....x.....', '....xxx....', '.xxxxxxxxx.', '..xxxxxxx..', '...xxxxx...', '..xxx.xxx..', '..x.....x..'],
   bahasa: ['xxxxxxxxxxx', 'xxxxx.xxxxx', 'xxxx.x.xxxx', 'xxx.xxx.xxx', 'xxx.....xxx', 'xxx.xxx.xxx', 'xxxxxxxxxxx', '..xxx......', '..xx.......', '..x........'],
   penuh: ['xxxx...xxxx', 'x.........x', 'x.........x', '...........', 'x.........x', 'x.........x', 'xxxx...xxxx'],
+  hati: ['.xxx...xxx.', 'xxxxx.xxxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', '.xxxxxxxxx.', '..xxxxxxx..', '...xxxxx...', '....xxx....', '.....x.....'],
   tanya: ['..xxxxx..', '.xx...xx.', '......xx.', '.....xx..', '....xx...', '....xx...', '.........', '....xx...'],
   letak: ['...xxxxx...', '..xxxxxxx..', '..xx...xx..', '..xx...xx..', '..xxxxxxx..', '...xxxxx...', '....xxx....', '....xxx....', '.....x.....', '...........', '..xxxxxxx..'],
 };
