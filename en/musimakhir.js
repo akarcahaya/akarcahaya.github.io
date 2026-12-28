@@ -69,8 +69,13 @@ function pucukDraw(t, dt) {
 }
 const musimHud = () => {}; function musimTik(dt) { if (MA.gel.length) gelStep(dt); if (MA.kalah > 0) MA.kalah -= dt; }
 // ---- Tala, on the tower and in the village ------------------------------------------------------------------------------------------------------
+// In a scene he walks to where the next picture needs him, a little faster the farther it is, and only then takes the pose
+const TALA_LANGKAH = 9; function langkahTala(p, t) {
+  const q = p.tuju, dt = Math.max(0, Math.min(.05, t - (p.tt || t))), a = q.x - p.x, b = q.z - p.z, l = Math.hypot(a, b), v = q.v || Math.max(1.2, Math.min(2.8, q.l * 1.1)); p.tt = t; p.jalan = 1;
+  if (l <= v * dt || l < .03) { p.x = q.x; p.z = q.z; p.tuju = null; p.jalan = p.tt = 0; if (q.right) p.right = q.right; if (q.usai) q.usai(p); return; }
+  p.x += a / l * v * dt; p.z += b / l * v * dt; if (Math.abs(a) > .05) p.right = a > 0 ? 1 : -1; p.ph += v * dt * TALA_LANGKAH / Math.max(1, v / 1.8); }
 function talaFolk(p, t) {
-  const d = 'tala_diam' + (t / 2.4 * 8 | 0) % 8; if (p.pose) return [p.pose === 'diam' ? d : p.pose, p.lompat ? Math.abs(Math.sin(t * 6)) * .24 : 0]; if (p.moving) return ['tala' + (p.ph | 0) % 4]; if (SAY && SAY.lines[SAY.i][0] === TALA_) { const m = SAY.lines[SAY.i][2] || 0; return m === 3 ? ['tala11', Math.abs(Math.sin(t * 5)) * .26] : ['tala' + [6, 8, 9][m]]; }
+  const d = 'tala_diam' + (t / 2.4 * 8 | 0) % 8; if (p.tuju) langkahTala(p, t); if (p.jalan) return ['tala_jalan' + (p.ph | 0) % 8]; if (p.pose) return [p.pose === 'diam' ? d : p.pose, p.lompat ? Math.abs(Math.sin(t * 6)) * .24 : 0]; if (p.moving) return ['tala_jalan' + (p.ph | 0) % 8]; if (SAY && SAY.lines[SAY.i][0] === TALA_) { const m = SAY.lines[SAY.i][2] || 0; return m === 3 ? ['tala11', Math.abs(Math.sin(t * 5)) * .26] : ['tala' + [6, 8, 9][m]]; }
   if (state.area === 'pucuk') return [state.bossOn ? 'tala9' : 'tala5']; if (JAMUAN) return (t + 1) % 5 < 1.4 ? ['tala11', Math.abs(Math.sin(t * 5)) * .26] : [d]; return [d]; }
 function bicaraTala() {
   const f = state.f; if (state.area === 'pucuk') return talk([[TALA_, 'Not so loud. It only just closed its eyes.', 0], [TALA_, 'It has been shivering since yesterday. Even though I hugged its legs.', 2]]);
@@ -87,10 +92,10 @@ function langkahPucuk() {
   const f = state.f; if (!f.pucuk0) { f.pucuk0 = 1; momenPuncak(() => { flag('pucuk0'); bangunkanMusim(); }); return 1; }
   if (f.musimkalah && !f.musimusai && MA.kalah <= 0) { MA.kalah = 99; penutupMusim(); return 1; } return 0; }
 // ---- the scenes ----------------------------------------------------------------------------------------------------------------------------------------
-const talaIni = () => PEOPLE.find(p => p.k === 'tala'), setTala = (pose, x, z, right) => { const T = talaIni(); if (!T) return; T.pose = pose; T.lompat = 0; if (x !== undefined) { T.x = x; T.z = z; } if (right) T.right = right; };
-const jalanTala = (x, z, v, usai) => { const T = talaIni(); let k = 0; return (t, dt) => { if (!T || k) return; const a = x - T.x, b = z - T.z, l = Math.hypot(a, b), s = v * dt; if (l <= s || l < .04) { T.x = x; T.z = z; k = 1; if (usai) usai(T); return; } T.x += a / l * s; T.z += b / l * s; if (Math.abs(a) > .05) T.right = a > 0 ? 1 : -1; T.pose = 'tala' + (t * v * 2.4 | 0) % 4; }; };
+const talaIni = () => PEOPLE.find(p => p.k === 'tala'), setTala = (pose, x, z, right) => { const T = talaIni(); if (!T) return; T.pose = pose; T.lompat = T.jalan = 0; T.tuju = null; if (x !== undefined) { T.x = x; T.z = z; } if (right) T.right = right; }, keTala = (pose, x, z, right) => { const T = talaIni(); if (!T) return; T.pose = pose; T.lompat = 0; T.tuju = { x, z, right, l: Math.hypot(x - T.x, z - T.z) }; };
+const jalanTala = (x, z, v, usai) => { const T = talaIni(); let k = 0; return () => { if (!T || k) return; k = 1; T.tuju = { x, z, v, usai }; }; };
 function momenPuncak(usai) {
-  const jalan = melangkah(-2.6, 4.6, 1.5); MA.x = 0; MA.z = .8; MA.pose = 'musim3'; MA.right = -1; setTala('tala5', 1.9, 1.5, -1); const T = talaIni(); let guncang = 0;
+  const jalan = melangkah(-2.6, 4.6, 1.5); MA.x = 0; MA.z = .8; MA.pose = 'musim3'; MA.right = -1; setTala('tala5', 1.9, 1.6, -1); const T = talaIni(); let guncang = 0;
   const gambar = (t, dt) => { if (dt && guncang) { shake = Math.max(shake, .05 * guncang); if (vr() < dt * 50) burst(MA.x + (vr() - .5) * 5, .3 + vr() * 4, MA.z + (vr() - .5) * 2, 1, MUSIMAN[t * 2.4 % 4 | 0].c, 1.6, { g: -.6, l: 1.2 }); } };
   adegan_([
     { l: 4, in() { FILM.lagu = 'lembah'; redam(.5, .6); FILM.fokus = { x: 0, z: .8 }; H.right = 1; H.back = 1; FILM.pose = 'adegan10'; kameraKe(0, 4.2, -2, 1.5, .5); }, tiap: (t, _, dt) => { jalan(_); hanyut([-3.8, 5], dt * 4); } },
@@ -100,10 +105,10 @@ function momenPuncak(usai) {
     { kata: [[TALA_, '...That\'s my glove. The one I lent. Why do you have it?', 2], [TALA_, 'If he\'s awake, why didn\'t he come himself?', 1]], in() { setTala('tala9'); FILM.fokus = { x: 1.9, z: 1.6 }; kameraKe(1.8, 1, 1.6, .3, 1.2); } },
     { kata: [[HERO_, 'Because the stairs are narrow, and he is as big as a hill.']], in() { FILM.pose = 'adegan1'; FILM.fokus = { x: H.x, z: H.z }; kameraKe(H.x + .3, 1.35, H.z, .38, 1.8); } },
     { kata: [[MUSIM_, 'Child. How long... is a little while?']], in() { MA.pose = 'musim11'; FILM.fokus = { x: 0, z: .8 }; redam(.12, .5); sfx('kepak'); kameraKe(.3, 3.4, .8, .6, 1); }, saat: [[1.2, () => { guncang = .5; }]] },
-    { kata: [[TALA_, 'Just a little longer! Only a little bit, all right? You promised!', 2]], in() { setTala('tala6', 1.4, 1.5, -1); T && (T.right = -1); FILM.fokus = { x: 1.4, z: 1.5 }; kameraKe(1.1, 1.2, 1.5, .42, 1.6); } },
+    { kata: [[TALA_, 'Just a little longer! Only a little bit, all right? You promised!', 2]], in() { keTala('tala6', 1.4, 1.5, -1); T && (T.right = -1); FILM.fokus = { x: 1.4, z: 1.5 }; kameraKe(1.1, 1.2, 1.5, .42, 1.6); } },
     { kata: [[MUSIM_, 'What I hold back in my chest... there are three more seasons. All of them knocking. I cannot hold the door.', 1]], in() { guncang = 1; MA.pose = 'musim4'; FILM.fokus = { x: 0, z: .8 }; kameraKe(0, 2.8, .8, .8, 1.3); }, saat: [[1, () => { flash(.4); wave(0, 2.6, .8, 1.3, 1); sfx('aum_musim'); }]] },
-    { kata: [[TALA_, 'It\'s sick! Don\'t hit it!', 2], [HERO_, 'I won\'t let it fall. Step back, Tala. I\'ll only hold it until it may rest.', 1]], in() { setTala('tala8', 1.2, 2.2, -1); FILM.pose = 'adegan5'; FILM.fokus = { x: -.8, z: 3 }; kameraKe(-.6, 1.4, 3, .66, 1.5); } },
-    { l: 1.8, in() { setTala('tala5', -2.6, -.6, 1); redam(1, .5); FILM.lagu = 'gerhana'; FILM.fokus = { x: 0, z: .8 }; kameraKe(0, 2.4, 1.6, 1.15, 2); }, saat: [[.3, () => { sfx('aum_musim'); shake = .5; flash(.6); rays(0, 3, .8, 8, '#dff4ff', 1.2); for (let i = 0; i < 4; i++) later(i * .16, () => { ringAt(0, .8, 6 + i * 3, 1.1, MUSIMAN[i].c).soft = 1; }); }]] },
+    { kata: [[TALA_, 'It\'s sick! Don\'t hit it!', 2], [HERO_, 'I won\'t let it fall. Step back, Tala. I\'ll only hold it until it may rest.', 1]], in() { keTala('tala8', 1.2, 2.2, -1); FILM.pose = 'adegan5'; FILM.fokus = { x: -.8, z: 3 }; kameraKe(-.6, 1.4, 3, .66, 1.5); } },
+    { l: 1.8, in() { keTala('tala5', -2.6, -.6, 1); redam(1, .5); FILM.lagu = 'gerhana'; FILM.fokus = { x: 0, z: .8 }; kameraKe(0, 2.4, 1.6, 1.15, 2); }, saat: [[.3, () => { sfx('aum_musim'); shake = .5; flash(.6); rays(0, 3, .8, 8, '#dff4ff', 1.2); for (let i = 0; i < 4; i++) later(i * .16, () => { ringAt(0, .8, 6 + i * 3, 1.1, MUSIMAN[i].c).soft = 1; }); }]] },
   ], usai, { gambar, beres() { MA.pose = null; setTala(null, -2.6, -.6, 1); } });
 }
 function penutupMusim() { momenSyal(() => tale([[23, 'That knot was tied by small, frightened hands. Nobody can undo it but the same hands.'], [23, 'One pull. Two. Then those thousand days come loose, just like that, and all that is left is a scarf.']], () => { scene = 'play'; momenTerbang(() => tale([[24, 'At the foot of the tower, the snow that never said goodbye turned into grass at last. Baraya had been waiting since morning. He even forgot to blink.'], [24, '"You got so big," said Tala. "You did not get big at all," said Baraya. Then nobody spoke for a very long time, because they were both busy.'], [24, '"What if everything changes again?" "We\'ll look at it together," said Baraya. "I am the tall one, so I will tell you what is ahead."']], () => { scene = 'play'; selesaiMusim(); })); })); }
