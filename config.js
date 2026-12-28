@@ -29,7 +29,7 @@ window.CONFIG = {
   // Kiru, the pet
   pet_dmg: v_(5, 0, 50, 1), pet_level: v_(0.9, 0, 10, 0.1), pet_wait: v_(1.7, 0.3, 6, 0.1), pet_first: v_(3, 1, 20, 1), pet_more: v_(1, 0, 10, 0.5), pet_teen: v_(4, 2, 20, 1), pet_adult: v_(8, 3, 30, 1), teen_power: v_(1.9, 0.5, 6, 0.1), adult_power: v_(3, 0.5, 9, 0.1),
   // Kiru growing: potions the fire gives for nothing (and after a fall), sari in one potion, most potions brewed; price of another form
-  ramuan_api: v_(1, 0, 9, 1), ramuan_mati: v_(3, 0, 9, 1), ramuan_maks: v_(6, 1, 20, 1), ganti_keping: v_(500, 0, 900, 5), ganti_sari: v_(20, 0, 200, 1), cium_luas: v_(5.5, 1, 12, 0.5),
+  ramuan_api: v_(1, 0, 9, 1), ramuan_mati: v_(3, 0, 9, 1), ramuan_maks: v_(6, 1, 20, 1), ganti_keping: v_(500, 0, 900, 5), saji_awal: v_(30, 5, 200, 5), saji_naik: v_(1.14, 1, 1.5, 0.01), saji_kuat: v_(0.01, 0, 0.05, 0.005), saji_kulit: v_(0.015, 0, 0.05, 0.005), saji_embun: v_(2, 0, 10, 1), saji_taring: v_(0.02, 0, 0.1, 0.005), saji_maks: v_(10, 1, 30, 1), ganti_sari: v_(20, 0, 200, 1), cium_luas: v_(5.5, 1, 12, 0.5),
   // The three forms: bites that follow and their strength; blow taken, lure; healing each second; bite of the other two against Taring
   taring_kali: v_(2, 0, 6, 1), taring_seri: v_(0.85, 0.1, 2, 0.05), tameng_wait: v_(8, 1, 30, 0.5), pancing_wait: v_(14, 1, 30, 0.5), pancing_lama: v_(2, 0.5, 8, 0.1), pancing_luas: v_(4.6, 1, 10, 0.2), embun_pulih: v_(0.015, 0, 0.1, 0.001), wujud_lain: v_(0.75, 0.1, 2, 0.05),
   // The trials: flames of the lamp, Kiru's courage, his speed and that of the shadows (paces a second)

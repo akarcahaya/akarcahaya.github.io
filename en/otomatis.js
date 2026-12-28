@@ -3,6 +3,7 @@
 // at whatever is within reach, and feet that follow the road to the next goal. Nothing here is free: the flasks come out of
 // the bag, every blow costs its breath, and dodging, guarding and skills stay with the player.
 'use strict';
+const PINTU_ = ['Climb', 'Go down', 'Enter', 'Go north'];
 const oto = (() => {
   const KEEP = 'akar-cahaya-oto', PILIH_ = [0, 30, 50, 70], sah = q => ({ m: PILIH_.includes(q && +q.m) ? +q.m : 0, b: PILIH_.includes(q && +q.b) ? +q.b : 0, s: q && q.s ? 1 : 0 });
   let P = sah(), own = 0, minum = 0, jalan = 0, J = null, sia = 0; const letak = {}; // P: red and blue flask at how many percent, blade; J: the way being walked
@@ -28,14 +29,14 @@ const oto = (() => {
   }
   const bangun = f => f.on && !f.dead && f.hp > 0 && !(f.in > 0), dekatLawan = r => { let b = null, d = r; for (const f of FOES) if (bangun(f) && !terkurung(f)) { const l = dist(H, f); if (l < d) { d = l; b = f; } } return b; };
   function arah(dt) { // where the feet go when nobody moves the wheel
-    if (!jalan || H.act) return null; if (state.bossOn) { henti(); return null; }
-    const f = dekatLawan(6); if (!f) sia = 0; else if (sia < 5) { const d = dist(H, f); sia = d > 2 ? sia + dt : 0; if (!P.s) return null; J = null; return d > 1.5 ? [(f.x - H.x) / d, (f.z - H.z) / d, 0] : null; } // a fight comes first: he stands, or goes for it when the blade swings by itself; one that keeps away for long is left alone
+    if (!jalan || H.act || scene !== 'play') return null; if (state.bossOn) { henti(); return null; }
+    const f = dekatLawan(6); if (!f) sia = 0; else if (P.s && sia < 5) { const d = dist(H, f); sia = d > 2 ? sia + dt : 0; J = null; return d > 1.5 ? [(f.x - H.x) / d, (f.z - H.z) / d, 0] : null; } // with a blade that swings by itself a fight comes first, and one that keeps away for long is left alone; without it he runs past them
     const g = target(); if (!g) { henti(); return null; } const G = goal()[1], pindah = G.at !== state.area && state.area !== 'puncak', tepi = pindah && Math.abs(g.x) > A.w, tx = tepi ? Math.sign(g.x) * (A.w + 1) : g.x, tz = g.z, rad = tepi ? .5 : tune.oto_dekat;
-    if (!tepi && Math.hypot(tx - H.x, tz - H.z) < rad + .15) { henti('Arrived'); sfx('pick'); return null; }
+    if (!tepi && Math.hypot(tx - H.x, tz - H.z) < rad + .15) { const lain = pindah || state.area === 'puncak' && G.at !== 'puncak', p = spots().filter(q => Math.hypot(q[0] - tx, q[1] - tz) < (lain ? 2.4 : 1) && (lain || PINTU_.includes(q[3]))).sort((a, b) => Math.hypot(a[0] - tx, a[1] - tz) - Math.hypot(b[0] - tx, b[1] - tz))[0]; if (p) { J = null; p[4](); return null; } /* a door on the way to another land: he goes through and walks on */ henti('Arrived'); sfx('pick'); return null; }
     if (!J || J.a !== state.area || Math.hypot(J.x - tx, J.z - tz) > 1 || J.ulang) { const macet = J && J.a === state.area ? J.macet : 0, r = cari(tx, tz, rad); J = { a: state.area, x: tx, z: tz, L: r.L, macet, t: 0, px: H.x, pz: H.z, sampai: r.sampai, sisa: r.sisa }; }
     J.t += dt; if (J.t > 1) { if (Math.hypot(H.x - J.px, H.z - J.pz) < .3) { J.macet++; J.ulang = 1; } else J.macet = Math.max(0, J.macet - .2); J.t = 0; J.px = H.x; J.pz = H.z; if (J.macet > 3) { henti('The way is blocked'); return null; } }
     while (J.L.length > 1 && Math.hypot(J.L[0][0] - H.x, J.L[0][1] - H.z) < .45) J.L.shift(); const q = J.L[0]; if (!q) return null; const a = q[0] - H.x, b = q[1] - H.z, l = Math.hypot(a, b); if (J.L.length === 1 && l < .3) { if (tepi && J.sampai) return [Math.sign(g.x), 0, 0]; henti(J.sisa < 2.5 ? 'Arrived' : 'The way is blocked'); return null; }
-    return [a / l, b / l, J.L.length > 14 && H.g > tune.guard_max * .5 || J.lari && H.g > tune.guard_max * .25 && J.L.length > 8 ? J.lari = 1 : J.lari = 0];
+    const kejar = f && !P.s && H.g > tune.guard_max * .12; return [a / l, b / l, kejar || J.L.length > 14 && H.g > tune.guard_max * .5 || J.lari && H.g > tune.guard_max * .25 && J.L.length > 8 ? J.lari = 1 : J.lari = 0];
   }
   function langkah(dt) {
     const main = scene === 'play' && !FILM && !UJI && !LAT, lihat = scene === 'play' && !FILM && !UJI && !bigMap; bj.hidden = !lihat || !state.f.met; bs.hidden = !lihat; for (const [e, n] of [['km', '--kt'], ['km', '--kr'], ['mo', '--mr'], ['mo', '--mt']]) { const v = $(e).style.getPropertyValue(n); if (v !== letak[n]) { letak[n] = v; for (const b of [bj, bs]) b.style.setProperty(n, v); } } if (!main) { if (jalan && (UJI || LAT)) henti(); return; }
@@ -44,12 +45,13 @@ const oto = (() => {
     minum -= dt; if (minum <= 0) { if (P.m && H.hp < maxHp() * P.m / 100 && count('ramuan') > 0) { minum = tune.oto_minum; quick(); } else if (P.b && H.mp < maxMp() * P.b / 100 && count('ramuanbiru') > 0 && !(H.rb > 0)) { minum = tune.oto_minum; minumBiru(); } }
     if (P.s && !H.act && !H.air && !KEY.l && !KEY.tangkis && !lelah() && H.g > tune.guard_max * tune.oto_sisa) { const f = aim(tune.oto_jangkau); if (f && (f.on || KIND[f.k].boss)) begin('strike'); }
   }
-  // ---- its page in the settings ----------------------------------------------------------------------------------------------
+  // ---- its page in the menu ---------------------------------------------------------------------------------------------------
   function page() {
     const pil = (n, v) => `<div class="op" role="group">${PILIH_.map(q => `<button data-oto="${n}${q}" class="${v === q ? 'pick' : ''}" aria-pressed="${v === q}">${q ? q + '%' : 'Off'}</button>`).join('')}</div>`, r = (i, t, d, b) => `<section class="ps os_"><img class="pt io" src="${ikon(i)}" alt=""><div><h3>${t}</h3><p>${d}</p>${b}</div></section>`;
-    return `<div class="pg"><div>${r('ramuan', 'Drink Red Potion', `When health falls below this. You have ${count('ramuan')}.`, pil('m', P.m))}${r('ramuanbiru', 'Drink a Blue Potion', `When MP falls below this. You have ${count('ramuanbiru')}.`, pil('b', P.b))}</div><div>${r('kuat', 'Attack', 'Automatic: strikes foes and bosses within reach. Skills, guarding and dodging stay with you.', `<div class="op" role="group"><button data-oto="s0" class="${P.s ? '' : 'pick'}" aria-pressed="${!P.s}">Manual</button><button data-oto="s1" class="${P.s ? 'pick' : ''}" aria-pressed="${!!P.s}">Automatic</button></div>`)}${r('sepatu', 'Walk to the quest goal', 'Press the flag button near the map. Stops on arrival, when a boss appears, or when you move yourself.', '')}</div></div>`;
+    return `<div class="pg"><div>${r('ramuan', 'Drink Red Potion', `When health falls below this. You have ${count('ramuan')}.`, pil('m', P.m))}${r('ramuanbiru', 'Drink a Blue Potion', `When MP falls below this. You have ${count('ramuanbiru')}.`, pil('b', P.b))}</div><div>${r('kuat', 'Attack', 'Automatic: strikes foes and bosses within reach. Skills, guarding and dodging stay with you.', `<div class="op" role="group"><button data-oto="s0" class="${P.s ? '' : 'pick'}" aria-pressed="${!P.s}">Manual</button><button data-oto="s1" class="${P.s ? 'pick' : ''}" aria-pressed="${!!P.s}">Automatic</button></div>`)}${r('sepatu', 'Walk to the quest goal', 'Through other lands too. Stops on arrival, when a boss appears, or when you move yourself. The button is also near the map.', `<div class="op"><button data-oto="j1" class="${jalan ? 'pick' : ''}">${jalan ? 'Stopped' : 'Walk now'}</button></div>`)}</div></div>`;
   }
-  const act = d => { if (!d.oto) return 0; P[d.oto[0]] = +d.oto.slice(1); P = sah(P); keep(); sfx('ui'); return 1; };
+  const act = d => { if (!d.oto) return 0; if (d.oto === 'j1') { menu.close(); ikut(); return 1; } P[d.oto[0]] = +d.oto.slice(1); P = sah(P); keep(); sfx('ui'); return 1; };
   try { const t = localStorage.getItem(KEEP); if (t) { P = sah(JSON.parse(t)); own = 1; } } catch (e) { /* nothing kept here */ } tanda();
-  return { langkah, arah, ikut, tebas, page, act, henti, cari, bawa(q) { jalan = 0; J = null; if (!own && q) P = sah(q); else if (own && typeof state === 'object' && state) state.oto = { ...P }; tanda(); }, get P() { return P; }, get jalan() { return jalan; } };
+  const kabar = () => { const n = !!P.m + !!P.b + !!P.s; return n ? `${n} of 3 on` : 'Potions, attack, walk'; };
+  return { kabar, langkah, arah, ikut, tebas, page, act, henti, cari, bawa(q) { jalan = 0; J = null; if (!own && q) P = sah(q); else if (own && typeof state === 'object' && state) state.oto = { ...P }; tanda(); }, get P() { return P; }, get jalan() { return jalan; } };
 })();

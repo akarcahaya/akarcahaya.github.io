@@ -12,17 +12,17 @@ const WARGAS = {
 };
 const beku_ = p => !!(WARGAS[p.k] && p.k !== 'wening' && !cairDi(p.x, p.z)), bagian = () => ['jarum', 'bandul', 'gerigi'].filter(k => state.f[k]).length;
 function wargaSenja() { // stand them where the evening has them
-  if (state.area !== 'senja') return; for (const k in WARGAS) { const w = WARGAS[k], [x, z] = w.at(); PEOPLE.push({ k, x, z, tx: x, tz: z, right: k === 'banyu' && !state.f.senjausai || k === 'rumi' && state.f.senjausai ? -1 : 1, ph: 0, wait: 9, i: 0, o: vr() * 6, fig: figure(w.s) }); }
+  if (state.area !== 'senja') return wargaEs(); for (const k in WARGAS) { const w = WARGAS[k], [x, z] = w.at(); PEOPLE.push({ k, x, z, tx: x, tz: z, right: k === 'banyu' && !state.f.senjausai || k === 'rumi' && state.f.senjausai ? -1 : 1, ph: 0, wait: 9, i: 0, o: vr() * 6, fig: figure(w.s) }); } wargaEs();
 }
 function posSenja(p, t) {
-  const f = state.f, k = p.k, c = (t + p.o * 3) % 15, diam = [`${k}_diam${((t / 2.8 + p.o) * 8 | 0) % 8}`], satu = (i, lean) => [k + i, 0, lean]; if (beku_(p)) return satu(1);
+  const f = state.f, k = p.k, c = (t + p.o * 3) % 15, diam = [`${k}_diam${((t / 2.8 + p.o) * 8 | 0) % 8}`], satu = (i, lean) => [k + i, 0, lean]; if (WARGAS[k].lukis) return poseEs(p, t); if (beku_(p)) return satu(1);
   if (SAY && ORANG[SAY.lines[SAY.i][0]] === k) { const m = SAY.lines[SAY.i][2] || 0; return k === 'wening' ? satu(m === 2 ? 10 : 6) : k === 'ranu' && m ? diam : satu(3); }
   if (k === 'wening') { if (SENJA.giring || SERBU) return satu(9); if (f.senjausai) return c < 4 ? satu(10) : diam; return c < 5 ? satu(5) : c > 11 ? satu(8, Math.sin(t * 5) * .02) : diam; }
   if (k === 'damar') return !f.lampu3 || f.jarum ? c < 4 && f.senjausai ? satu(1) : diam : satu(2); if (k === 'rumi') return f.banyu1 && !f.bandul ? satu(2) : c < 4 && !f.senjausai ? satu(1) : diam;
   if (k === 'ranu') { if (f.gerigi) { if (vr() < .02) burst(p.x + .5, 2, p.z + .1, 1, '#ffe29a', .7, { g: -.9, l: 1.4 }); return satu(1, Math.sin(t * 2.2) * .035); } return f.ranu1 ? satu(2) : diam; } return f.senjausai ? c < 7 ? satu(1, Math.sin(t * 6) * .02) : diam : satu(2);
 }
 const SEJUK_ = new D3.Color('#7d9be6'), WAJAR_ = new D3.Color('#c9d2dc');
-function ronaSenja(p) { p.fig.m.color.copy(beku_(p) ? SEJUK_ : WAJAR_); if (beku_(p)) p.fig.glow(.1, '#9fc8ff'); }
+function ronaSenja(p) { if (WARGAS[p.k].lukis) { p.fig.m.color.copy(WAJAR_); if (beku_(p)) p.fig.glow(.16, '#bfe4ff'); return; } p.fig.m.color.copy(beku_(p) ? SEJUK_ : WAJAR_); if (beku_(p)) p.fig.glow(.1, '#9fc8ff'); }
 // ---- what they say ---------------------------------------------------------------------------------------------------
 const PATUNG = {
   damar: 'Lelaki tua dengan galah lampu. Api di ujung galahnya juga membeku, bentuknya seperti daun kecil. Ia sedang menatap tiga lampu yang gelap.', rumi: 'Seorang perempuan mengulurkan roti ke arah jalan yang kosong. Salju menumpuk rapi di atas rotinya.',

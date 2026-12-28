@@ -3,7 +3,7 @@
 // SP (yellow, H.g) pays for rolling, guarding, the heavy blow, the blow from the air and running in a fight; it comes back by itself.
 'use strict';
 Object.assign(STATUS, { jiwa: { n: 'Spirit', d: 'Maximum MP' } });
-const maxMp = () => Math.round(tune.mp_awal + (state.lv - 1) * tune.mp_level + (state.st.jiwa || 0) * tune.mp_point);
+const maxMp = () => Math.round(tune.mp_awal + (state.lv - 1) * tune.mp_level + (state.st.jiwa || 0) * tune.mp_point + sajiN('embun') * tune.saji_embun);
 const ringan = () => state.f.last ? 1 : tune.ringan_bab1; // the first chapter teaches, so everything costs less there
 const biayaMp = id => Math.round(tune[id + '_mp'] * ringan()), cukupMp = id => LAT || H.mp >= biayaMp(id);
 let ramai_ = 0, ramaiT = -1; const bertarung = () => { if (ramaiT !== clock) { ramaiT = clock; ramai_ = FOES.some(f => f.on && !f.dead && f.hp > 0 && f.in <= 0 && dist(f, H) < 11) || !!TUA && !TUA.s; } return ramai_; };
