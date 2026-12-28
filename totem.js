@@ -1,8 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// The trail totems: one stands in every place of the country map, and whoever travels by light arrives in front of it.
+// The trail totems: one stands in every place of the country map but the arenas of the bosses and the tower, where nothing may be in the way; whoever travels by light arrives in front of it, or at the entrance where there is none.
 // From a totem the way is free. The Trail Stone does the same from anywhere, but one stone is spent on each journey. Only places already visited can be chosen.
 'use strict';
-const TOTEM_ = { padang: [-.9, 1.2], hutan: [22.1, 8.5], rawa: [21.1, 6], puncak: [2, 5.6], tebing: [-24.9, 9.2], kawah: [-24.4, 7.4], kota: [-27.9, 8.5], dasar: [-28.9, 7.5], telaga: [-2.2, 6.4], lembah: [-30.4, 6], senja: [-22.5, 8], lantaisemi: [-7.4, 2.8], pucuk: [-5.2, 4.2] };
+const TOTEM_ = { padang: [-.9, 1.2], hutan: [22.1, 8.5], rawa: [21.1, 6], tebing: [-24.9, 9.2], kawah: [-24.4, 7.4], kota: [-27.9, 8.5], dasar: [-28.9, 7.5], lembah: [-30.4, 6], senja: [-22.5, 8] };
 BARANG.batujejak = { k: 'pakai', n: 'Batu Jejak', d: () => 'Buka peta negeri dari mana saja, pilih tempat yang pernah kamu datangi, dan muncul di depan totemnya. Habis satu tiap berpindah.', use: () => totem.pakai() };
 RESEP.push({ k: 'batujejak', j: 1, b: [['inti', 1], ['embun', 1]], buka: () => state.f.totem0, dari: 'Menyentuh Totem Jejak' }); CEPAT.push('batujejak');
 const totem = (() => {
@@ -14,13 +14,11 @@ const totem = (() => {
     padang: { P: ['#3d372c', '#5c5444', '#7a705a', '#948970', '#aca083', '#c4b898'], G: HIJAU, L: '.5,.94,.32', daun: '#6f9a48' },
     hutan: { P: ['#2b3530', '#414f45', '#5a6b5c', '#758672', '#919f87', '#adb89d'], G: ['#264a34', '#37683f', '#5a8a4c'], L: '.42,.95,.5', T: ['.05,.17,.07', '.14,.31,.1', .97], daun: '#4f8a50', jamur: '#8fd0ff', debu: '#a8f0d0' },
     rawa: { P: ['#1f2f33', '#31474a', '#476260', '#617d75', '#7d978a', '#9cb2a0'], G: ['#1f5046', '#2f7560', '#58a07a'], L: '.35,.95,.72', T: ['.03,.15,.1', '.09,.3,.17', .9], daun: '#3f8f78', jamur: '#57d6ff', debu: '#8affc8' },
-    puncak: { P: ['#3a2618', '#5a3d25', '#7c5735', '#9c7448', '#bb9360', '#d9b680'], G: ['#7a4a14', '#b0741e', '#e0a838'], L: '1.05,.8,.4', daun: '#e0a030', debu: '#ffd070' },
     tebing: { P: ABU.map((c, i) => ['#241d1c', '#3b302d', '#554640', '#705e54', '#8d796b', '#ab9684'][i]), G: ['#4a3c36', '#6b5a50', '#8f7d70'], L: '.85,.78,.74', T: ['.2,.16,.15', '.36,.31,.29', .93], api: .55, debu: '#ff9a4a' },
     kawah: { P: ABU, G: ['#17141a', '#2a2429', '#40373a'], L: '.6,.55,.55', T: ['.07,.055,.055', '.13,.1,.1', .97], api: 1, debu: '#ff7a2a' },
     lembah: { P: KELABU, G: ['#5a6f92', '#8aa0c0', '#b8cbe0'], L: '.8,.92,1.15', T: ['.42,.55,.8', '.8,.89,.98', .8], es: 1, debu: '#ffffff' },
-    semi: { P: ['#454438', '#666552', '#87866c', '#a5a386', '#c0bd9e', '#d9d5b8'], G: ['#3f7038', '#62994a', '#90c060'], L: '.5,1.02,.36', T: ['.07,.2,.05', '.2,.4,.1', .97], daun: '#7cc05a', bunga: ['#ff9ec4', '#fff0b0', '#ffffff'], debu: '#ffc0dc' },
-    pucuk: { P: ['#383246', '#544d66', '#736b86', '#928aa2', '#b0a8bc', '#cfc8d6'], G: ['#6a5a80', '#8f7fa4', '#b8a8c8'], L: '.85,.85,1.1', T: ['.5,.5,.74', '.84,.86,.97', .92], es: 1, bunga: ['#ff9ec4', '#e0a030', '#ffffff'], debu: '#f0e0ff' }
-  }, SEPERTI = { kota: 'kawah', dasar: 'kawah', telaga: 'kawah', senja: 'lembah', lantaisemi: 'semi' }, cuaca = id => id === 'lembah' && semi_() ? 'semi' : SEPERTI[id] || id;
+    semi: { P: ['#454438', '#666552', '#87866c', '#a5a386', '#c0bd9e', '#d9d5b8'], G: ['#3f7038', '#62994a', '#90c060'], L: '.5,1.02,.36', T: ['.07,.2,.05', '.2,.4,.1', .97], daun: '#7cc05a', bunga: ['#ff9ec4', '#fff0b0', '#ffffff'], debu: '#ffc0dc' }
+  }, SEPERTI = { kota: 'kawah', dasar: 'kawah', senja: 'lembah' }, cuaca = id => id === 'lembah' && semi_() ? 'semi' : SEPERTI[id] || id;
   const derau = (x, y, z, s) => (vn(x * 5 + z * 3.1, y * 5 - z * 2.3, s) + vn(z * 5 + y * 2.7, x * 4 + y * 3.7, s + 7)) - 1; const BT = {};
   function bahanBatu(id) { // one weathered stone: grain, pits, cracks and moss, and the same cracks once more as depth
     const n_ = cuaca(id), kunci = n_ + (id === 'senja' ? 's' : ''); if (BT[kunci]) return BT[kunci]; const C = CUACA[n_], retak = (x, y) => { let m = 1; for (const [a, b, c, k] of [[9, 0, .55, 3], [40, 64, -.7, 8], [58, 12, .25, 13]]) { const u = a + (y - b) * c + (vn(y / 5, k, 21) - .5) * 9, n = vn(y / 11, k, 5); if (n > .36) m = Math.min(m, Math.abs(x - u) / 1.5); } return m; }, lubang = (x, y) => vn(x / 2.6, y / 2.6, 31) > .79 ? 1 : 0, tinggi = (x, y) => .55 + (vn(x / 7, y / 6, 3) - .5) * .5 + (h2(x, y, 4) - .5) * .12 - (retak(x, y) < 1 ? .45 : 0) - lubang(x, y) * .25;
