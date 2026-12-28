@@ -10,7 +10,7 @@ const totem = (() => {
   const larang = () => state.fight || state.bossOn || SERBU || UJI || LAT || ULANG || CEKAL || BURU ? 'You cannot travel while fighting' : '';
   // ---- the thing itself: three carved faces on a stepped foot, held by a root, a ring with a crystal above
   function dirikan(id, S, W) {
-    const q = TOTEM_[id]; if (!q) return; const m0 = S.children.length, s0 = SOLID.length, g = new D3.Group(); g.position.set(q[0], 0, q[1]); S.add(g); const L_ = (c, e) => new D3.MeshLambertMaterial({ color: c, emissive: e }), batu = L_('#8c979c', '#12181c'), tua = L_('#5f6c74', '#0c1216'), emas = L_('#d9a24e', '#4a2c0a'), akar = L_('#6b4526', '#1a0e06'), daun = L_('#5f9a48', '#122208'), cy = glowM(CY, 1.5);
+    const q = TOTEM_[id]; if (!q) return; const m0 = S.children.length, s0 = SOLID.length, g = new D3.Group(); g.position.set(q[0], 0, q[1]); S.add(g); const L_ = (c, e) => new D3.MeshLambertMaterial({ color: c, emissive: e }), batu = L_('#a89a7c', '#1c1810'), tua = L_('#7a6e58', '#14110b'), emas = L_('#d9a24e', '#4a2c0a'), akar = L_('#6b4526', '#1a0e06'), daun = L_('#5f9a48', '#122208'), cy = glowM(CY, 1.5);
     const cyl = (a, b, h, y, m, n = 8) => { const o = put(g, new D3.CylinderGeometry(a, b, h, n), m); o.position.y = y; o.rotation.y = Math.PI / n; return o; };
     cyl(1.02, 1.1, .16, .08, tua); cyl(.8, .88, .16, .24, batu); cyl(.62, .68, .1, .37, tua); for (let i = 0; i < 8; i++) { const a = i * .7854; const o = box(g, Math.cos(a) * .9, .172, Math.sin(a) * .9, .16, .02, .07, cy, { ry: -a }); o.castShadow = false; }
     [[.72, .58, .74, .42], [.66, .56, .68, 1.02], [.6, .54, .62, 1.6]].forEach(([w, h, d, y], i) => { // each face looks another way of being awake: a root sleeper, Kiru, the old moon
