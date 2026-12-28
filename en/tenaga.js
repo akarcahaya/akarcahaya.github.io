@@ -23,7 +23,7 @@ function tepatMp() { isiMp(worn('mpt')); }
 function tenagaStep(dt, jaga) {
   const ramai = bertarung(); for (const k of ['lelah', 'spT', 'mpKurang', 'spKurang']) if (H[k] > 0) H[k] -= dt;
   if (H.rb > 0) H.rb -= dt; if (LAT) { H.g = tune.guard_max; return; }
-  if (ramai) isiMp(worn('mpr') * dt); state.mp = +H.mp.toFixed(1); if (!ramai && scene === 'play') state.mpT = state.mp; // mpT: what he had before the fight, and what he has again if he falls in it
+  if (ramai) isiMp(worn('mpr') * dt); if (H.k !== 'nira') state.mp = +H.mp.toFixed(1); if (!ramai && H.k !== 'nira' && scene === 'play') state.mpT = state.mp; // mpT: what he had before the fight, and what he has again if he falls in it
   if (H.run && ramai) bayarSp(tune.sp_lari * dt); else if (!jaga && !(H.spT > 0) && H.act !== 'dodge' && H.act !== 'berat') H.g = Math.min(tune.guard_max, H.g + tune.guard_back * dt);
 }
 function segar() { H.g = tune.guard_max; H.lelah = 0; }

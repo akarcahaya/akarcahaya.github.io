@@ -3,7 +3,7 @@
 // changed, the Bara that rises with every blow, the heavy blow that lets it out, and the parry that must be timed.
 'use strict';
 const JOB = { paladin: { n: 'Paladin', d: 'Bertahan di balik perisai, lalu menghukum.', dasar: 'cahaya', senjata: 'penjaga', cabang: ['Pedang', 'Perisai', 'Kiru', 'Puncak'] }, bara: { n: 'Ksatria Bara', d: 'Tanpa perisai. Makin sering mengenai musuh, makin menyala.', dasar: 'kbtebas', senjata: 'bbarang', cabang: ['Pedang', 'Nyala', 'Kiru', 'Puncak'] } };
-const ksatria = () => state.job === 'bara', jobnya = () => JOB[ksatria() ? 'bara' : 'paladin'], dasarJ = () => jobnya().dasar, cabangN = c => jobnya().cabang[c];
+const ksatria = () => state.job === 'bara' && !nira_(), jobnya = () => JOB[ksatria() ? 'bara' : 'paladin'], dasarJ = () => jobnya().dasar, cabangN = c => jobnya().cabang[c];
 const jurusKu = () => Object.keys(JURUS).filter(k => JURUS[k].c === 2 || (JURUS[k].job === 'bara') === ksatria()).filter(k => !BENTENG[k] || state.f.zb_ || state.f.zirah3); // the shared branch of Kiru and the skills of this job; the fortress shows once its armour is known of
 const pantas = id => BARANG[id].k !== 'senjata' || !!BARANG[id].besar === ksatria(); // a great sword needs two free hands
 // ---- changing the job: everything about the body stays, the skills and the sword change places ---------------------
@@ -24,7 +24,7 @@ function susunkan() { const L = ksatria() ? SUSUN_BARA : SUSUN; let n = 0, go = 
 // ---- Bara: warm, hot, ablaze ---------------------------------------------------------------------------------------
 const BARA_N = [['Hangat', '#d9843a'], ['Panas', '#ff8a2a'], ['Menyala', '#ffd060']], baraT = () => !ksatria() ? 0 : (H.bara || 0) >= tune.bara_nyala ? 2 : (H.bara || 0) >= tune.bara_panas ? 1 : 0;
 const baraKuat = () => !ksatria() ? 1 : tune.kb_atk * (1 + [tune.hangat_atk, tune.panas_atk, tune.nyala_atk][baraT()]), baraCepat = () => ksatria() ? tune.kb_cepat * (1 + baraT() * tune.panas_cepat) : 1, baraLuka = () => ksatria() && baraT() ? 1 + tune.panas_luka : 1;
-const jangkau = () => tune.swing_reach + (ksatria() ? tune.kb_jangkau : 0), balasan = () => ksatria() && H.balas > 0 ? tune.tepis_balas : 1, kukuh = () => H.gt > 0 || ksatria() && !!(KEY.l || KEY.tangkis);
+const jangkau = () => tune.swing_reach + (nira_() ? tune.nira_jangkau : 0) + (ksatria() ? tune.kb_jangkau : 0), balasan = () => ksatria() && H.balas > 0 ? tune.tepis_balas : 1, kukuh = () => H.gt > 0 || ksatria() && !!(KEY.l || KEY.tangkis);
 function isiBara(n) { if (!ksatria()) return; const t = baraT(); H.bara = Math.max(0, Math.min(100, (H.bara || 0) + n)); H.diam = 0; if (baraT() > t) { const [nama, c] = BARA_N[baraT()]; sfx('nyala'); say(H.x, 2.9, H.z, nama + '!', c, 1); lamp(H.x, 1.2, H.z + .6, AMBER, 24, 8, .5); burst(H.x, .4, H.z, 34, AMBER, 3.4, { g: -2, l: 1 }); ringAt(H.x, H.z, 1.8 + baraT() * .6, .35, AMBER).soft = 1; } }
 function baraKena(f, n) { // called for every blow of his own that lands
   if (!ksatria() || H.tanpa) return; isiBara(H.kenaT === clock ? tune.bara_lagi : tune.bara_kena); H.kenaT = clock; if (baraT()) f.bakar = 2.1;

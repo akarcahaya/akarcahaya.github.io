@@ -55,8 +55,8 @@ function wear(id, i) { if (!has(id) || !JURUS[id].T) return; const o = state.slo
 const STATUS = { kuat: { n: 'Strength', d: 'Sword and skill attack' }, tahan: { n: 'Endurance', d: 'Reduces the damage you take' }, vital: { n: 'Vitality', d: 'Maximum health' }, ikat: { n: 'Bond', d: 'Power of Kiru\'s bite' } };
 // Up to level xp_landai every level asks more than a quarter more; from there on the road is nearly level, or it feels like a wall
 const needs = l => Math.round(tune.xp_first * Math.pow(tune.xp_growth, Math.min(l, tune.xp_landai) - 1) * Math.pow(tune.xp_growth2, Math.max(0, l - tune.xp_landai))), lvPower = () => (state.lv - 1) * tune.level_power;
-const maxHp = () => Math.round((tune.hero_hp + state.hp + (state.lv - 1) * tune.hp_per_level + state.st.vital * tune.hp_point) * (ksatria() ? tune.kb_hp : 1) * (1 + sajiN('kulit') * tune.saji_kulit));
-const power = () => tune.pedang_dmg * baraKuat() * (1 + state.dmg + state.st.kuat * tune.str_point + lvPower() + worn('atk') + sajiN('bilah') * tune.saji_kuat + state.up.senjata * tune.tempa_atk + state.up.aksesori * tune.tempa_aks_atk) * (H.roar > 0 ? 1 + tune.roar_power : 1) * (H.fed > 0 ? 1 + tune.roti_power : 1);
+const maxHp = () => Math.round((tune.hero_hp + state.hp + (state.lv - 1) * tune.hp_per_level + state.st.vital * tune.hp_point) * (ksatria() ? tune.kb_hp : 1) * (nira_() ? tune.nira_hp : 1) * (1 + sajiN('kulit') * tune.saji_kulit));
+const power = () => tune.pedang_dmg * (nira_() ? tune.nira_kuat : 1) * baraKuat() * (1 + state.dmg + state.st.kuat * tune.str_point + lvPower() + worn('atk') + sajiN('bilah') * tune.saji_kuat + state.up.senjata * tune.tempa_atk + state.up.aksesori * tune.tempa_aks_atk) * (H.roar > 0 ? 1 + tune.roar_power : 1) * (H.fed > 0 ? 1 + tune.roti_power : 1);
 const defence = () => (worn('def') + state.up.zirah * tune.tempa_def + state.up.aksesori * tune.tempa_aks_def + state.st.tahan * tune.def_point + (has('baja') ? tune.baja_def * kuatJ('baja') : 0)) * (ksatria() ? tune.kb_def : 1), softened = n => n * 100 / (100 + defence() * 2.2);
 const petPower = () => tune.pet_dmg * [1, tune.teen_power, tune.adult_power * (state.w === 'taring' ? 1 : tune.wujud_lain)][stage()] * (1 + state.st.ikat * tune.bond_point + lvPower() + worn('pet') + sajiN('taring') * tune.saji_taring) * (H.roar > 0 ? 1 + tune.roar_power : 1);
 function gain(n) {
@@ -72,6 +72,7 @@ const foesIn = (x, z, r) => FOES.filter(f => f.hp > 0 && f.in <= 0 && Math.hypot
 const ahead = (f, r) => { let x = f ? f.x - H.x : H.right, z = f ? f.z - H.z : H.back ? -.8 : .35; const l = Math.hypot(x, z) || 1; x /= l; z /= l; return { x, z, l: f ? l : r, px: f ? f.x : H.x + x * r, pz: f ? f.z : H.z + z * r }; };
 function stagger(f, t) { if (KIND[f.k].boss || f.hp <= 0) return; f.act = 'daze'; f.dz = t; f.t = 0; f.y = 0; if (f.ring) f.ring.dead = 1; }
 function cast(i) {
+  if (nira_()) return niraJurus(i);
   const id = state.slot[i], s = JURUS[id]; if (!s || H.cd[id] > 0 || (s.c === 2 && !state.f.kiru) || !bayarMp(id)) return; H.cd[id] = jedaJ(id); const f = aim(id === 'hujan' || id === 'hakim' ? 7.5 : id === 'kbsurya' || id === 'kbbelah' ? 6.5 : 4.6); if (f) face(H, f.x - H.x, f.z - H.z); H.act = id === 'cahaya' ? 'skill' : 'cast'; H.cast = id; H.co = id === 'terkam' ? 2 : 1; H.t = H.did = H.next = 0; H.tg = f; H.hits = new Set(); H.was = [H.right, H.back]; H.dir = ahead(f, 2.4); opening(id); sfx(id === 'putar' ? 'heavy' : 'swing'); pelajari(id);
 }
 function castStep(dt) { // returns the push on the Paladin's feet

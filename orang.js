@@ -13,6 +13,6 @@ function folkPose(p, t) {
   if (k in HELLO) { if (d > 4) p.met = 0; else if (d < 3 && !p.met) p.met = t; if (p.met && t - p.met < 1.9) return k === 'anak' ? hop() : one(HELLO[k]); const i = DAILY[k][p.i % 4]; return i === 0 || d < 1.7 ? rest : k === 'petani' && i === 1 ? one(1, Math.sin(t * 3.4) * .06) : k === 'anak' && i === 1 ? hop() : k === 'anak' && i === 2 ? c % 1.3 < .55 ? one(2) : rest : one(i); }
   if (d < 2.4) return rest;
   if (k === 'bram') { if (!f.tungku || c > 10) return rest; const down = c % 1.25 > .8; tick_(down, () => burst(p.x + 1.05, .95, p.z - .2, 12, '#ffc060', 2.6, { l: .5, g: 5 })); p.right = 1; return one(down ? 2 : 1); }
-  if (k === 'nira') { if (f.half1 && c < 9) { p.right = 1; if (vr() < .06) burst(p.x + 1, 1.05, p.z - .3, 1, '#8dffb0', .5, { g: -1, l: .9 }); return one(1, Math.sin(t * 2.6) * .035); } return c > 9 && c < 12 ? one(2) : rest; }
+  if (k === 'nira' && ikut_()) return one((clock / 3 + 1 | 0) % 4 === 2 ? 2 : 1); if (k === 'nira') { if (f.half1 && c < 9) { p.right = 1; if (vr() < .06) burst(p.x + 1, 1.05, p.z - .3, 1, '#8dffb0', .5, { g: -1, l: .9 }); return one(1, Math.sin(t * 2.6) * .035); } return c > 9 && c < 12 ? one(2) : rest; }
   if (!f.half1) return c < 5 ? one(2) : rest; const aim = c % 7 > 3.2 && c % 7 < 5.4; tick_(!aim, () => { if (state.area === 'padang' && !SERBU) burst(-9.6, 1.2, 10, 7, '#efe2bd', 1.6, { l: .4 }); }); if (aim) { p.right = -1; return one(1); } return rest;
 }

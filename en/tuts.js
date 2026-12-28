@@ -4,7 +4,7 @@
 const tuts = (() => {
   const KEEP = 'akar-cahaya-tuts', DAFTAR_ = [ // [heading, [drawn key, what it does]...]
     ['Moving', ['w', 'Forward'], ['s', 'Back'], ['a', 'Left'], ['d', 'Right'], ['shift', 'Run (hold)'], [' ', 'Jump'], ['u', 'Dodge']],
-    ['Fight', ['j', 'Attack'], ['l', 'Block or Parry'], ['1', 'Skill 1'], ['2', 'Skill 2'], ['3', 'Skill 3'], ['h', 'Potion'], ['b', 'Blue Potion'], ['g', 'Quick item'], ['r', 'Auto attack']],
+    ['Fight', ['j', 'Attack'], ['l', 'Block or Parry'], ['1', 'Skill 1'], ['2', 'Skill 2'], ['3', 'Skill 3'], ['h', 'Potion'], ['b', 'Blue Potion'], ['g', 'Quick item'], ['x', 'Swap character'], ['r', 'Auto attack']],
     ['Menu and more', ['e', 'Talk, open, pick up'], ['f', 'Walk to the quest goal'], ['p', 'Map'], ['c', 'Status'], ['t', 'Skills'], ['i', 'Bag'], ['q', 'Quests'], ['v', 'Camera'], ['m', 'Sound']]];
   const AKSI_ = Object.fromEntries(DAFTAR_.flatMap(g => g.slice(1))), IDS = Object.keys(AKSI_), SIMBOL = { Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Quote: "'", BracketLeft: '[', BracketRight: ']', Backslash: '\\', Minus: '-', Equal: '=', Backquote: '`' };
   let P = {}, own = 0, tunggu = '', kata_ = '', tekan = 0; // P: only what differs, { drawn key: chosen key }
@@ -13,9 +13,9 @@ const tuts = (() => {
   const nama = e => { const k = (e.key || '').toLowerCase(), c = e.code || ''; return /^[a-z]$/.test(k) ? k : /^Key[A-Z]$/.test(c) ? c[3].toLowerCase() : /^Digit\d$/.test(c) ? c[5] : k === ' ' || k === 'shift' ? k : SIMBOL[c] || /^Numpad(\d|Add|Subtract|Multiply|Divide|Decimal)$/.test(c) ? c : ''; };
   const sahK = k => typeof k === 'string' && (/^[a-z0-9]$/.test(k) || k === ' ' || k === 'shift' || !!SIMBOL[k] || /^Numpad(\d|Add|Subtract|Multiply|Divide|Decimal)$/.test(k));
   const label = k => k === ' ' ? 'Space' : k === 'shift' ? 'Shift' : SIMBOL[k] || (k.startsWith('Numpad') ? 'Num' + ({ Add: '+', Subtract: '-', Multiply: '*', Divide: '/', Decimal: '.' }[k.slice(6)] || k.slice(6)) : k.toUpperCase());
-  const sah = q => { const o = {}; if (q && typeof q === 'object') for (const a of IDS) if (sahK(q[a]) && q[a] !== a) o[a] = q[a]; for (const n of ['f', 'r']) if (!o[n]) { let c = n, b, i = 0; while ((b = IDS.find(a => a !== n && (o[a] || a) === c)) && i++ < 40) c = b; if (c !== n) o[n] = c; } /* two keys came later: whoever had given F or R to something else keeps it */ const v = IDS.map(a => o[a] || a); return new Set(v).size === v.length ? o : {}; };
+  const sah = q => { const o = {}; if (q && typeof q === 'object') for (const a of IDS) if (sahK(q[a]) && q[a] !== a) o[a] = q[a]; for (const n of ['f', 'r', 'x']) if (!o[n]) { let c = n, b, i = 0; while ((b = IDS.find(a => a !== n && (o[a] || a) === c)) && i++ < 40) c = b; if (c !== n) o[n] = c; } /* two keys came later: whoever had given F or R to something else keeps it */ const v = IDS.map(a => o[a] || a); return new Set(v).size === v.length ? o : {}; };
   // the letters in the corners of the buttons
-  function tulis() { for (const [id, a] of [['k1', '1'], ['k2', '2'], ['k3', '3'], ['pt', 'h'], ['mb', 'b'], ['bk', 'g'], ['e', 'e']]) $(id).querySelector('i').textContent = label(kini(a)); }
+  function tulis() { for (const [id, a] of [['k1', '1'], ['k2', '2'], ['k3', '3'], ['pt', 'h'], ['mb', 'b'], ['bk', 'g'], ['tk', 'x'], ['e', 'e']]) $(id).querySelector('i').textContent = label(kini(a)); }
   // a sentence that names keys, with the player's own keys in it
   const HURUF_ = Object.fromEntries(IDS.map(a => [label(a), a])), kata = s => Object.keys(P).length ? s.replace(/[A-Za-z0-9]+/g, w => HURUF_[w] ? label(kini(HURUF_[w])) : w) : s;
   function keep() { own = 1; if (typeof state === 'object' && state) state.tk = { ...P }; try { localStorage.setItem(KEEP, JSON.stringify(P)); } catch (e) { /* the journey carries it */ } tulis(); }
