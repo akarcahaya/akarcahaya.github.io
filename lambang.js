@@ -13,6 +13,8 @@ const LAMBANG = {
   bahasa: ['xxxxxxxxxxx', 'xxxxx.xxxxx', 'xxxx.x.xxxx', 'xxx.xxx.xxx', 'xxx.....xxx', 'xxx.xxx.xxx', 'xxxxxxxxxxx', '..xxx......', '..xx.......', '..x........'],
   penuh: ['xxxx...xxxx', 'x.........x', 'x.........x', '...........', 'x.........x', 'x.........x', 'xxxx...xxxx'],
   hati: ['.xxx...xxx.', 'xxxxx.xxxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', '.xxxxxxxxx.', '..xxxxxxx..', '...xxxxx...', '....xxx....', '.....x.....'],
+  tuts: ['xxxxxxxxxxxxx', 'x.x.x.x.x.x.x', 'xxxxxxxxxxxxx', 'xx.x.x.x.x.xx', 'xxxxxxxxxxxxx', 'xxx.......xxx', 'xxxxxxxxxxxxx'],
+  kembali: ['....x......', '...xx......', '..xxx......', '.xxxxxxxxxx', 'xxxxxxxxxxx', '.xxxxxxxxxx', '..xxx......', '...xx......', '....x......'],
   tanya: ['..xxxxx..', '.xx...xx.', '......xx.', '.....xx..', '....xx...', '....xx...', '.........', '....xx...'],
   letak: ['...xxxxx...', '..xxxxxxx..', '..xx...xx..', '..xx...xx..', '..xxxxxxx..', '...xxxxx...', '....xxx....', '....xxx....', '.....x.....', '...........', '..xxxxxxx..'],
 };

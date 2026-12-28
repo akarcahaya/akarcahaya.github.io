@@ -4,7 +4,7 @@
 'use strict';
 const TOUCH_ = matchMedia('(pointer:coarse)').matches;
 const guide = (() => {
-  const A_ = (t, k) => TOUCH_ ? t : k, near = r => FOES.some(f => !f.dead && f.in <= 0 && dist(f, H) < r), knows = k => state.aj[k], better = () => Object.keys(BARANG).some(k => !KIND_[BARANG[k].k] && count(k) && pantas(k) && state.gear[BARANG[k].k] !== k);
+  const A_ = (t, k) => TOUCH_ ? t : tuts.kata(k), near = r => FOES.some(f => !f.dead && f.in <= 0 && dist(f, H) < r), knows = k => state.aj[k], better = () => Object.keys(BARANG).some(k => !KIND_[BARANG[k].k] && count(k) && pantas(k) && state.gear[BARANG[k].k] !== k);
   let now = null, t = 0, gap = 0, did = {}, was = {}, lit = [];
   // when: may it appear; done: has it been done; hold: seconds after which reading counts as done; at: what glows
   const STEP = [
@@ -62,7 +62,7 @@ const guide = (() => {
     const p = now && scene === 'play' ? box(now.at) : null; arrow.hidden = !p; document.body.classList.toggle('tunjuk', !!p && typeof now.at === 'string'); if (!p) return; const x = LAYAR.w / 2 - p[0], y = LAYAR.h / 2 - p[1], fn = typeof now.at === 'function', l = Math.hypot(x, y) || 1, u = fn ? 0 : x / l, v = fn ? -1 : y / l, r = p[2] + 3; arrow.style.transform = `translate(${Math.round(p[0] + u * r)}px,${Math.round(p[1] + v * r)}px) rotate(${Math.atan2(u, -v).toFixed(2)}rad)`;
   }
   const $c = s => card.querySelector(s), glow = on => { for (const e of lit) e.classList.remove('ajar'); lit = []; if (on && typeof on === 'string' && on[0] === '#') { const e = document.querySelector(on); e.classList.add('ajar'); lit = [e]; } };
-  function open(s) { now = s; t = 0; did = {}; if (s.go) s.go(); $c('img').src = ikon(s.i === 'jurus' ? state.slot[0] : s.i); $c('b').textContent = s.n; $c('p').textContent = s.d(); $c('.kb').innerHTML = s.kb && !TOUCH_ ? s.kb.split(' ').map(k => `<kbd>${k}</kbd>`).join('') : ''; $c('div button').hidden = s.id !== 'jalan' || !!s.demo; card.className = ''; card.hidden = false; glow(s.at); sfx('ui'); }
+  function open(s) { now = s; t = 0; did = {}; if (s.go) s.go(); $c('img').src = ikon(s.i === 'jurus' ? state.slot[0] : s.i); $c('b').textContent = s.n; $c('p').textContent = s.d(); $c('.kb').innerHTML = s.kb && !TOUCH_ ? s.kb.split(' ').map(k => `<kbd>${tuts.kata(k)}</kbd>`).join('') : ''; $c('div button').hidden = s.id !== 'jalan' || !!s.demo; card.className = ''; card.hidden = false; glow(s.at); sfx('ui'); }
   function shut(ok) { if (!now) return; if (now.demo) return leave(); state.aj[now.id] = 1; save(); glow(); now = null; gap = tune.arahan_jeda; if (ok) { card.className = 'ok'; sfx('pick'); setTimeout(() => { if (!now) card.hidden = true; }, 650); } else card.hidden = true; }
   const leave = () => { glow(); now = null; card.hidden = true; gap = .6; };
   $c('.x').onclick = () => shut(0); $c('div button').onclick = () => { leave(); state.aj.off = 1; save(); say(H.x, 2.7, H.z, 'Baca lagi di Menu, Panduan', '#fff3d0'); };
