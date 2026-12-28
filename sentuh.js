@@ -25,7 +25,7 @@ function touching(dt) { bendaStep(dt); DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d +
 // ---- hard things ----------------------------------------------------------------------------------
 const cellAt = (B, x, z) => { const i = Math.round((x - B.x) / CELL), j = Math.round((z - B.z) / CELL); return i < 0 || j < 0 || i >= B.w || j >= B.h ? -1 : j * B.w + i; };
 function shapes(G) { // where trunks, stones, walls and leaves stand at the height of a body
-  const B = { x: -A.w - 2, z: A.z0 - 1, w: Math.ceil((A.w + 2) * 2 / CELL) + 1, h: Math.ceil((A.z1 - A.z0 + 2) / CELL) + 1 }, raw = new Uint8Array(B.w * B.h); B.leaf = new Uint8Array(B.w * B.h); B.stop = new Uint8Array(B.w * B.h); const high = new Uint8Array(B.w * B.h), top = new Uint8Array(B.w * B.h), Y2 = tune.lompat2_batas;
+  const B = { x: -A.w - 2, z: A.z0 - 1, w: Math.ceil((A.w + 2) * 2 / CELL) + 1, h: Math.ceil((A.z1 - A.z0 + 2) / CELL) + 1 }, raw = new Uint8Array(B.w * B.h); B.leaf = new Uint8Array(B.w * B.h); B.stop = new Uint8Array(B.w * B.h); const high = new Uint8Array(B.w * B.h), up = new Float32Array(B.w * B.h), top = new Uint8Array(B.w * B.h), Y2 = tune.lompat2_batas;
   const skip = new Set([A.out.egg, A.out.gate, A.out.relic, A.out.heart].filter(Boolean)), a = new D3.Vector3(), b = new D3.Vector3(), c = new D3.Vector3(), M = new D3.Matrix4();
   const walk = o => { if (skip.has(o) || o.userData.flat || o.userData.lewat) return; for (const q of o.children) walk(q); if (!o.isMesh || Array.isArray(o.material) || o.material.isShaderMaterial) return; o.updateWorldMatrix(true, false);
     if (o.isInstancedMesh) { if (!o.material.leafy) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const y = M.elements[13]; if (y < .1 || y > 1.7) continue; for (let u = -2; u < 3; u++) for (let v = -2; v < 3; v++) { const k = cellAt(B, M.elements[12] + u * CELL, M.elements[14] + v * CELL); if (k >= 0 && B.leaf[k] < 9) B.leaf[k]++; } } return; }
@@ -33,8 +33,9 @@ function shapes(G) { // where trunks, stones, walls and leaves stand at the heig
     for (let i = 0; i < n; i += 3) { at(a, i); at(b, i + 1); at(c, i + 2); const lo = Math.min(a.y, b.y, c.y), hi = Math.max(a.y, b.y, c.y); if (hi < .3 || lo > 3.2) continue; const far = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a));
       if (hi > Y2) { const s = Math.min(60, Math.ceil(far / (CELL * 1.6)) || 1); for (let u = 0; u <= s; u++) for (let v = 0; v <= s - u; v++) { const p = u / s, q = v / s, r = 1 - p - q, y = a.y * r + b.y * p + c.y * q; if (y > Y2 && y < 3.2) { const k = cellAt(B, a.x * r + b.x * p + c.x * q, a.z * r + b.z * p + c.z * q); if (k >= 0) top[k] = 1; } } }
       if (lo > 1.75) continue; const s = Math.min(160, Math.ceil(far / (CELL * .8)) || 1);
-      for (let u = 0; u <= s; u++) for (let v = 0; v <= s - u; v++) { const p = u / s, q = v / s, r = 1 - p - q, y = a.y * r + b.y * p + c.y * q; if (y < .3 || y > 1.75) continue; const x = a.x * r + b.x * p + c.x * q, z = a.z * r + b.z * p + c.z * q; if (y < .5 && onBridge(x, z)) continue; const k = cellAt(B, x, z); if (k >= 0) { raw[k] = 1; if (y > 1.1) high[k] = 1; } } } };
+      for (let u = 0; u <= s; u++) for (let v = 0; v <= s - u; v++) { const p = u / s, q = v / s, r = 1 - p - q, y = a.y * r + b.y * p + c.y * q; if (y < .3 || y > 1.75) continue; const x = a.x * r + b.x * p + c.x * q, z = a.z * r + b.z * p + c.z * q; if (y < .5 && onBridge(x, z)) continue; const k = cellAt(B, x, z); if (k >= 0) { raw[k] = 1; if (y > up[k]) up[k] = y; if (y > 1.1) high[k] = 1; } } } };
   walk(G); for (const [x, z] of A.batang || []) for (let u = -5; u < 6; u++) for (let v = -4; v < 5; v++) { const k = cellAt(B, x + u * CELL, z + v * CELL); if (k >= 0) B.leaf[k] = Math.max(B.leaf[k], 3); } const W = B.w, inside = (u, v) => u >= 0 && v >= 0 && u < W && v < B.h, disc = r => { const R = [], n = Math.ceil(r / CELL); for (let u = -n; u <= n; u++) for (let v = -n; v <= n; v++) { const d = Math.hypot(u, v) * CELL; if (d <= r) R.push([u, v, d]); } return R; };
+  bukaKecil(B, raw, up, high, top);
   { // fill small hollows first, so nobody walks into a notch and stays there
     const R = disc(tune.badan + tune.celah), far = new Uint8Array(raw.length); for (let k = 0; k < raw.length; k++) if (raw[k]) for (const [u, v] of R) { const p = k % W + u, q = (k / W | 0) + v; if (inside(p, q)) far[q * W + p] = 1; }
     for (let k = 0; k < raw.length; k++) if (far[k] && !raw[k] && R.every(([u, v]) => { const p = k % W + u, q = (k / W | 0) + v; return !inside(p, q) || far[q * W + p]; })) raw[k] = 2;
@@ -45,6 +46,18 @@ function shapes(G) { // where trunks, stones, walls and leaves stand at the heig
   const spread = L => { const T = new Uint8Array(raw.length), R = disc(tune.badan * .8); for (let k = 0; k < raw.length; k++) if (L[k]) for (const [u, v] of R) { const p = k % W + u, q = (k / W | 0) + v; if (inside(p, q)) T[q * W + p] = 1; } return T; };
   B.tall = spread(high); B.sky = spread(top); // too high for one jump, too high for two
   for (let k = 0; k < raw.length; k++) B.stop[k] = F[k] < 1 ? 1 : 0; B.raw = raw; return B;
+}
+// A small thing standing by itself (a stump, a young trunk, a middling rock) never blocks: the low is stepped over, the tall walked through.
+// In a place where people live only what is really small gives way, so wells and stalls stay firm. A fire stays a fire.
+function bukaKecil(B, raw, up, high, top) {
+  const W = B.w, seen = new Uint8Array(raw.length), sini = Object.keys(LANDS).find(k => LANDS[k] === A), kota = ['padang', 'kota', 'senja', 'lembah'].includes(sini), mw = kota ? tune.longgar_kota : tune.longgar_liar, md = mw * .86, api = FIRE[sini];
+  A.kerikil = (A.kerikil || []).filter(q => !q.auto); A.tiang = (A.tiang || []).filter(q => !q.auto);
+  for (let k = 0; k < raw.length; k++) {
+    if (!raw[k] || seen[k]) continue; const Q = [k]; seen[k] = 1; let x0 = W, x1 = 0, z0 = B.h, z1 = 0, t = 0; for (let i = 0; i < Q.length; i++) { const u = Q[i] % W, v = Q[i] / W | 0; x0 = Math.min(x0, u); x1 = Math.max(x1, u); z0 = Math.min(z0, v); z1 = Math.max(z1, v); t = Math.max(t, up[Q[i]]); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const p = (v + b) * W + u + a; if (u + a >= 0 && u + a < W && v + b >= 0 && v + b < B.h && raw[p] && !seen[p]) { seen[p] = 1; Q.push(p); } } }
+    const w = (x1 - x0 + 1) * CELL, d = (z1 - z0 + 1) * CELL, x = B.x + (x0 + x1) / 2 * CELL, z = B.z + (z0 + z1) / 2 * CELL; if (w > mw || d > md || api && Math.hypot(x - api[0], z - api[1]) < 1.6) continue;
+    for (const c of Q) raw[c] = high[c] = top[c] = 0; for (const q of SOLID) if (Math.abs(q[0] - x) < w / 2 + .15 && Math.abs(q[1] - z) < d / 2 + .15 && q[2] < 1.5) q.lewat = 1;
+    const q = t < 1.1 ? [x, z, w / 2, Math.min(.8, t), d / 2, 0] : [x, z, w / 2]; q.auto = 1; (t < 1.1 ? A.kerikil : A.tiang).push(q);
+  }
 }
 const hardAt = (x, z) => { const B = A.shape; if (!B) return false; const a = (x - B.x) / CELL, b = (z - B.z) / CELL, i = Math.floor(a), j = Math.floor(b); if (i < 0 || j < 0 || i >= B.w - 1 || j >= B.h - 1) return false; const u = a - i, v = b - j, k = j * B.w + i, F = B.room; return (F[k] * (1 - u) + F[k + 1] * u) * (1 - v) + (F[k + B.w] * (1 - u) + F[k + B.w + 1] * u) * v < 1; };
 const leafAt = (x, z) => { const B = A.shape, k = B ? cellAt(B, x, z) : -1; return k >= 0 ? B.leaf[k] : 0; };

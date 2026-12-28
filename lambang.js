@@ -3,6 +3,8 @@
 // The words stay for screen readers and as a tooltip. One letter is one square: x gold, everything around it a dark edge.
 'use strict';
 const LAMBANG = {
+  jalan_: ['..xxxxx....', '..xxxxxxx..', '..xxxxxxx..', '..xxxxx....', '..x........', '..x........', '..x...xx...', '..xxxxxxx..', '..xxxxxxx..', '......xx...'],
+  serang_: ['........xxx', '.......xxxx', '......xxxx.', '.....xxxx..', 'x...xxxx...', 'xx.xxxx....', '.xxxxx.....', '..xxx......', '.xxxxx.....', 'xx..xx.....', 'x..........'],
   lewat: ['x....x....xx', 'xx...xx...xx', 'xxx..xxx..xx', 'xxxx.xxxx.xx', 'xxxxxxxxxxxx', 'xxxx.xxxx.xx', 'xxx..xxx..xx', 'xx...xx...xx', 'x....x....xx'],
   paham: ['.........xx', '........xxx', '.......xxx.', 'xx....xxx..', 'xxx..xxx...', '.xxxxxx....', '..xxxx.....', '...xx......'],
   rumah: ['.....x.....', '....xxx....', '...xxxxx...', '..xxxxxxx..', '.xxxxxxxxx.', 'xxxxxxxxxxx', '.xxxxxxxxx.', '.xxx...xxx.', '.xxx...xxx.', '.xxx...xxx.'],

@@ -4,8 +4,8 @@
 const tuts = (() => {
   const KEEP = 'akar-cahaya-tuts', DAFTAR_ = [ // [heading, [drawn key, what it does]...]
     ['Bergerak', ['w', 'Maju'], ['s', 'Mundur'], ['a', 'Ke kiri'], ['d', 'Ke kanan'], ['shift', 'Berlari (tahan)'], [' ', 'Lompat'], ['u', 'Menghindar']],
-    ['Bertarung', ['j', 'Serang'], ['l', 'Tangkis atau Tepis'], ['1', 'Jurus 1'], ['2', 'Jurus 2'], ['3', 'Jurus 3'], ['h', 'Ramuan'], ['b', 'Ramuan Biru'], ['g', 'Barang cepat']],
-    ['Menu dan lainnya', ['e', 'Bicara, buka, ambil'], ['p', 'Peta'], ['c', 'Status'], ['t', 'Jurus'], ['i', 'Tas'], ['q', 'Misi'], ['v', 'Kamera'], ['m', 'Suara']]];
+    ['Bertarung', ['j', 'Serang'], ['l', 'Tangkis atau Tepis'], ['1', 'Jurus 1'], ['2', 'Jurus 2'], ['3', 'Jurus 3'], ['h', 'Ramuan'], ['b', 'Ramuan Biru'], ['g', 'Barang cepat'], ['r', 'Serang otomatis']],
+    ['Menu dan lainnya', ['e', 'Bicara, buka, ambil'], ['f', 'Jalan ke tujuan misi'], ['p', 'Peta'], ['c', 'Status'], ['t', 'Jurus'], ['i', 'Tas'], ['q', 'Misi'], ['v', 'Kamera'], ['m', 'Suara']]];
   const AKSI_ = Object.fromEntries(DAFTAR_.flatMap(g => g.slice(1))), IDS = Object.keys(AKSI_), SIMBOL = { Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Quote: "'", BracketLeft: '[', BracketRight: ']', Backslash: '\\', Minus: '-', Equal: '=', Backquote: '`' };
   let P = {}, own = 0, tunggu = '', kata_ = '', tekan = 0; // P: only what differs, { drawn key: chosen key }
   const kini = a => P[a] || a, pemilik = k => IDS.find(a => kini(a) === k);
@@ -13,7 +13,7 @@ const tuts = (() => {
   const nama = e => { const k = (e.key || '').toLowerCase(), c = e.code || ''; return /^[a-z]$/.test(k) ? k : /^Key[A-Z]$/.test(c) ? c[3].toLowerCase() : /^Digit\d$/.test(c) ? c[5] : k === ' ' || k === 'shift' ? k : SIMBOL[c] || /^Numpad(\d|Add|Subtract|Multiply|Divide|Decimal)$/.test(c) ? c : ''; };
   const sahK = k => typeof k === 'string' && (/^[a-z0-9]$/.test(k) || k === ' ' || k === 'shift' || !!SIMBOL[k] || /^Numpad(\d|Add|Subtract|Multiply|Divide|Decimal)$/.test(k));
   const label = k => k === ' ' ? 'Spasi' : k === 'shift' ? 'Shift' : SIMBOL[k] || (k.startsWith('Numpad') ? 'Num' + ({ Add: '+', Subtract: '-', Multiply: '*', Divide: '/', Decimal: '.' }[k.slice(6)] || k.slice(6)) : k.toUpperCase());
-  const sah = q => { const o = {}; if (q && typeof q === 'object') for (const a of IDS) if (sahK(q[a]) && q[a] !== a) o[a] = q[a]; const v = IDS.map(a => o[a] || a); return new Set(v).size === v.length ? o : {}; };
+  const sah = q => { const o = {}; if (q && typeof q === 'object') for (const a of IDS) if (sahK(q[a]) && q[a] !== a) o[a] = q[a]; for (const n of ['f', 'r']) if (!o[n]) { let c = n, b, i = 0; while ((b = IDS.find(a => a !== n && (o[a] || a) === c)) && i++ < 40) c = b; if (c !== n) o[n] = c; } /* two keys came later: whoever had given F or R to something else keeps it */ const v = IDS.map(a => o[a] || a); return new Set(v).size === v.length ? o : {}; };
   // the letters in the corners of the buttons
   function tulis() { for (const [id, a] of [['k1', '1'], ['k2', '2'], ['k3', '3'], ['pt', 'h'], ['mb', 'b'], ['bk', 'g'], ['e', 'e']]) $(id).querySelector('i').textContent = label(kini(a)); }
   // a sentence that names keys, with the player's own keys in it
