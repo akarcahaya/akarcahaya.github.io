@@ -43,7 +43,7 @@ const totem = (() => {
   }
   const spots = o => { const q = TOTEM_[state.area]; if (q && !larang()) o.push([q[0], q[1] + 1, 1.6, 'Teleport', sentuh]); };
   function kata() { // what the country map says, and whether a place may be touched
-    const no = larang(), n = count('batujejak') - pinjam; if (no) return [no, 0]; if (dekat()) return ['The Trail Totem is glowing. Choose a place you have visited', 2]; if (n) return [`Trail Stones: ${n}. Each journey uses 1`, 1]; return ['Go to a Trail Totem, or carry a Trail Stone, to travel', 0];
+    const no = larang(), n = count('batujejak') - pinjam; if (no) return [no, 0]; if (dekat()) return ['The Trail Totem is glowing. Choose a place you have visited', 2]; if (n) return [`Trail Stones: ${n}. Each journey uses 1`, 1]; return ['Pick a place to walk there. Teleporting needs a totem or a Trail Stone', 0];
   }
   return { dirikan, draw, pergi, pakai, spots, kata, dekat, titik };
 })();

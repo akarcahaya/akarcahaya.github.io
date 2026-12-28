@@ -43,7 +43,7 @@ const totem = (() => {
   }
   const spots = o => { const q = TOTEM_[state.area]; if (q && !larang()) o.push([q[0], q[1] + 1, 1.6, 'Teleport', sentuh]); };
   function kata() { // what the country map says, and whether a place may be touched
-    const no = larang(), n = count('batujejak') - pinjam; if (no) return [no, 0]; if (dekat()) return ['Totem Jejak menyala. Pilih tempat yang pernah kamu datangi', 2]; if (n) return [`Batu Jejak: ${n}. Sekali berpindah memakai 1`, 1]; return ['Datangi Totem Jejak, atau bawa Batu Jejak, untuk berpindah', 0];
+    const no = larang(), n = count('batujejak') - pinjam; if (no) return [no, 0]; if (dekat()) return ['Totem Jejak menyala. Pilih tempat yang pernah kamu datangi', 2]; if (n) return [`Batu Jejak: ${n}. Sekali berpindah memakai 1`, 1]; return ['Pilih tempat untuk berjalan ke sana. Teleport perlu totem atau Batu Jejak', 0];
   }
   return { dirikan, draw, pergi, pakai, spots, kata, dekat, titik };
 })();
