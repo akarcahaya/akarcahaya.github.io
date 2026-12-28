@@ -39,7 +39,7 @@ function spots() {
   moreSpots(o); saji.titik(o); totem.spots(o); kecilSpots(o); spotsTitipan(o); petiSpots(o); simpananSpots(o);
   A.chests.forEach(([x, z], i) => { if (!f[state.area + 'chest' + i]) o.push([x, z + .6, 1.5, 'Buka peti', () => openChest(i)]); }); A.lore.forEach(([x, z], i) => o.push([x, z + .6, 1.4, 'Baca', () => readRune(i)])); return o;
 }
-let HERE = null; function lookAround() { HERE = null; if (scene !== 'play' || SERBU || UJI || PET.masuk || H.act || !menaraHidup() && FOES.some(f => f.on && !f.dead && dist(f, H) < 5)) return; let b = 9; for (const s of spots()) { const d = Math.hypot(s[0] - H.x, s[1] - H.z) / s[2], e = d + (s[3] === 'Sapa' ? 1 : 0); if (d < 1 && e < b) { b = e; HERE = s; } } }
+let HERE = null; function lookAround() { HERE = null; if (scene !== 'play' || SERBU || UJI || PET.masuk || H.act || !menaraHidup() && FOES.some(f => f.on && !f.dead && dist(f, H) < 5)) return; let b = 9; for (const s of spots()) { const d = Math.hypot(s[0] - H.x, s[1] - H.z) / s[2], e = d + (s[3] === 'Sapa' ? 1 : s[3] === 'Periksa' ? .6 : 0); if (d < 1 && e < b) { b = e; HERE = s; } } }
 const use = () => { if (HERE && scene === 'play') { const s = HERE; HERE = null; TEMU = [s[0], s[1]]; guide.used(); sfx('ui'); s[4](); } };
 // ---- talking ---------------------------------------------------------------------------------------
 let SAY = null; function talk(lines, then) { pulangPaladin(); SAY = { lines: lines.map(q => q[0] === KIRU_ ? [q[0], lisan.tutur(q[1]), ...q.slice(2)] : q), i: 0, n: 0, then }; scene = 'talk'; H.vx = H.vz = 0; joy.x = joy.y = 0; showLine(); }
