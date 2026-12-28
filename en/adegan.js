@@ -25,16 +25,16 @@ $('ad').onclick = e => { if (e.target.id === 'as') endTale(); else turn(); };
 const PLACES = [['padang', 'Root Meadow', 50, 85], ['hutan', 'Mist Forest', 28, 59], ['rawa', 'Spore Marsh', 21, 32], ['puncak', 'Crown of the Old Tree', 50, 50], ['tebing', 'Ash Cliffs', 78, 58], ['kawah', 'Crater Rim', 68.5, 43], ['kota', 'City of Smiths', 76.5, 31], ['dasar', 'Crater Floor', 92, 31], ['telaga', 'Ember Lake', 84.5, 15]];
 let pilihPeta = () => {}; // picks a place on the open map: its pin gets a name tag, its line in the list a bright edge
 function openWorld() {
-  if (scene !== 'play' && scene !== 'map') return; bigMap = 0; scene = 'negeri'; joy.x = joy.y = joy.far = 0; sfx('ui'); const busy = state.fight || state.bossOn, g = goal(), to = g && g[1].at, pins = [], rows = [];
-  const pesan = busy ? 'You cannot travel while fighting' : A.sela ? `You are in ${A.name}, between ${LANDS[A.sela.dari].name} and ${LANDS[A.sela.ke].name}` : 'Tap a place name to go there';
+  if (scene !== 'play' && scene !== 'map') return; bigMap = 0; scene = 'negeri'; joy.x = joy.y = joy.far = 0; sfx('ui'); const [boleh, cara] = totem.kata(), g = goal(), to = g && g[1].at, pins = [], rows = [];
+  const pesan = !cara && A.sela && !state.fight ? `You are in ${A.name}, between ${LANDS[A.sela.dari].name} and ${LANDS[A.sela.ke].name}` : boleh;
   pilihPeta = (i, geser) => { pins.forEach((p, k) => p.classList.toggle('on', k === i)); rows.forEach((r, k) => r.classList.toggle('on', k === i)); if (geser && rows[i]) rows[i].scrollIntoView({ block: 'nearest' }); };
   PLACES.forEach(([id, n, x, y, sisi], i) => {
     const been = state.seen[id] || id === state.area, at = id === state.area, kelas = at ? 'di' : !been ? 'tutup' : id === to ? 'tuju' : '', p = document.createElement('button'), r = document.createElement('button'), no = document.createElement('i'), nm = document.createElement('b'), s = document.createElement('small'), tag = document.createElement('span');
     p.className = r.className = kelas; p.style.left = x + '%'; p.style.top = y + '%'; p.tabIndex = -1; p.setAttribute('aria-label', n); tag.textContent = n; tag.className = sisi || (x < 25 ? 'ki' : x > 75 ? 'ka' : ''); p.append(i + 1, tag); p.onclick = () => { sfx('ui'); pilihPeta(i, 1); };
-    no.textContent = i + 1; nm.textContent = n; s.textContent = at ? 'You are here' : !been ? 'Not open yet' : id === to ? 'Story goal' : 'Go here'; r.disabled = at || !been || !!busy; r.append(no, nm, s); r.onclick = () => { shutWorld(); travel(id, ...LANDS[id].start); }; pins.push(p); rows.push(r);
+    no.textContent = i + 1; nm.textContent = n; s.textContent = at ? 'You are here' : !been ? 'Not open yet' : id === to ? 'Story goal' : cara ? 'Teleport here' : 'Open'; r.disabled = at || !been || !cara; r.append(no, nm, s); r.onclick = () => { shutWorld(); totem.pergi(id, cara > 1); }; pins.push(p); rows.push(r);
   });
   $('wp').replaceChildren(...pins); $('wl').replaceChildren(...rows); $('wt').textContent = pesan; $('wm').hidden = false; document.body.classList.add('map'); $('wl').scrollTop = 0; pilihPeta(PLACES.findIndex(q => q[0] === state.area), 1); $('wx').focus({ preventScroll: true });
 }
 function shutWorld() { $('wm').hidden = true; document.body.classList.remove('map'); drawHud.big = 0; if (scene === 'negeri') scene = 'play'; sfx('ui'); }
-$('wx').onclick = shutWorld; $('pw').onclick = openWorld;
+$('wx').onclick = shutWorld; $('pw').onclick = () => openWorld();
 addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (TALE) { if (k === 'escape') endTale(); else if (!e.repeat && (k === ' ' || k === 'enter' || k === 'e' || k === 'j')) turn(); } else if (scene === 'negeri') { if (k === 'escape' || k === 'p') shutWorld(); else if (k === 'enter' || k === ' ' || k === 'tab') { e.stopImmediatePropagation(); return; } } else if (bigMap && k === 'p' && !e.repeat) openWorld(); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);

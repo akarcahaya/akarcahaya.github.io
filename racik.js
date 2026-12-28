@@ -23,7 +23,7 @@ function lemparBom() {
 }
 const bakar = f => { if (H.oli > 0) f.bakar = 2.1; }; // the oiled blade has touched it
 const cepatnya = () => count(state.cepat) > 0 ? state.cepat : null;
-function pakaiCepat() { const id = cepatnya(); if (!id || UJI || scene !== 'play' || H.act === 'down') return; const no = useItem(id); if (no) say(H.x, 2.7, H.z, no, '#ffd9c0'); else if (id !== 'bomduri') laku('minum'); }
+function pakaiCepat() { const id = cepatnya(); if (!id || UJI || scene !== 'play' || H.act === 'down') return; const no = useItem(id); if (no) say(H.x, 2.7, H.z, no, '#ffd9c0'); else if (id !== 'bomduri' && id !== 'batujejak') laku('minum'); }
 const racik = (() => {
   let msg = '', good = 1, cek = 0; const img = id => `<img class="pt" src="${ikon(id)}" alt="">`;
   const meja = () => dekatApi() || PEOPLE.some(p => (p.k === 'nira' || p.k === 'cerek') && Math.hypot(p.x - H.x, p.z - H.z) < 3.6), maks = k => k === 'ramuan' ? tune.ramuan_maks : muatan(k), tahu = r => !!r.buka();
