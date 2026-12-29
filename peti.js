@@ -71,7 +71,7 @@ LAMBANG.misi_ = ['.xxxxxxxxx.', 'xx.......xx', '.x.xxxxx.x.', '.x.......x.', '.x
 LAMBANG.tas_ = ['...xxxxx...', '...x...x...', '.xxxxxxxxx.', 'xxxxxxxxxxx', 'xxxx...xxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', 'xxxxxxxxxxx', '.xxxxxxxxx.'];
 
 // ---- the chest itself ----------------------------------------------------------------------------------------------
-const PETI = { padang: [3.9, -.9], hutan: [21.6, 6], rawa: [18, 6.6], tebing: [-20.7, 6.8], kawah: [-22.4, 9.7], kota: [-27.6, 11.4], dasar: [-26.5, 10.3], lembah: [-26.8, 9.9], senja: [-26.7, 11.1], lantaisemi: [-8.6, 0] };
+const PETI = { padang: [3.9, -.9], hutan: [21.6, 6], rawa: [18, 6.6], tebing: [-20.7, 6.8], kawah: [-22.4, 9.7], kota: [-27.6, 11.4], dasar: [-26.5, 10.3], lembah: [-26.8, 9.9], senja: [-26.7, 11.1], lantaisemi: [-8.6, 0], dermaga: [-16.4, 3.2] };
 function dirikanPeti(id, S, W) {
   const q = PETI[id]; if (!q) return; const g = new D3.Group(); g.position.set(q[0], 0, q[1]); S.add(g); const besi = new D3.MeshLambertMaterial({ color: '#5d6a78', emissive: '#10161c' }), emas = new D3.MeshLambertMaterial({ color: '#d9a24e', emissive: '#4a2c0a' });
   box(g, 0, .07, 0, 1.5, .14, .92, M_.stone); box(g, 0, .45, 0, 1.3, .62, .74, M_.wood); for (const x of [-.58, 0, .58]) box(g, x, .45, .005, .11, .65, .78, besi); box(g, 0, .74, 0, 1.36, .07, .8, besi);

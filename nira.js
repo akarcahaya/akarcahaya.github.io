@@ -2,7 +2,7 @@
 // Two people on the road. H is always the one who is played; the other one is TIM.lain and fights in a simple way at her or his side.
 // A swap only changes which body H is. Everything about blows, breath and skills asks H, so each keeps an own store of blood, MP and SP.
 'use strict';
-const TIM = { lain: null, jeda: 0, fig: null, botol: [], area: '', wajah: '', tanda: '' };
+const TIM = { lain: null, jeda: 0, fig: null, botol: [], kabut: [], area: '', wajah: '', tanda: '' };
 const ikut_ = () => !!state.f.niraikut, nira_ = () => !!H && H.k === 'nira' && scene !== 'menu', bertiga = () => ikut_() && !UJI && !LAT && !ULANG && !FILM && !(TUA && !TUA.s) && !CEKAL;
 const niranya = () => H.k === 'nira' ? H : TIM.lain, palanya = () => H.k === 'nira' ? TIM.lain : H;
 const dengan = (o, f) => { const h = H; H = o; try { return f(); } finally { if (H === o) H = h; } }; // does something as the other one
@@ -16,23 +16,38 @@ const RAMU = {
   nduri: { n: 'Duri Bangkit', c: 1, T: .95, at: .5, p: 'akar', d: () => 'Akar berduri menembus tanah dan menahan semua di dekatnya.' },
   ndaun: { n: 'Lingkar Daun', c: 1, T: .8, at: .45, p: 'angkat', d: () => `Luka kalian berdua berkurang separuh selama ${tune.nira_daun} detik.` },
   nembun: { n: 'Embun Turun', c: 1, T: 1.1, at: .55, p: 'angkat', d: () => `Memulihkan ${pct(tune.nira_embun)} darah kalian berdua.` },
-  ngema: { n: 'Gema Tongkat', c: 2, nanti: 1, d: () => 'Tiga gelombang dari batu di ujung tongkat.' }, nspora: { n: 'Kabut Spora', c: 2, nanti: 1, d: () => 'Kabut yang membuat musuh salah sasaran.' }, njanji: { n: 'Janji Bertiga', c: 2, nanti: 1, d: () => 'Paladin, Nira, dan Kiru menyerang bersama.' },
+  ngema: { n: 'Gema Tongkat', c: 2, T: 1.15, at: .3, p: 'angkat', d: () => 'Tiga gelombang dari batu di ujung tongkat. Semakin jauh, semakin luas. Musuh yang terkena ketiganya mudah goyah.' },
+  nspora: { n: 'Kabut Spora', c: 2, T: .7, at: .45, p: 'botol', d: () => `Kabut selama ${tune.nira_kabut} detik. Musuh di dalamnya sering salah sasaran dan memukul kawannya sendiri. Bos lebih jarang tertipu.` },
+  njanji: { n: 'Janji Bertiga', c: 2, T: 1.3, at: .2, p: 'angkat', d: () => 'Paladin, Nira, dan Kiru menyerang bersama. Hanya bisa kalau tidak ada yang rubuh.' },
 };
 const slotnya = () => nira_() ? NR().slot : state.slot, jurusnya = id => JURUS[id] || RAMU[id];
 function niraJurus(i) {
-  const id = NR().slot[i], s = RAMU[id]; if (!s || H.cd[id] > 0 || !bayarMp(id)) return; H.cd[id] = tune[id + '_wait'] * tune.jeda_jurus * worn('wait', 1); const f = aim(6.5); if (f) face(H, f.x - H.x, f.z - H.z); H.act = 'ramu'; H.cast = id; H.t = H.did = H.next = 0; H.tg = f; H.dir = ahead(f, 3.6); sfx(s.p === 'botol' ? 'swing' : 'skill');
+  const id = NR().slot[i], s = RAMU[id]; if (!s || H.cd[id] > 0) return; if (id === 'njanji' && (!TIM.lain || TIM.lain.rubuh || !bertiga())) { say(H.x, 2.7, H.z, 'Janji ini butuh kalian bertiga', '#ffd9c0'); return; } if (!bayarMp(id)) return; H.cd[id] = tune[id + '_wait'] * tune.jeda_jurus * worn('wait', 1); const f = aim(6.5); if (f) face(H, f.x - H.x, f.z - H.z); H.act = 'ramu'; H.cast = id; H.t = H.did = H.next = 0; H.tg = f; H.dir = ahead(f, 3.6); sfx(s.p === 'botol' ? 'swing' : 'skill');
 }
 function racikan(o, id, d, kuat) { // the moment a skill works; kuat: 1 for the one who is played
-  const s = RAMU[id]; if (s.p === 'botol') return lemparBotol(o, id, d.px, d.pz, kuat); const dua = [H, TIM.lain].filter(q => q && !q.rubuh);
+  const s = RAMU[id]; if (id === 'ngema') return gemaTongkat(o); if (id === 'njanji') return janjiBertiga(o); if (s.p === 'botol') return lemparBotol(o, id, d.px, d.pz, kuat); const dua = [H, TIM.lain].filter(q => q && !q.rubuh);
   if (id === 'nduri') { sfx('slam'); shake = .25; ringAt(o.x, o.z, 3, .4, '#a8d070').soft = 1; for (let i = 0; i < 9; i++) { const a = i * .7, r = 1 + (i % 3) * .8; spike(o.x + Math.cos(a) * r, o.z + Math.sin(a) * r * .75, .8 + (i % 2) * .3); } for (const f of foesIn(o.x, o.z, 3)) { spike(f.x, f.z + .1, KIND[f.k].big ? 1.5 : 1.1); dengan(o, () => damage(f, power() * tune.nduri_kuat * kuat, o.x, o.z, 1.2, kuat < 1 ? 3 : 0)); stagger(f, .9); } }
   else if (id === 'ndaun') { sfx('potion'); for (const q of dua) { q.daun = tune.nira_daun; ringAt(q.x, q.z, 1.3, .5, '#a8e070').soft = 1; burst(q.x, .8, q.z, 24, '#9fe070', 2.4, { g: -.6, l: 1 }); } }
   else { sfx('evolve'); for (const q of dua) dengan(q, () => { const n = Math.round(maxHp() * tune.nira_embun); q.hp = Math.min(maxHp(), q.hp + n); say(q.x, 2.6, q.z, '+' + n, '#9dffc0'); }); for (const q of dua) { beam(q.x, q.z, .5, '#9ff6ff', .6, 7); burst(q.x, 1.6, q.z, 26, '#bff8ff', 1.6, { g: 2, l: 1.1 }); } }
 }
 // ---- bottles: thrown in an arc, broken where they land ---------------------------------------------------------------------
-const WARNA_ = { ngetah: '#8fe05a', napi: '#ff9a40', nbeku: '#a8ecff', kecil: '#c8f0a0' };
+// ---- the three skills at the top: the echo of the staff, the mist, and the vow -----------------------------------------------
+function gemaTongkat(o) { const x = o.x, z = o.z, A_ = state.area; sfx('skill'); lamp(x, 1.4, z + .4, '#a8f0b0', 26, 8, .9); for (let i = 0; i < 3; i++) later(i * .24, () => { if (state.area !== A_) return; const R = 1.9 + i * 1.15; rune(x, z, R, '#a8f0b0', .5); ringAt(x, z, R, .24, '#c8ffc0').soft = 1; shake = Math.max(shake, .12 + i * .05); sfx(i < 2 ? 'hit' : 'slam'); burst(x, .4, z, 16 + i * 8, '#c0ffb8', 4 + i * 2, { l: .6 }); for (const f of foesIn(x, z, R)) { dengan(o, () => { damage(f, power() * tune.ngema_kuat, x, z, 2.2); if (f.hp > 0) guncangPukul(f, power() * .8, 0); }); if (i === 2) stagger(f, 1); } }); }
+function janjiBertiga(o) { // the three come from three sides, and the last blow is one
+  const L = TIM.lain, f = o.tg && o.tg.hp > 0 ? o.tg : aim(7), A_ = state.area; dim(.5, 1); flash(.25); sfx('evolve'); for (const q of [o, L, PET]) beam(q.x, q.z, .45, '#ffe6a0', .6, 7); if (!f) { say(o.x, 2.7, o.z, 'Tidak ada lawan di dekatmu', '#ffd9c0'); return; }
+  const K = KIND[f.k], ada = () => state.area === A_ && f.hp > 0 && scene === 'play', kena = (w, c, n) => { burst(f.x, K.h * .5, f.z, 30, c, 5, { l: .8 }); shake = Math.max(shake, .25); stop = Math.max(stop, .05); dengan(w, () => damage(f, n, w.x, w.z, 1)); }, dekat = (q, s) => { const x = f.x + s * (K.r + .9), p = free3(x, f.z + .15) ? [x, f.z + .15] : near_(x, f.z + .4, .3); q.x = p[0]; q.z = p[1]; q.right = f.x > q.x ? 1 : -1; }; o.safe = Math.max(o.safe, 1.2);
+  later(.18, () => { if (!ada() || L.rubuh) return; dekat(L, -1); L.act = 'strike'; L.co = 2; L.t = 0; L.did = 1; L.tg = f; L.back = 0; sfx('swing'); kena(L, '#ffe6a0', dengan(L, power) * tune.njanji_kuat); });
+  later(.4, () => { if (!ada()) return; dekat(PET, 1); PET.act = 'leap'; PET.t = 0; PET.did = 1; PET.f = f; PET.tx = PET.x; PET.tz = PET.z; sfx('kiru_gigit', PET); kena(o, '#8ff3ff', petPower() * tune.njanji_kuat); });
+  later(.7, () => { if (!ada()) return; sfx('slam'); flash(.35); rays(f.x, 1.1, f.z + .2, 3.2, '#ffe6a0'); beam(f.x, f.z, .9, '#d8ffb0', .7, 9); ringAt(f.x, f.z, 3, .4, '#ffe6a0').soft = 1; const x = f.x, z = f.z; for (const q of foesIn(x, z, 3)) dengan(o, () => { damage(q, power() * tune.njanji_kuat * (q === f ? 1.4 : .8), x, z, 5); if (q.hp > 0) guncangPukul(q, power() * 2, 0); stagger(q, 1.3); }); });
+}
+function kabutStep(dt) { for (const k of TIM.kabut) { k.t += dt; for (let i = 0; i < 2; i++) if (vr() < dt * 40) { const a = vr() * 6.283, r = Math.sqrt(vr()) * k.r; FX.push({ x: k.x + Math.cos(a) * r, y: .2 + vr() * 1.3, z: k.z + Math.sin(a) * r * .8, vx: (vr() - .5) * .5, vy: .25, vz: 0, t: 0, l: 1.3, g: 0, s: 13, c: lin(vr() < .5 ? '#b8e08a' : '#d8c0f0') }); } for (const f of foesIn(k.x, k.z, k.r)) f.kabut = .35; } TIM.kabut = TIM.kabut.filter(k => k.t < k.T); for (const f of FOES) if (f.kabut > 0) f.kabut -= dt; }
+function salahPukul(f) { // a foe in the mist strikes past us, and at times one of its own
+  if (!f || !(f.kabut > 0) || rng() > (KIND[f.k].boss ? tune.kabut_bos : tune.kabut_salah)) return 0; say(f.x, KIND[f.k].h + .3, f.z, 'Salah sasaran!', '#d8c0f0', 1); H.safe = Math.max(H.safe, .3); const q = foesIn(f.x, f.z, 2.6).find(q => q !== f); if (q) damage(q, power() * tune.nspora_kuat, f.x, f.z, 2, 3); return 1;
+}
+const WARNA_ = { nspora: '#c8e0a0', ngetah: '#8fe05a', napi: '#ff9a40', nbeku: '#a8ecff', kecil: '#c8f0a0' };
 function lemparBotol(o, k, x, z, kuat) { const l = Math.hypot(x - o.x, z - o.z), m = Math.min(1, 7 / (l || 1)); TIM.botol.push({ k, kuat, x0: o.x + o.right * .5, z0: o.z, x1: o.x + (x - o.x) * m, z1: o.z + (z - o.z) * m, t: 0, T: .24 + Math.min(7, l) * .055 }); sfx('dodge'); }
 function pecah_(b) {
-  const x = b.x1, z = b.z1, o = niranya(), who = b.kuat < 1 ? 3 : 0, w = WARNA_[b.k], R = b.k === 'kecil' ? 1 : tune.nira_luas; sfx('hit'); burst(x, .4, z, b.k === 'kecil' ? 14 : 34, w, 3.4, { l: .7 }); ringAt(x, z, R, .3, w).soft = 1; if (!o) return; let meletus = 0;
+  const x = b.x1, z = b.z1, o = niranya(), who = b.kuat < 1 ? 3 : 0, w = WARNA_[b.k], R = b.k === 'kecil' ? 1 : tune.nira_luas; sfx('hit'); burst(x, .4, z, b.k === 'kecil' ? 14 : 34, w, 3.4, { l: .7 }); ringAt(x, z, R, .3, w).soft = 1; if (!o) return; if (b.k === 'nspora') { TIM.kabut.push({ x, z, r: 2.8, t: 0, T: tune.nira_kabut }); rune(x, z, 2.8, w, 1.2); } let meletus = 0;
   for (const f of foesIn(x, z, R)) {
     dengan(o, () => damage(f, power() * tune[(b.k === 'kecil' ? 'nira_kecil' : b.k + '_kuat')] * b.kuat, x, z, 1.4, who)); if (f.hp <= 0) continue; const racun = f.nracun > 0, dingin = f.ndingin > 0, panas = f.bakar > 0;
     if (b.k === 'ngetah') f.nracun = tune.nira_racun * (dingin ? 2 : 1);
@@ -67,12 +82,13 @@ function timMulai() { const p = near_(H.x - H.right * 1.2, H.z + .5, .3), o = TI
 function timStep(dt) {
   if (TIM.st !== state) { TIM.st = state; TIM.lain = null; H.k = undefined; } // a journey was loaded or begun
   if (H.k === undefined && TIM.lain && TIM.lain.k !== 'nira' || !ikut_()) { TIM.lain = null; if (TIM.fig) TIM.fig.hide(); if (!ikut_()) return; } // a journey was loaded
-  if (!TIM.lain) { timMulai(); TIM.area = state.area; TIM.jeda = 0; TIM.botol.forEach(b => b.m && b.m.removeFromParent()); TIM.botol = []; SERANG_ = 0; } const o = TIM.lain; if (TIM.jeda > 0) TIM.jeda -= dt; if (scene !== 'play' && scene !== 'fade' || UJI || LAT || ULANG) pulangPaladin();
+  if (!TIM.lain) { timMulai(); TIM.area = state.area; TIM.jeda = 0; TIM.botol.forEach(b => b.m && b.m.removeFromParent()); TIM.botol = []; TIM.kabut = []; SERANG_ = 0; } const o = TIM.lain; if (TIM.jeda > 0) TIM.jeda -= dt; if (scene !== 'play' && scene !== 'fade' || UJI || LAT || ULANG) pulangPaladin();
   { const n = niranya(), m = dengan(n, maxHp); if (n.hp > m) n.hp = m; const q = NR(); q.hp = +(n.hp / m).toFixed(3); q.mp = +n.mp.toFixed(1); const p = palanya(), pm = dengan(p, maxHp); if (p.hp > pm) p.hp = pm; }
   for (const q of [H, o]) if (q.daun > 0) { q.daun -= dt; if (vr() < dt * 14) { const a = clock * 5 + vr(); FX.push({ x: q.x + Math.cos(a) * .7, y: .5 + vr() * 1.2, z: q.z + Math.sin(a) * .5, vx: -Math.sin(a) * 2, vy: .3, vz: Math.cos(a) * 1.4, t: 0, l: .5, g: 0, s: 5, c: lin('#a8e070') }); } }
-  if (H.act === 'ramu') { const s = RAMU[H.cast], T = s ? s.T : .5; H.vx = H.vz = 0; if (s && !H.did && H.t > T * s.at) { H.did = 1; racikan(H, H.cast, H.tg && H.tg.hp > 0 ? ahead(H.tg, 3.6) : H.dir, 1); } if (H.t > T) { H.act = null; H.last = clock; } }
+  kabutStep(dt); if (H.act === 'ramu') { const s = RAMU[H.cast], T = s ? s.T : .5; H.vx = H.vz = 0; if (s && !H.did && H.t > T * s.at) { H.did = 1; racikan(H, H.cast, H.tg && H.tg.hp > 0 ? ahead(H.tg, 3.6) : H.dir, 1); } if (H.t > T) { H.act = null; H.last = clock; } }
   for (const b of TIM.botol) { b.t += dt; if (vr() < .6) burst(b.x0 + (b.x1 - b.x0) * b.t / b.T, 1 + Math.sin(b.t / b.T * Math.PI) * 1.4, b.z0 + (b.z1 - b.z0) * b.t / b.T, 1, WARNA_[b.k], .5, { g: 1 }); if (b.t >= b.T) { pecah_(b); if (b.m) b.m.removeFromParent(); } } TIM.botol = TIM.botol.filter(b => b.t < b.T);
   for (const f of FOES) { if (f.ndingin > 0) f.ndingin -= dt; if (!(f.nracun > 0) || f.hp <= 0) continue; f.nracun -= dt; f.nrt = (f.nrt || 0) + dt; if (vr() < dt * 9) burst(f.x, .9, f.z, 1, '#8fe05a', .8, { g: -1, l: .7 }); if (f.nrt > .7) { f.nrt = 0; dengan(niranya(), () => damage(f, power() * tune.nira_racunkuat, f.x, f.z, 0, 3)); } }
+  if (TIM.area !== state.area) TIM.kabut = [];
   if (TIM.area !== state.area || !o.rubuh && Math.hypot(o.x - H.x, o.z - H.z) > 10) { const p = near_(H.x - H.right * 1.1, H.z + .5, .3); o.x = p[0]; o.z = p[1]; o.act = o.rute = o.loncat = null; o.y = 0; if (o.rubuh > 0 && TIM.area !== state.area) o.rubuh = -1; TIM.area = state.area; }
   if (bertiga() && scene === 'play') kawanAi(o, dt); else { o.ph = 0; o.act = null; }
 }
@@ -118,11 +134,12 @@ SALAM.nira = (asli => f => f.niraikut ? SALAM.penenun(f) : asli(f))(SALAM.nira |
 STORY2.push(['niraikut', 'Nira ikut dalam perjalanan'], ['nlatih', 'Belajar bertarung berdua']);
 // ---- her page in the menu ---------------------------------------------------------------------------------------------------
 const halNira = (() => {
+  const bawah = () => Object.keys(RAMU).filter(k => RAMU[k].c < 2 && NR().tahu[k]).length, harga = k => RAMU[k].c === 2 ? tune.nira_puncak : tune.nira_biaya, boleh = k => state.jp >= harga(k) && (RAMU[k].c < 2 || bawah() >= 4); // the top asks for four skills below it
   let kata = ''; const CAB = ['Ramuan', 'Akar', 'Sambung'];
   function page() {
-    const n = NR(), o = niranya(), hp = o ? dengan(o, () => Math.round(o.hp)) : 0; return `<p class="kpk nk_"><span>${n.latih ? '' : 'Jurus dipakai saat kamu memegang Nira. '}Poin jurus: <b>${state.jp}</b></span></p>${kata ? `<p class="ok rs" role="status">${kata}</p>` : ''}` + berkas('nira', Object.entries(RAMU).map(([k, r]) => { const tahu = n.tahu[k], di = n.slot.indexOf(k); return { id: k, i: k, n: r.n, t: r.nanti ? '' : di >= 0 ? di + 1 : tahu ? beres() : '', c: r.nanti ? 'none' : '', h: `${judulB(k, r.n, `${CAB[r.c]}${r.nanti ? '' : `, ${Math.round(tune[k + '_mp'])} MP`}`)}<p>${r.d()}</p>${r.nanti ? '<p class="dim">Dipelajari di Dermaga Garam. Tempat itu masih dibangun.</p>' : tahu ? `<p class="dim">Pasang di tombol jurus:</p><div class="op">${[0, 1, 2].map(i => `<button data-nira="p${i}${k}" class="${di === i ? 'pick' : ''}">${i + 1}</button>`).join('')}</div>` : `<button class="go" data-nira="b${k}" ${state.jp >= tune.nira_biaya ? '' : 'disabled'}>Pelajari, ${tune.nira_biaya} poin jurus</button>${state.jp >= tune.nira_biaya ? '' : '<p class="dim">Poin jurus didapat dari naik level.</p>'}`}` }; }));
+    const n = NR(), o = niranya(), hp = o ? dengan(o, () => Math.round(o.hp)) : 0; return `<p class="kpk nk_"><span>${n.latih ? '' : 'Jurus dipakai saat kamu memegang Nira. '}Poin jurus: <b>${state.jp}</b></span></p>${kata ? `<p class="ok rs" role="status">${kata}</p>` : ''}` + berkas('nira', Object.entries(RAMU).map(([k, r]) => { const tahu = n.tahu[k], di = n.slot.indexOf(k); return { id: k, i: k, n: r.n, t: di >= 0 ? di + 1 : tahu ? beres() : '', c: '', h: `${judulB(k, r.n, `${CAB[r.c]}, ${Math.round(tune[k + '_mp'])} MP`)}<p>${r.d()}</p>${tahu ? `<p class="dim">Pasang di tombol jurus:</p><div class="op">${[0, 1, 2].map(i => `<button data-nira="p${i}${k}" class="${di === i ? 'pick' : ''}">${i + 1}</button>`).join('')}</div>` : `<button class="go" data-nira="b${k}" ${boleh(k) ? '' : 'disabled'}>Pelajari, ${harga(k)} poin jurus</button>${r.c === 2 && bawah() < 4 ? `<p class="dim">Kuasai dulu 4 jurus Ramuan atau Akar (${bawah()}/4).</p>` : ''}${state.jp >= harga(k) ? '' : '<p class="dim">Poin jurus didapat dari naik level.</p>'}`}` }; }));
   }
-  function act(d) { if (!d.nira) return 0; const n = NR(), c = d.nira[0], k = d.nira.slice(1); if (c === 'b' && RAMU[k] && !n.tahu[k] && state.jp >= tune.nira_biaya) { state.jp -= tune.nira_biaya; n.tahu[k] = 1; const i = n.slot.indexOf(null); if (i >= 0) n.slot[i] = k; kata = `${RAMU[k].n} dipelajari.`; sfx('evolve'); } else if (c === 'p') { const i = +k[0], id = k.slice(1), j = n.slot.indexOf(id); if (j >= 0) n.slot[j] = n.slot[i]; n.slot[i] = id; kata = ''; sfx('block'); } save(); return 1; }
+  function act(d) { if (!d.nira) return 0; const n = NR(), c = d.nira[0], k = d.nira.slice(1); if (c === 'b' && RAMU[k] && !n.tahu[k] && boleh(k)) { state.jp -= harga(k); n.tahu[k] = 1; const i = n.slot.indexOf(null); if (i >= 0) n.slot[i] = k; kata = `${RAMU[k].n} dipelajari.`; sfx('evolve'); } else if (c === 'p') { const i = +k[0], id = k.slice(1), j = n.slot.indexOf(id); if (j >= 0) n.slot[j] = n.slot[i]; n.slot[i] = id; kata = ''; sfx('block'); } save(); return 1; }
   return { page, act, lupa() { kata = ''; } };
 })();
 kedai.PAGE.nira = halNira.page;
