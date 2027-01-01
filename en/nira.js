@@ -71,7 +71,7 @@ function sambungan(f) { // whoever comes in on a reeling foe opens with one hard
   later(.24, () => { SERANG_ = 0; if (H !== o) return; if (free3(x, f.z)) { H.x = x; H.z = f.z; } if (f.hp <= 0) return; sfx('slam'); shake = .4; stop = .09; ringAt(f.x, f.z, 2.2, .4, '#fff0b8').soft = 1; burst(f.x, 1, f.z, 50, H.k ? '#b8f080' : '#ffe6a0', 5.5, { l: .9 }); damage(f, power() * tune.sambung_kuat, H.x, H.z, 6); NR().sambung = (NR().sambung || 0) + 1; });
 }
 function pulangPaladin() { // stories are told about him: when one begins he stands where she stood
-  if (!H || H.k !== 'nira' || !TIM.lain) return; const { x, z, right, back } = H, p = TIM.lain; pindahTubuh(); Object.assign(H, { x, z, right, back }); if (p.rubuh) { p.rubuh = 0; p.hp = Math.max(p.hp, dengan(p, maxHp) * .25); } const q = near_(x - right * 1.3, z + .4, .3); TIM.lain.x = q[0]; TIM.lain.z = q[1];
+  if (!H || H.k !== 'nira' || !TIM.lain || TIM.pisah) return; const { x, z, right, back } = H, p = TIM.lain; pindahTubuh(); Object.assign(H, { x, z, right, back }); if (p.rubuh) { p.rubuh = 0; p.hp = Math.max(p.hp, dengan(p, maxHp) * .25); } const q = near_(x - right * 1.3, z + .4, .3); TIM.lain.x = q[0]; TIM.lain.z = q[1];
 }
 function rubuhkan() { // the one who is played falls: the other takes over, if there is another
   const o = TIM.lain; if (!bertiga() || !o || o.rubuh) return 0; const h = H; h.hp = 0; pindahTubuh(); h.rubuh = tune.rubuh_waktu; h.bangun = 0; h.act = null; h.flash = 0; H.safe = 1; TIM.jeda = 0; SERANG_ = 0; sfx('die'); shake = .4; banner(h.k ? 'Nira is down' : 'The Paladin is down', `Stand close for ${tune.bangun_waktu} seconds to help your friend up`); return 1;
@@ -88,8 +88,8 @@ function timStep(dt) {
   kabutStep(dt); if (H.act === 'ramu') { const s = RAMU[H.cast], T = s ? s.T : .5; H.vx = H.vz = 0; if (s && !H.did && H.t > T * s.at) { H.did = 1; racikan(H, H.cast, H.tg && H.tg.hp > 0 ? ahead(H.tg, 3.6) : H.dir, 1); } if (H.t > T) { H.act = null; H.last = clock; } }
   for (const b of TIM.botol) { b.t += dt; if (b.f && b.f.hp > 0) { const k = Math.min(1, dt * 9); b.x1 += (b.f.x - b.x1) * k; b.z1 += (b.f.z - b.z1) * k; } /* what she throws by herself is well aimed */ if (vr() < .6) burst(b.x0 + (b.x1 - b.x0) * b.t / b.T, 1 + Math.sin(b.t / b.T * Math.PI) * 1.4, b.z0 + (b.z1 - b.z0) * b.t / b.T, 1, WARNA_[b.k], .5, { g: 1 }); if (b.t >= b.T) { pecah_(b); if (b.m) b.m.removeFromParent(); } } TIM.botol = TIM.botol.filter(b => b.t < b.T);
   for (const f of FOES) { if (f.ndingin > 0) f.ndingin -= dt; if (!(f.nracun > 0) || f.hp <= 0) continue; f.nracun -= dt; f.nrt = (f.nrt || 0) + dt; if (vr() < dt * 9) burst(f.x, .9, f.z, 1, '#8fe05a', .8, { g: -1, l: .7 }); if (f.nrt > .7) { f.nrt = 0; dengan(niranya(), () => damage(f, power() * tune.nira_racunkuat, f.x, f.z, 0, 3)); } }
-  if (TIM.area !== state.area) TIM.kabut = [];
-  if (TIM.area !== state.area || !o.rubuh && Math.hypot(o.x - H.x, o.z - H.z) > 10) { const p = near_(H.x - H.right * 1.1, H.z + .5, .3); o.x = p[0]; o.z = p[1]; o.act = o.rute = o.loncat = null; o.y = 0; if (o.rubuh > 0 && TIM.area !== state.area) o.rubuh = -1; TIM.area = state.area; }
+  if (TIM.area !== state.area) { TIM.kabut = []; TIM.diam = null; TIM.pisah = 0; }
+  if (TIM.area !== state.area || !o.rubuh && !TIM.diam && Math.hypot(o.x - H.x, o.z - H.z) > 10) { const p = near_(H.x - H.right * 1.1, H.z + .5, .3); o.x = p[0]; o.z = p[1]; o.act = o.rute = o.loncat = null; o.y = 0; if (o.rubuh > 0 && TIM.area !== state.area) o.rubuh = -1; TIM.area = state.area; }
   if (bertiga() && scene === 'play') kawanAi(o, dt); else { o.ph = 0; o.act = null; }
 }
 function kawanAi(o, dt) {

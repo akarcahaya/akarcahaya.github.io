@@ -64,7 +64,7 @@ function bangunDermaga(S) {
   const pintu = SLUIS_.map((q, i) => pintuAir(S, q, i)), P = perahuKecil(S); P.scale.setScalar(1.9); P.position.set(PERAHU_.dermaga[0] + 1.4, .05, PERAHU_.dermaga[1] + 1.4); for (const [x, c] of [[-13.4, '#ffbf6a'], [15.4, '#ffbf6a'], [2, '#ffd9a0']]) lampLight(S, x, 2, 1.8, c, 7, 8); const f = finds(S); flush(S); return Object.assign(f, { dermaga: { pintu, P } });
 }
 function dermagaDraw(t, dt) { // the sea, the gates, the boat; and the boat that waits at home
-  if (state.area === 'bakau') return bakauDraw(t, dt);
+  if (state.area === 'bakau') return bakauDraw(t, dt); if (state.area === 'karam' || state.area === 'mercu') return karamDraw(t, dt);
   if (state.area === 'padang') { if (!state.f.nlatih || FILM) { if (WORLD.perahu) WORLD.perahu.visible = false; return; } if (!WORLD.perahu) { WORLD.perahu = perahuKecil(WORLD.g); WORLD.perahu.scale.setScalar(1.6); } const P = WORLD.perahu, [x, z] = PERAHU_.padang; P.visible = true; P.position.set(x + .5, -.42 + Math.sin(t * 2) * .03, z); P.rotation.set(Math.sin(t * 1.7) * .04, 2.4, 0); return; }
   const D = WORLD.dermaga; if (!D) return; AIRLAUT_.uG.value = LAUT.z; const k = halus(Math.max(0, Math.min(1, (13.2 - LAUT.z) / 4))); D.P.position.y = -.38 + k * .42 + Math.sin(t * 1.9) * .04; D.P.rotation.set(Math.sin(t * 1.6) * .05, .5, Math.sin(t * 2.1) * .05);
   D.pintu.forEach((q, i) => { const mau = state.f['pintu' + i] ? 1 : state.f.pintu2a && i === 2 ? .45 : 0; q.u = q.u === undefined ? mau : q.u + (mau - q.u) * Math.min(1, dt * 1.4); q.G.position.y = q.u * .95; q.K.rotation.z = q.u * 7; q.l.intensity = q.u * 7; });
@@ -105,11 +105,11 @@ function suratSekar() {
 // ---- the boat, the next step ----------------------------------------------------------------------------------------------------
 const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -23.4, 7.6); const d = ke === 'dermaga', t = d && state.area === 'bakau'; travel(ke, t ? 12.4 : d ? -19.4 : 3.9, t ? 10.2 : d ? 8.8 : 10.9); };
 function spotsDermaga(o) {
-  spotsBakau(o);
+  spotsBakau(o); spotsKaram(o);
   const f = state.f, [x, z] = PERAHU_.padang; if (state.area === 'padang' && f.nlatih) o.push([x - 1.5, z, 1.7, 'Take the boat', () => berlayar('dermaga')]); if (state.area !== 'dermaga') return; o.push([-18.4, 4.1, 1.8, 'Rest', rest]); if (SERBU) return; o.push([PERAHU_.dermaga[0], PERAHU_.dermaga[1], 1.7, 'Go home', () => berlayar('padang')]); SLUIS_.forEach(([a, b], i) => { if (!f['pintu' + i]) o.push([a, b + .7, 1.9, f.dermaga1 ? 'Open the gate' : 'Look', () => putarPintu(i)], [a, b - .7, 1.7, f.dermaga1 ? 'Open the gate' : 'Look', () => putarPintu(i)]); });
 }
 function goalDermaga() {
-  const f = state.f, D = (x, z) => ({ at: 'dermaga', x, z }); if (!f.nlatih) return null; { const g = goalBakau(); if (g) return g; } if (state.area !== 'dermaga') return f.dermagausai ? null : [f.dermaga0 ? 'Return to the Salt Pier by the boat in the village pond' : 'Take the little boat in the village pond', { at: 'padang', x: PERAHU_.padang[0] - 1.6, z: PERAHU_.padang[1] }];
+  const f = state.f, D = (x, z) => ({ at: 'dermaga', x, z }); if (!f.nlatih) return null; { const g = goalKaram() || (f.arungusai ? null : goalBakau()); if (g) return g; } if (state.area !== 'dermaga') return f.dermagausai ? null : [f.dermaga0 ? 'Return to the Salt Pier by the boat in the village pond' : 'Take the little boat in the village pond', { at: 'padang', x: PERAHU_.padang[0] - 1.6, z: PERAHU_.padang[1] }];
   if (!f.dermaga1) return ['Talk to Mbok Asin', D(-11, 6)]; const q = SLUIS_.map((p, i) => [p, i]).filter(p => !f['pintu' + p[1]]).sort((a, b) => Math.abs(a[0][0] - H.x) - Math.abs(b[0][0] - H.x))[0]; if (q) return [`Open the sluice gate ${['that is heavy, with the Paladin', 'that is bound by roots, with Nira', f.pintu2a ? 'that is left, with the Paladin' : 'that is left, Nira first'][q[1]]} (${pintuBuka()}/3)`, D(q[0][0], q[0][1] - 1)];
   return f.dermagausai ? ['Take the boat back to the village', D(-19.8, 10)] : ['Tell Mbok Asin', D(-11, 6)];
 }
