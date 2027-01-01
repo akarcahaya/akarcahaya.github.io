@@ -76,7 +76,7 @@ function endusStep(dt) {
   const f = state.f, B = BAU[state.area]; if (!f.resep_ || !B || f['bau_' + state.area] || !f.kiru || scene !== 'play') return; const E = ENDUS;
   if (!E) { if (state.fight) return; CARI += dt; const d = Math.hypot(H.x - B.at[0], H.z - B.at[1]); if (d < 3.4) return mulaiEndus(); if ((endusStep.t = (endusStep.t || 0) - dt) < 0) { endusStep.t = 3.4; if (d < 11) { PET.happy = .7; say(PET.x, 1.7, PET.z, lisan.tutur(d < 7 ? 'Peep! Peep!' : 'Peep?'), '#9df2ff'); } } return; }
   const m = E.M[E.i], last = E.i === E.M.length - 1, dp = Math.hypot(PET.x - m[0], PET.z - m[1]), dh = Math.hypot(H.x - m[0], H.z - m[1]); if ((E.t -= dt) < 0) { E.t = .8; ringAt(m[0], m[1], .8, .8, '#8ff2ff').soft = 1; burst(m[0], .1, m[1], 5, '#8ff2ff', .5, { g: -1.8, l: 1.2, s: 7 }); }
-  if (!last && (dp < .7 && dh < 2.6 || dh < 1.1)) { E.i++; E.t = 0; sfx('pick'); } if (last && dp < .8) PET.happy = Math.max(PET.happy, .3);
+  if (!last && (dp < .7 && dh < 2.6 || dh < 1.1)) { E.i++; E.t = 0; sfx('pick'); } if (last && dp < .8) AKSI_K.cium = .3;
 }
 function endusPet(dt) { // Kiru leads: he runs to the next mark and waits there. True while he does
   const E = ENDUS, P = PET; if (!E || state.fight || scene !== 'play' || P.act || Math.hypot(P.x - H.x, P.z - H.z) > 8.5) return 0; const m = E.M[E.i], dx = m[0] - P.x, dz = m[1] - P.z, l = Math.hypot(dx, dz); if (l < .45) { P.ph = 0; if (Math.abs(H.x - P.x) > .3) P.right = H.x > P.x ? 1 : -1; return 1; }

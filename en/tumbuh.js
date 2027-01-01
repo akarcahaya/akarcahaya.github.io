@@ -72,7 +72,7 @@ function masuk(q) { // through the gap and out again
 function gali(id, x, z) { laku('ambil', x); state.harta[id] = 2; banner('Buried treasure', hadiah(ISI[id], x, z)); save(); }
 function kecilStep(dt) { // true while Kiru is busy in a gap
   const P = PET, m = P.masuk; if (m) { m.t += dt; const q = m.q, z = q.z + .75; if (m.t < 1.1 && Math.hypot(P.x - q.x, P.z - z) > .15) { const k = Math.min(1, dt * 6); if (Math.abs(q.x - P.x) > .1) P.right = q.x > P.x ? 1 : -1; P.x += (q.x - P.x) * k; P.z += (z - P.z) * k; P.ph += dt * 10; } else { P.ph = 0; m.in = 1; if (vr() < dt * 9) burst(q.x, .3, q.z + .6, 1, '#8ff2ff', 1, { g: -1 }); if (m.t > 2.5) { P.masuk = null; P.happy = 1; if (state.area === 'dasar') { dapatBa(q); return 1; } state.harta[q.id] = 2; const w = hadiah(ISI[q.id], q.x, q.z + .7); if (!liangSisa()) { state.jp++; banner('Every gap has been explored', `Kiru brings ${w}, and you gain 1 skill point`); } else banner('Kiru comes out of the gap', `He brings ${w}`); save(); } } return 1; }
-  if (state.u < 2 && scene === 'play' && !state.fight && (P.cium = (P.cium || 0) - dt) < 0 && WORLD.kecil) { P.cium = .5; for (const [x, z, id] of WORLD.kecil.T) if (!state.harta[id] && Math.hypot(x - H.x, z - H.z) < tune.cium_luas) { state.harta[id] = 1; P.happy = 1.4; sfx('evolve'); say(P.x, 1.8, P.z, 'Peep! Peep!', '#9df2ff', 1); banner('Kiru smells something', 'Dig where the ground glitters'); save(); break; } }
+  if (state.u < 2 && scene === 'play' && !state.fight && (P.cium = (P.cium || 0) - dt) < 0 && WORLD.kecil) { P.cium = .5; for (const [x, z, id] of WORLD.kecil.T) if (!state.harta[id] && Math.hypot(x - H.x, z - H.z) < tune.cium_luas) { state.harta[id] = 1; P.happy = 1.4; AKSI_K.cium = 3.2; sfx('evolve'); say(P.x, 1.8, P.z, 'Peep! Peep!', '#9df2ff', 1); banner('Kiru smells something', 'Dig where the ground glitters'); save(); break; } }
   return 0;
 }
 function kecilSpots(o) {
@@ -166,7 +166,7 @@ ${!u && lolos() ? '<button class="go" data-tumbuh>Let Kiru grow</button>' : ''}$
   function act(d) {
     if (!('pakan' in d || 'tumbuh' in d || 'wujud' in d || 'batal' in d || 'lanjutuji' in d || 'kiru' in d)) return 0; if (d.wujud !== yakin) yakin = d.wujud && state.u === 2 && state.w ? yakin : ''; msg = '';
     if ('kiru' in d) { menu.go('kiru'); sfx('ui'); } else if ('lanjutuji' in d) menu.close(); else if ('batal' in d) { menu.close(); lepasUji(); banner('Trial stopped', 'You can repeat it any time'); }
-    else if (d.pakan) { const n = Math.min(+d.pakan, state.sari, kurang()); state.sari -= n; state.es += n; PET.happy = 1; sfx('eat'); good = 1; msg = kurang() ? `Kiru eats ${n} essence.` : `Kiru is full. ${kabar()}.`; save(); }
+    else if (d.pakan) { const n = Math.min(+d.pakan, state.sari, kurang()); state.sari -= n; state.es += n; PET.happy = .6; AKSI_K.makan = 2; sfx('eat'); good = 1; msg = kurang() ? `Kiru eats ${n} essence.` : `Kiru is full. ${kabar()}.`; save(); }
     else if ('tumbuh' in d) { menu.close(); besarkan(); } else if (d.wujud) { if (state.u === 2 && state.w) { if (!mampu() || !diAltar()) return 1; if (yakin !== d.wujud) { yakin = d.wujud; sfx('ui'); return 1; } state.keping -= tune.ganti_keping; state.sari -= tune.ganti_sari; yakin = ''; } menu.close(); besarkan(d.wujud); } return 1;
   }
   // Kiru's line in the journal
