@@ -13,7 +13,7 @@ LANDS.dermaga = {
   packs: [{ x: 7, z: 1.6, of: ['pintuan', 'belutjala'], when: () => state.f.dermaga1 }, { x: 18.6, z: 1, of: ['botolan', 'botolan', 'lenteraan'], when: () => state.f.dermaga1 }, { x: 11.4, z: 9.6, of: ['belutjala', 'lenteraan', 'belutjala'], when: () => state.f.dermaga1 }],
   wild: 12.2, chests: [[22.6, -1.6], [-22.4, -2.8]], lore: [[1.6, -3.6], [21.8, 7.4]],
 };
-TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Salt Pier', 36, 93]); TO_.dermaga = 'tempat_dermaga';
+TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Salt Pier', 36, 93]);
 LORE.dermaga = ['The lines on this post are carved every morning by a different hand. The lowest is knee high. The highest is still wet.', 'Oath of the southern Keepers: the sea may come, the sea may go. (The word "go" has been scratched until it is almost gone.)'];
 FIND.dermaga = ['kalungkerang', 'pedanggaram'];
 Object.assign(BARANG, {

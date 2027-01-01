@@ -154,5 +154,5 @@ KIT.senja = {
 sela('loronggerbang', 'Gate Passage', 'A town wall thirty steps thick', 'lembah', 'senja', { balik: [25.4, 5.8], masuk: [-28.4, 5.2], papan: [-3, 2.8], peti: [9.4, 9.2], batu: [-8.4, -1.2], keep: [[-3, 2.8, 1.8], [9.4, 9.2, 1.8], [-8.4, -1.2, 1.9], [0, 5, 3], [6, 5, 3], [11, 5, 3]], land: { seed: 2411, wild: 9.6, tandus: .05, packs: [{ x: -6.4, z: 8.6, of: ['penggali', 'landak'] }, { x: 6.4, z: .2, of: ['pencuri', 'bekuan'] }] },
   isi(S) { for (const x of [.6, 5.6, 10.4]) gerbangJalan(S, x, 5, 2.5); for (let i = 0; i < 12; i++) es_(S, -1 + i * 1.1, 3.2 - (i % 3) * .2, 2.6 + (i % 2) * .4, .4 + (i * 5 % 4) * .2, .09); ubin(S, 4, 5, 34, 15); ubin(S, 10, 5, 22, 7); }, akhir(S) { selimuti(S); }, api: [[-1.4, 2, 2.9, '#ffb860', 7, 8], [6, 2, 2.9, '#ffb860', 7, 8]] });
 LORE.loronggerbang = ['The height of this gate was measured with the tallest child in town, plus one hat. (Scribbled below:) I am taller now. Please measure again. Banyu.'];
-PLACES.push(['senja', 'Dusk Town', 53.5, 22, 'ka']); TO_.senja = 'tempat_senja'; TO_.loronggerbang = 'sela_loronggerbang';
+PLACES.push(['senja', 'Dusk Town', 53.5, 22, 'ka']);
 const keKota = () => travel('loronggerbang', -LANDS.loronggerbang.w + 1.3, 5);

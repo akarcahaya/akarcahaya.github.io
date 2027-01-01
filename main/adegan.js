@@ -1,25 +1,18 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Painted pages: four turning points of the chapter, the closing ones, and the map of the whole country.
+// What the narrator tells at the turning points of chapter one (halaman.js shows it), and the map of the whole country.
 'use strict';
 const CLOSING = [
-  [0, 'Cahaya turun lewat batang, mengalir ke akar, lalu ke seluruh negeri. Malam itu tidak ada yang takut.'],
-  [4, 'Tapi di balik longsoran timur, abu turun seperti salju.'],
-  [9, 'Menara-menara tua menyala satu per satu, padahal tidak ada yang tinggal di sana. Dan di menara tertinggi, seseorang balas menatap.'],
-  [9, 'Bab 2: Tebing Abu', 2],
+  ['akarturun', 'Cahaya turun lewat batang, mengalir ke akar, lalu ke seluruh negeri. Malam itu tidak ada yang takut.'],
+  ['abutimur', 'Tapi di balik longsoran timur, abu turun seperti salju.'],
+  ['menaramenyala', 'Menara-menara tua menyala satu per satu, padahal tidak ada yang tinggal di sana. Dan di menara tertinggi, seseorang balas menatap.'],
+  ['menaramenyala', 'Bab 2: Tebing Abu', 2],
 ], BEATS = {
-  tungku: [[5, 'Cangkang itu meletup. Api biru, lalu jingga, lalu seluruh kampung terasa hangat.']],
-  lonceng: [[6, 'Tiga nada bertemu di atas rawa. Untuk pertama kali dalam bertahun-tahun, kabut bernapas pelan.']],
-  serbuan: [[7, 'Di rumput tinggi, puluhan pasang mata menyala. Di antara mereka dan kampung hanya ada satu orang.']],
-  pamit: [[8, 'Satu kampung mengantar sampai ke bawah pohon. Lentera dinyalakan, dan tidak ada yang berani mengucapkan selamat tinggal.'], [8, 'Di antara dahan tertinggi, matahari hitam menunggu.']],
+  tungku: [['tungkumenyala', 'Cangkang itu meletup. Api biru, lalu jingga, lalu seluruh kampung terasa hangat.']],
+  lonceng: [['tiganada', 'Tiga nada bertemu di atas rawa. Untuk pertama kali dalam bertahun-tahun, kabut bernapas pelan.']],
+  serbuan: [['matadirumput', 'Di rumput tinggi, puluhan pasang mata menyala. Di antara mereka dan kampung hanya ada satu orang.']],
+  pamit: [['pamitlentera', 'Satu kampung mengantar sampai ke bawah pohon. Lentera dinyalakan, dan tidak ada yang berani mengucapkan selamat tinggal.'], ['pamitlentera', 'Di antara dahan tertinggi, matahari hitam menunggu.']],
 };
-let TALE = null; // the pages being shown
-const gambar = n => `assets/adegan${n}${(n === 16 || n === 19 || n === 20) && state.u < 2 ? 'b' : ''}.webp`; // three scenes have a grown Kiru in them: while it is small, the same scene without it
-function tale(pages, then) { TALE = { pages, i: -1, then }; scene = 'cerita'; for (const [n] of pages) new Image().src = gambar(n); $('ad').hidden = false; document.body.classList.add('tale'); page(); }
-const beat_ = (k, then) => tale(BEATS[k], () => { scene = 'play'; then(); }); // a turning point: then the game goes on
-const turn = () => { if (performance.now() - TALE.at > 450) page(); }; // a hasty tap from the talk before does not skip a picture
-function page() { if (!TALE) return; TALE.at = performance.now(); if (++TALE.i >= TALE.pages.length) return endTale(); const [n, t, soon] = TALE.pages[TALE.i], a = $('ai'), b = a.cloneNode(); b.src = gambar(n); a.replaceWith(b); $('at').textContent = t; $('ad').classList.toggle('segera', !!soon); $('ad').classList.toggle('tebing', n === 9); $('ad').classList.toggle('atas', n === 20); $('an').textContent = `${TALE.i + 1} / ${TALE.pages.length}`; $('an').hidden = TALE.pages.length < 2; $('as').hidden = TALE.i === TALE.pages.length - 1; if (TALE.i) sfx('ui'); }
-function endTale() { const f = TALE && TALE.then; TALE = null; $('ad').hidden = true; document.body.classList.remove('tale'); if (f) f(); }
-$('ad').onclick = e => { if (e.target.id === 'as') endTale(); else turn(); };
+const tale = (pages, then) => kilas(pages, then), beat_ = (k, then) => tale(BEATS[k], then); // a turning point: then the game goes on
 // ---- the country: every place already visited can be returned to -----------------------------------------
 // Where each place lies on the painted map (percent of its width and height). The picture carries only small numbered pins; the names stand in the list beside or below it
 const PLACES = [['padang', 'Padang Akar', 50, 85], ['hutan', 'Hutan Kabut', 28, 59], ['rawa', 'Rawa Spora', 21, 32], ['puncak', 'Puncak Pohon Tua', 50, 50], ['tebing', 'Tebing Abu', 78, 58], ['kawah', 'Bibir Kawah', 68.5, 43], ['kota', 'Kota Penempa', 76.5, 31], ['dasar', 'Dasar Kawah', 92, 31], ['telaga', 'Telaga Bara', 84.5, 15]];
@@ -37,4 +30,4 @@ function openWorld() {
 }
 function shutWorld() { $('wm').hidden = true; document.body.classList.remove('map'); drawHud.big = 0; if (scene === 'negeri') scene = 'play'; sfx('ui'); }
 $('wx').onclick = shutWorld; $('pw').onclick = () => openWorld();
-addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (TALE) { if (k === 'escape') endTale(); else if (!e.repeat && (k === ' ' || k === 'enter' || k === 'e' || k === 'j')) turn(); } else if (scene === 'negeri') { if (k === 'escape' || k === 'p') shutWorld(); else if (k === 'enter' || k === ' ' || k === 'tab') { e.stopImmediatePropagation(); return; } } else if (bigMap && k === 'p' && !e.repeat) openWorld(); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (scene === 'negeri') { if (k === 'escape' || k === 'p') shutWorld(); else if (k === 'enter' || k === ' ' || k === 'tab') { e.stopImmediatePropagation(); return; } } else if (bigMap && k === 'p' && !e.repeat) openWorld(); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);

@@ -40,7 +40,7 @@ function geserKe(dt) {
   if (!TEMPAT) return; const [x, z, q] = TEMPAT, a = x - H.x, b = z - H.z, l = Math.hypot(a, b), v = 3.4 * dt; if (l <= v || l < .03) { H.x = x; H.z = z; H.ph = 0; H.right = q.x > x ? 1 : -1; TEMPAT = null; return; } H.x += a / l * v; H.z += b / l * v; if (Math.abs(a) > .2) H.right = a > 0 ? 1 : -1; H.ph = (H.ph || 0) + dt * 5; }
 function bicara(dt) {
   if (FILM) { if (CAKAP) { CAKAP = null; document.body.classList.remove('cakap', 'panjang'); } return; }
-  const s = scene === 'talk' && !TALE && SAY, L = s && s.lines, ada = s && L.some(l => l[0] && l[0] !== RUNE); // a sign or a hint is only read
+  const s = scene === 'talk' && SAY, L = s && s.lines, ada = s && L.some(l => l[0] && l[0] !== RUNE); // a sign or a hint is only read
   if (!ada) { if (CAKAP) { CAKAP = null; MINGGIR_ = []; document.body.classList.remove('cakap', 'panjang'); KAM.to = 0; redam(1, .7); } return; }
   if (!CAKAP) { document.body.classList.add('cakap'); redam(.5, .5); } geserKe(dt); if (CAKAP && CAKAP.s === s && CAKAP.i === s.i) { KAM.a.d = Math.max(KAM.a.d - dt * .006, CAKAP.d - .06); return; } // it creeps closer while the line lasts
   const baru = !CAKAP || CAKAP.s !== s, w = L[s.i][0], lawan = L.find(l => l[0] && l[0] !== HERO_ && l[0] !== RUNE && l[0] !== KIRU_), q = lawan && dimana(lawan[0]) || state.f.kiru && L.some(l => l[0] === KIRU_) && dimana(KIRU_) || H; if (baru) { document.body.classList.toggle('panjang', L.length > 2); if (Math.abs(q.x - H.x) > .3 && !H.act) H.right = q.x > H.x ? 1 : -1; samping(q); rombongan(q); }

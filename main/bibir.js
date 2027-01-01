@@ -12,7 +12,7 @@ Object.assign(BARANG, {
   palubara: { k: 'misi', n: 'Palu Bara', d: () => 'Kepala dari inti batu, gagang dari Cangkang Duri. Tidak terbakar, hanya hangat.' },
   sukura: { k: 'misi', n: 'Pecahan Nama', d: () => 'Satu suku kata: Ra. Berat sekali untuk sesuatu yang sependek itu.' },
 });
-Object.assign(BEATS, { kawah: [[11, 'Di balik gerbang, udara berdenyut. Bukan angin. Bukan gempa. Seluruh kawah bernapas dengan satu irama.'], [11, 'Dug. Dug. Lalu lahar naik, menyentuh bibir batu, dan turun lagi. Seperti sudah melakukannya seribu tahun.']] });
+Object.assign(BEATS, { kawah: [['kawahbernapas', 'Di balik gerbang, udara berdenyut. Bukan angin. Bukan gempa. Seluruh kawah bernapas dengan satu irama.'], ['kawahbernapas', 'Dug. Dug. Lalu lahar naik, menyentuh bibir batu, dan turun lagi. Seperti sudah melakukannya seribu tahun.']] });
 STORY2.push(['kawah0', 'Turun ke Kawah Bara'], ['kembar0', 'Ada yang memakai zirahmu'], ['palubara', 'Bram menempa Palu Bara'], ['landas2_', 'Tiga landasan berbunyi lagi'], ['nama1', 'Satu suku kata ditemukan'], ['bibir', 'Bayanganmu turun ke Kota Penempa']);
 // ---- Laras by the fire ----------------------------------------------------------------------------------
 const larasDiKawah = () => { const f = state.f; return f.nama1 ? ['kawah', 26.4, 7.4] : landas() > 2 ? ['kawah', 21.9, 7] : ['kawah', -22, 9.4]; };
@@ -52,7 +52,7 @@ function namaPertama() {
 function temuKembar() {
   if (!KEMBAR) muncul(28, 5, [30.6, 5]); H.right = 1; H.back = 0; talk([[HERO_, 'Siapa kau?', 1], [KEMBAR_, 'Siapa kau?'], [LARAS_, 'Penjaga. Suaranya.', 2], [HERO_, 'Aku tahu. Itu suaraku.', 2], [KEMBAR_, 'Umurku tujuh tahun. Aku jatuh dari pohon apel. Ibu tertawa dulu, baru menangis.'], [HERO_, 'Aku tidak pernah punya pohon apel.', 1], [KEMBAR_, 'Tidak lagi.'], ['', 'Ada tempat kosong di kepalamu, seukuran sebatang pohon. Kau baru sadar tempat itu kosong.'], [KIRU_, 'Piip...', 2], [KEMBAR_, 'Ia kedinginan di bawah sana. Jadi kubawakan yang hangat-hangat. Kau punya banyak sekali.'], ['', 'Ia mengangkat pedang yang sama, memberi hormat yang sama, lalu berbalik ke arah kota.']], () => { flag('bibir'); pergi_(); sfx('breath'); later(2.4, () => { state.rest = ['kawah', 25.6, 5.4]; save(); tale(PENUTUP4, () => showEnd(4)); }); });
 }
-const PENUTUP4 = [[12, 'Di balik gerbang, jalan menurun ke sebuah kota yang tidur. Cerobongnya masih berasap, padahal tidak ada yang memasak.'], [12, 'Dan di salah satu jendelanya, ada lampu yang belum dimatikan.'], [12, 'Jalan ke kota itu terbuka.', 2]];
+const PENUTUP4 = [['kotatidur', 'Di balik gerbang, jalan menurun ke sebuah kota yang tidur. Cerobongnya masih berasap, padahal tidak ada yang memasak.'], ['kotatidur', 'Dan di salah satu jendelanya, ada lampu yang belum dimatikan.'], ['kotatidur', 'Jalan ke kota itu terbuka.', 2]];
 // ---- the next step, what can be used, what begins by being somewhere --------------------------------------------------
 function goalKawah(W) {
   const f = state.f, K = (x, z) => ({ at: 'kawah', x, z }), dekat = L => L.sort((a, b) => Math.hypot(a[0] - H.x, a[1] - H.z) - Math.hypot(b[0] - H.x, b[1] - H.z))[0]; if (!f.makan || JAMUAN) return null; if (f.bibir) return goalKota(W); if (PALU) return ['Pukul saat tanah berdetak', null]; if (!f.kawah0) return ['Masuki Kawah Bara lewat gerbang di timur Tebing Abu', K(-22, 10.4)]; if (!f.kawah1) return W('laras', 'Temui Laras di api unggun'); if (!f.kembar0) return ['Ikuti jejak menyala ke seberang sungai', K(-10.2, 5)];

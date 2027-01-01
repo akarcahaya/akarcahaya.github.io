@@ -54,15 +54,15 @@ function langkahLagu(D) { // one step of a tune
   for (const [k, l] of [['taiko', .3], ['kendang', .13], ['landasan', .06], ['bilah', .05], ['kecrek', .035]]) if ((v = kena(L[k]))) pukul(k, t + Math.max(0, h), l * v * (L.riff && k !== 'taiko' ? 1.7 : 1), g, .96 + vr() * .08);
   const m = !kecil && P.mel.get(at); if (m) { const other = (putaran + u) % 3 === 2, i_ = other ? 2 : 0, long = m[1] * sp; nada(L.suara[i_], m[0], t, long * .94, L.suara[i_ + 1], g, { a: .05, r: .12 }); if (L.dobel) nada(L.dobel, m[0] + (L.riff ? 12 : L.dobel === 'saron' ? 0 : -12), t, long * .9, L.suara[i_ + 1] * (L.riff ? .7 : .5), g, { a: .06 }); }
 }
-const duka_ = () => TALE ? TALE.pages[0][0] === 8 || TALE.pages[0][0] === 14 : !!SAY && SAY.lines.some(l => l[0] === KING_ && state.f.last || l[0] === KAKEK_ || l[0] === BARAYA_); // farewells, and the ones who were lost
+const duka_ = () => !!SAY && SAY.lines.some(l => l[0] === KING_ && state.f.last || l[0] === KAKEK_ || l[0] === BARAYA_); // farewells, and the ones who were lost
 const genting_ = now => { // something is about to happen: a roar was heard, an enemy speaks, a great foe sleeps close by
   if (state.bossOn || TUA || scene === 'over' || audio.menang > now) return 0; if (scene === 'play' && (state.fight > 0 || SERBU)) return 0; if (SERBU) return 1;
-  if (SAY && SAY.lines.some(l => l[0] === KEMBAR_ || l[0] === KING_ && !state.f.last)) return 1; if (TALE) return 0; if (audio.gawat > now) return 1;
+  if (SAY && SAY.lines.some(l => l[0] === KEMBAR_ || l[0] === KING_ && !state.f.last)) return 1; if (audio.gawat > now) return 1;
   return FOES.some(f => KIND[f.k].boss && !f.on && !f.dead && Math.hypot(f.x - H.x, f.z - H.z) < tune.genting_dekat);
 };
 const laguBos = f => ({ laras: 'laras', kembar: 'laras', hampa: 'laras', gerhana: 'gerhana', tua: 'tua', musim: 'gerhana' }[f.k] || 'bos');
 function pilihLagu() { // which tune belongs to this moment
-  if (scene === 'title') return 'judul'; if (FILM && FILM.lagu) return FILM.lagu; const now = audio.ac.currentTime; if (genting_(now)) return 'genting'; if ((TALE || SAY) && duka_()) return 'sedih'; if (TALE) return 'judul'; if (scene === 'over') return null; if (audio.menang > audio.ac.currentTime) return 'menang'; const a = dekatnya(), api = ['kawah', 'kota', 'dasar', 'telaga'].includes(a);
+  if (scene === 'title') return 'judul'; if (FILM && FILM.lagu) return FILM.lagu; const now = audio.ac.currentTime; if (genting_(now)) return 'genting'; if (SAY && duka_()) return 'sedih'; if (scene === 'over') return null; if (audio.menang > audio.ac.currentTime) return 'menang'; const a = dekatnya(), api = ['kawah', 'kota', 'dasar', 'telaga'].includes(a);
   if (state.bossOn) { const f = FOES.find(o => o.on && !o.dead && KIND[o.k].boss); if (f) return laguBos(f); } if (TUA) return 'tua'; if (state.fight > 0 || SERBU && scene === 'play') { audio.tarung = audio.ac.currentTime; return api ? 'bara' : 'tarung'; }
   if (kini_ && ['tarung', 'bara'].includes(kini_.k) && audio.ac.currentTime - audio.tarung < 2.2) return kini_.k; // a short breath between two foes is no peace yet
   if (a === 'padang' && !A.sela) { const [x, z] = FIRE.padang, d = Math.hypot(H.x - x + 3, (H.z - z - 1.6) * .8); audio.dekat = d < (audio.dekat ? 11 : 8.5); return audio.dekat ? 'kampung' : 'padang'; } if (ING) return 'ingatan'; return { karam: 'ingatan', mercu: 'ingatan', hutan: 'hutan', rawa: 'rawa', tebing: 'tebing', kawah: 'kawah', kota: 'kota', puncak: 'puncak', dasar: 'dasar', telaga: 'dasar', lembah: 'lembah', senja: cairDi(H.x, H.z) ? 'senja' : 'senjabeku', lantaisemi: 'senja', lantaipanas: 'kota', lantaigugur: 'tebing', lantaidingin: 'lembah', dermaga: 'senja', bakau: 'rawa', pucuk: state.f.musimusai ? 'senja' : 'lembah' }[a] || 'padang';

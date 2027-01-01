@@ -19,7 +19,7 @@ LANDS.mercu = {
   sun: ['#9cc4e6', 2.3], sky: ['#7a9cc4', '#1c2848', 1.6], back: '#162c4c', haze: [.12, .2, .34], shaft: [.9, .9, .6], fog: .2, mote: [1.4, 1.5, 1.1], leafy: '#86b8b0', ponds: [], paths: [], exits: [], start: [-8.6, 5.4], bare: [[2, 3.6, 34]], keep: [[2, 3.6, 13]],
   shut: (x, z) => Math.hypot((x - MERCU_.x) / MERCU_.rx, (z - MERCU_.z) / MERCU_.rz) > .96 || AR.belah > .5 && Math.abs(x - MERCU_.x) < 2.5, packs: [], wild: 13, chests: [], lore: [],
 };
-Object.assign(TINGKAT, { karam: 33, mercu: 34 }); Object.assign(FIRE, { karam: [-21, 7.6], mercu: [-8.2, 3] }); PETI.karam = [-18.8, 8.4]; THINGS.karam = []; THINGS.mercu = []; PLACES.push(['karam', 'The Drowned City', 53, 97], ['mercu', 'Lighthouse of Roots', 59, 95]); Object.assign(TO_, { karam: 'tempat_karam', mercu: 'tempat_mercu' });
+Object.assign(TINGKAT, { karam: 33, mercu: 34 }); Object.assign(FIRE, { karam: [-21, 7.6], mercu: [-8.2, 3] }); PETI.karam = [-18.8, 8.4]; THINGS.karam = []; THINGS.mercu = []; PLACES.push(['karam', 'The Drowned City', 53, 97], ['mercu', 'Lighthouse of Roots', 59, 95]);
 LORE.karam = ['The wall of names of the southern Keepers. Four hundred and twelve names, and below them much empty space, already smoothed for the next ones.', 'The last order, carved in haste: "Close every sluice gate. Do not wait for me. Arung." Below it, in another hand: "We are waiting."']; LORE.mercu = [];
 FIND.karam = ['bbkaca', 'embun', 'bbkaca']; FIND.mercu = []; LEMBARAN.karam = ['laut', 'karang']; LEMBARAN.mercu = ['laut', 'pasang'];
 STORY2.push(['karam0', 'The city that is not allowed to ebb'], ['roda2', 'Two roads, three gates, one city'], ['arungusai', 'The sea may come, the sea may go']);

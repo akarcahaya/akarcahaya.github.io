@@ -13,7 +13,7 @@
   function tanam() {
     const W = document.documentElement.clientWidth, h = M.offsetHeight; if (!W) return; H = h; const lebar = $('.lebar').getBoundingClientRect(), cs = getComputedStyle($('.lebar')), isi = lebar.left + parseFloat(cs.paddingLeft), sempit = W <= 820, jalur = sempit ? 12 : Math.max(26, isi - 74), ayun = sempit ? 4 : Math.min(26, isi * .16);
     // it starts where the brightest crack in the picture leaves the screen
-    const r = V.getBoundingClientRect(), k = Math.max(r.width / 1280, r.height / 720), px = parseFloat(getComputedStyle(V).objectPosition) / 100, x0 = Math.max(20, Math.min(W - 20, (r.width - 1280 * k) * px + 690 * k));
+    const r = V.getBoundingClientRect(), k = Math.max(r.width / 1280, r.height / 720), px = parseFloat(getComputedStyle(V).objectPosition) / 100, x0 = Math.max(20, Math.min(W - 20, (r.width - 1280 * k) * px + 800 * k));
     const ujung = $$('[data-simpul]').map(e => { const b = e.getBoundingClientRect(); return atas(e) + Math.min(b.height / 2, parseFloat(getComputedStyle(e).fontSize) * .62); }), akhir = ujung[ujung.length - 1], x = y => { const a = Math.min(1, y / (sempit ? 70 : 190)), m = a * a * (3 - 2 * a); return x0 + (jalur + Math.sin(y * .0061) * ayun + Math.sin(y * .0173 + 2) * ayun * .4 - x0) * m; };
     let d = `M${kotak(x0)} -40V0`, cx = kotak(x0), cy = 0, n = 40, j = 0; L = [[0, n]];
     for (let y = 0; y <= akhir; y += G * 3) { const nx = kotak(x(y)), ny = kotak(y); if (ny !== cy) { d += `V${ny}`; n += ny - cy; cy = ny; } if (nx !== cx) { d += `H${nx}`; n += Math.abs(nx - cx); cx = nx; }

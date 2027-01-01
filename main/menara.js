@@ -97,7 +97,7 @@ KIT.lantaisemi = Object.assign({}, KIT.senja, { siap() { bahanRumah(); caps(); b
 LANDS.senja.exits.push({ s: 1, z: 5, to: 'lantaisemi', at: [-9.6, CZ_], when: () => !!state.f.senjausai });
 sela('tanjakan', 'Jalan Menanjak', 'Salju di sini jatuh ke atas', 'senja', 'lantaisemi', { papan: [-3.4, 2.8], peti: [8.8, 9], batu: [-8, -1.2], keep: [[-3.4, 2.8, 1.8], [8.8, 9, 1.8], [-8, -1.2, 1.9]], land: { seed: 2511, wild: 10.3, tandus: .3, packs: [{ x: -5.4, z: 8.8, of: ['landak', 'bekuan'] }, { x: 6.8, z: .4, of: ['spitter', 'prowler'] }] }, isi(S) { for (const [x, y] of [[4.4, 0], [9, 0]]) gerbangJalan(S, x, 5, 2.6); ubin(S, 6, 5, 28, 13); }, api: [[4.4, 2, 2.9, '#d8f0a0', 6, 8]] });
 LORE.tanjakan = ['Ke atas: empat lantai, empat musim, satu tamu yang belum pulang. (Digores baru-baru ini:) Jangan ganggu. Kami sedang menunggu. T.'];
-PLACES.push(['lantaisemi', 'Menara Musim', 66, 26], ['pucuk', 'Puncak Menara', 62.5, 11]); TO_.tanjakan = 'sela_loronggerbang'; for (const a of LANTAI) TO_[a] = 'tempat_menara'; TO_.pucuk = 'tempat_puncak';
+PLACES.push(['lantaisemi', 'Menara Musim', 66, 26], ['pucuk', 'Puncak Menara', 62.5, 11]);
 // ---- putting a floor right ----------------------------------------------------------------------------------------------------
 const LT = { area: '', t: 0, foe: 0 }, menaraHidup = () => LT.area === state.area && lantaiKe() >= 0 && !lantaiUsai();
 function menaraBersih() { Object.assign(LT, { area: '', t: 0, foe: 4, prog: [0, 0, 0], sudut: 0, akar: 3, panas: 0, bakar: 0, engkol: [0, 0, 0], teduh: 0, angin: 0, arah: 0, daun: [], dapat: 0, kebal: 0, api: 0, menyala: [0, 0, 0, 0], es: 3, kata: 0, tiup: 0 }); }

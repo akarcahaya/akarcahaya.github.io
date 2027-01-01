@@ -1,7 +1,6 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Going from one land to the next: the last sight of the old place stays on the screen while the new one is built, then melts into it, never through the dark. The place is seen, live, with the Paladin and Kiru running along a root of light.
 'use strict';
-const TO_ = { padang: 'adegan0', hutan: 'tempat_hutan', rawa: 'tempat_rawa', puncak: 'pohon_jurus', tebing: 'adegan10', kawah: 'adegan11', kota: 'adegan12', dasar: 'adegan13', telaga: 'adegan13', tepihutan: 'sela_tepihutan', akarbasah: 'sela_akarbasah', lerengkering: 'sela_lerengkering', celahangus: 'sela_celahangus', jalantempa: 'sela_jalantempa', tanggaturun: 'sela_tanggaturun' };
 const TIPS = [
   'Monster ikut bertambah kuat saat levelmu naik, dan makin jauh dari kampung makin kuat. Angka di atas kepalanya adalah levelnya.',
   'Api kecil di tanganmu mengecil lebih cepat kalau kamu berlari. Batu tinggi membuatnya kuat lagi.',
@@ -49,4 +48,3 @@ const gambar_ = n => Promise.race([new Promise(ok => { const f = () => n-- > 0 ?
 function sorot() { // the camera begins deeper in the land and comes home to the hero
   const s = H.x > 0 ? -1 : 1, jauh = LANDS[state.area].sela ? 4 : 9; KAM.k = 0; kameraKe(Math.max(4 - A.w, Math.min(A.w - 4, H.x + s * jauh)), .9, H.z - 1, 1.22, 1.9); KAM.k = KAM.to = 1; KAM.obrol = 0;
 }
-const packPictures = () => { for (const n of [...new Set(Object.values(TO_))].filter(n => n.startsWith('adegan')).concat('adegan5', 'adegan6', 'adegan7', 'adegan8')) new Image().src = `assets/${n}.webp`; }; // fetched ahead, so no picture arrives late

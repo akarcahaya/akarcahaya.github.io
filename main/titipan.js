@@ -113,10 +113,10 @@ function makanMalam() {
 }
 function gempa() { scene = 'fade'; shake = .7; sfx('slam'); sfx('roar'); burst(MEJA[0], 1, MEJA[1], 40, '#ffb060', 3); later(1.1, () => { shake = .6; sfx('slam'); }); later(2, () => talk([['', 'Semua sendok di meja bergetar. Sekali. Lalu sekali lagi, dengan jarak yang sama.'], [KAKEK_, 'Itu bukan gempa.', 1], [LARAS_, 'Bukan. Itu detak jantung.', 2]], () => tale(PENUTUP3, usaiMakan))); }
 const PENUTUP3 = [
-  [9, 'Sebelum fajar, seorang Paladin dan seekor makhluk biru menyeberangi jembatan. Malam itu tidak ada yang tidur di kampung.'],
-  [10, 'Di dasar kawah, sesuatu yang jauh lebih tua dari ngengat memanggil satu nama. Nama kecil Laras, yang tidak pernah ia ceritakan kepada siapa pun.'],
-  [10, 'Dan di bibir kawah sudah ada jejak sepatu zirah. Masih hangat. Ukurannya sama persis dengan milikmu.'],
-  [10, 'Bab 2 berlanjut: Kawah Bara', 2],
+  ['sebelumfajar', 'Sebelum fajar, seorang Paladin dan seekor makhluk biru menyeberangi jembatan. Malam itu tidak ada yang tidur di kampung.'],
+  ['namakecil', 'Di dasar kawah, sesuatu yang jauh lebih tua dari ngengat memanggil satu nama. Nama kecil Laras, yang tidak pernah ia ceritakan kepada siapa pun.'],
+  ['jejakzirah', 'Dan di bibir kawah sudah ada jejak sepatu zirah. Masih hangat. Ukurannya sama persis dengan milikmu.'],
+  ['jejakzirah', 'Bab 2 berlanjut: Kawah Bara', 2],
 ];
 function usaiMakan() { JAMUAN = 0; if (WORLD.meja) WORLD.meja.visible = false; flag('makan'); air(); populate(); H.back = 0; unstick(H); unstick(PET); state.rest = ['padang', H.x, H.z]; save(); showEnd(3); }
 function jamuanDraw() { if (JAMUAN && (jamuanDraw.t = (jamuanDraw.t || 0) - 1) < 0) { jamuanDraw.t = 14; for (const [x, z, c] of [[-2, .8, '#ffb45a'], [2, .8, '#ffb45a'], [0, -1.1, '#ff9a4a']]) lamp(MEJA[0] + x, 1.7, MEJA[1] + z, c, 8.5, 8, 1.1); } }

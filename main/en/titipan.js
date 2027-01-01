@@ -113,10 +113,10 @@ function makanMalam() {
 }
 function gempa() { scene = 'fade'; shake = .7; sfx('slam'); sfx('roar'); burst(MEJA[0], 1, MEJA[1], 40, '#ffb060', 3); later(1.1, () => { shake = .6; sfx('slam'); }); later(2, () => talk([['', 'Every spoon on the table trembles. Once. Then once more, after the same pause.'], [KAKEK_, 'That is not an earthquake.', 1], [LARAS_, 'No. That is a heartbeat.', 2]], () => tale(PENUTUP3, usaiMakan))); }
 const PENUTUP3 = [
-  [9, 'Before dawn, a Paladin and a blue creature crossed the bridge. Nobody in the village slept that night.'],
-  [10, 'At the bottom of the crater, something far older than the moth was calling a name. Laras\'s childhood name, which she had never told to anyone.'],
-  [10, 'And on the crater\'s rim there were already the prints of armoured boots. Still warm. Exactly the same size as yours.'],
-  [10, 'Chapter 2 continues: Ember Crater', 2],
+  ['sebelumfajar', 'Before dawn, a Paladin and a blue creature crossed the bridge. Nobody in the village slept that night.'],
+  ['namakecil', 'At the bottom of the crater, something far older than the moth was calling a name. Laras\'s childhood name, which she had never told to anyone.'],
+  ['jejakzirah', 'And on the crater\'s rim there were already the prints of armoured boots. Still warm. Exactly the same size as yours.'],
+  ['jejakzirah', 'Chapter 2 continues: Ember Crater', 2],
 ];
 function usaiMakan() { JAMUAN = 0; if (WORLD.meja) WORLD.meja.visible = false; flag('makan'); air(); populate(); H.back = 0; unstick(H); unstick(PET); state.rest = ['padang', H.x, H.z]; save(); showEnd(3); }
 function jamuanDraw() { if (JAMUAN && (jamuanDraw.t = (jamuanDraw.t || 0) - 1) < 0) { jamuanDraw.t = 14; for (const [x, z, c] of [[-2, .8, '#ffb45a'], [2, .8, '#ffb45a'], [0, -1.1, '#ff9a4a']]) lamp(MEJA[0] + x, 1.7, MEJA[1] + z, c, 8.5, 8, 1.1); } }

@@ -13,12 +13,12 @@ Object.assign(BARANG, {
   serpih: { k: 'misi', n: 'Memory Shard', d: () => 'Warm glass holding one memory that belongs to someone else.' }, minyakingat: { k: 'misi', n: 'Memory Oil', d: () => 'Nira\'s brew for the tower bowls. It smells like a childhood home.' },
 });
 const STORY2 = [['abu0', 'The village starts to forget'], ['minyak2', 'Memory Oil brewed'], ['jalanabu', 'Eastern rockslide opened'], ['laras2', 'Laras lowers her spear'], ['menara0', 'The west tower remembers'], ['menara1', 'The middle tower remembers'], ['menara2', 'The east tower remembers'], ['ngengat', 'Ember Moth defeated'], ['pulang', 'Grandpa remembers a name']];
-Object.assign(BEATS, { menara: [[10, 'Ash falls like snow. Three old towers stand on the cliff, and their windows glow though nobody lit them.']],
-  jembatan: [[16, 'On the bridge, someone blocks the way. The same armour as yours, only much older. A lantern hangs from the tip of the spear.']],
-  dulu: [[17, 'Long ago, Laras took her oath under the same tree. Her armour still shone, and there was nothing she feared.'], [17, 'Then one night the light of that tree dimmed. She went east to look for its fire, and never came home.']],
-  ngengat: [[18, 'Three towers are burning. Out of their windows come people laughing, warm dinners, names long lost.'], [18, 'Then something very large covered the stars.']],
-  pagi: [[19, 'In the morning the ash stopped falling. For the first time, from the top of the cliff, the village looked green.'], [19, 'Nobody speaks. After a night like that, just sitting together is enough.']] });
-const PENUTUP2 = [[10, 'The light of the three towers reaches the meadow. That night people called each other by their full names, just because they could.'], [10, 'But behind the crater gate, something bigger than a moth opens its eyes.'], [8, 'Before going down there, three people in the village still keep a promise. And a promise is best not carried into a crater.']];
+Object.assign(BEATS, { menara: [['tigamenara', 'Ash falls like snow. Three old towers stand on the cliff, and their windows glow though nobody lit them.']],
+  jembatan: [['dijembatan', 'On the bridge, someone blocks the way. The same armour as yours, only much older. A lantern hangs from the tip of the spear.']],
+  dulu: [['sumpahlaras', 'Long ago, Laras took her oath under the same tree. Her armour still shone, and there was nothing she feared.'], ['sumpahlaras', 'Then one night the light of that tree dimmed. She went east to look for its fire, and never came home.']],
+  ngengat: [['ingatanpulang', 'Three towers are burning. Out of their windows come people laughing, warm dinners, names long lost.'], ['ingatanpulang', 'Then something very large covered the stars.']],
+  pagi: [['pagihijau', 'In the morning the ash stopped falling. For the first time, from the top of the cliff, the village looked green.'], ['dudukbersama', 'Nobody speaks. After a night like that, just sitting together is enough.']] });
+const PENUTUP2 = [['namalengkap', 'The light of the three towers reaches the meadow. That night people called each other by their full names, just because they could.'], ['matagerbang', 'But behind the crater gate, something bigger than a moth opens its eyes.'], ['tigajanji', 'Before going down there, three people in the village still keep a promise. And a promise is best not carried into a crater.']];
 const punya = () => [0, 1, 2].filter(i => state.f['serpih' + i]).length, sisa = () => punya() - menyala();
 // ---- before the cliffs: the village forgets --------------------------------------------------------------
 function treeAbu() {

@@ -24,4 +24,4 @@ function lambang(n, k = 2, c = '#ffd46a') { // k: size of one square on the scre
   const G = LAMBANG[n], w = G[0].length, h = G.length, on = (x, y) => G[y] && G[y][x] === 'x', run = f => { let d = ''; for (let y = -1; y <= h; y++) for (let x = -1; x <= w; x++) if (f(x, y)) { let e = x; while (f(e + 1, y) && e < w) e++; d += `M${x + 1} ${y + 1}h${e - x + 1}v1h-${e - x + 1}z`; x = e; } return d; };
   return `<svg class="lb" viewBox="0 0 ${w + 2} ${h + 2}" width="${(w + 2) * k}" height="${(h + 2) * k}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a1409" d="${run((x, y) => on(x, y) || on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1))}"/><path fill="${c}" d="${run(on)}"/></svg>`;
 }
-for (const [id, k] of [['lw', 2], ['as', 2]]) { const b = document.getElementById(id); b.innerHTML = lambang('lewat', k); b.setAttribute('aria-label', 'Skip'); b.title = 'Skip'; }
+for (const [id, k] of [['lw', 2]]) { const b = document.getElementById(id); b.innerHTML = lambang('lewat', k); b.setAttribute('aria-label', 'Skip'); b.title = 'Skip'; }

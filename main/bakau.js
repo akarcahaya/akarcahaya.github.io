@@ -16,7 +16,7 @@ LANDS.bakau = {
   packs: [{ x: -14.4, z: 8.4, of: ['belutjala', 'belutjala'], when: () => state.f.bakau0 }, { x: -4.6, z: 1, of: ['botolan', 'lenteraan', 'belutjala'] }, { x: 10.2, z: 5.6, of: ['pintuan', 'lenteraan'] }, { x: 5, z: 1.8, of: ['belutjala', 'botolan'] }],
   wild: 12.6, chests: [[-26, -1.6], [-2.4, -2.4], [26.4, -2.4]], lore: [[-8, .2], [11, -2.4]],
 };
-TINGKAT.bakau = 32; FIRE.bakau = [-21, 3.4]; PETI.bakau = [-18.8, 3]; THINGS.bakau = []; PLACES.push(['bakau', 'Hutan Bakau Terbalik', 47, 96]); TO_.bakau = 'tempat_bakau';
+TINGKAT.bakau = 32; FIRE.bakau = [-21, 3.4]; PETI.bakau = [-18.8, 3]; THINGS.bakau = []; PLACES.push(['bakau', 'Hutan Bakau Terbalik', 47, 96]);
 LORE.bakau = ['Di sini akar tumbuh ke atas karena airnya tidak pernah pergi. Mereka mencari udara, seperti orang yang berjinjit di kolam.', 'Tulisan Sekar di kulit kayu: "Hari ke-41. Simpul itu bukan tumbuh. Seseorang mengikatnya. Dua kali, seperti caraku, tapi bukan karena sayang. Karena takut."'];
 FIND.bakau = ['jimatkarang', 'bbkaca', 'embun'];
 Object.assign(BARANG, { jimatkarang: { k: 'aksesori', n: 'Jimat Karang', d: () => 'Pecahan karang yang masih hidup. Ia merapat ke dada setiap kali ada yang hendak memukul.', def: () => tune.karang_def, regen: () => tune.karang_pulih, mpt: () => tune.karang_mpt } });

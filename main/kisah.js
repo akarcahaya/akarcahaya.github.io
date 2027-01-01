@@ -13,12 +13,12 @@ Object.assign(BARANG, {
   serpih: { k: 'misi', n: 'Serpih Ingatan', d: () => 'Kaca hangat berisi satu kenangan milik orang lain.' }, minyakingat: { k: 'misi', n: 'Minyak Ingatan', d: () => 'Racikan Nira untuk mangkuk menara. Baunya seperti rumah masa kecil.' },
 });
 const STORY2 = [['abu0', 'Kampung mulai lupa'], ['minyak2', 'Minyak Ingatan diramu'], ['jalanabu', 'Longsoran timur terbuka'], ['laras2', 'Laras menurunkan tombaknya'], ['menara0', 'Menara barat mengingat'], ['menara1', 'Menara tengah mengingat'], ['menara2', 'Menara timur mengingat'], ['ngengat', 'Ngengat Bara tumbang'], ['pulang', 'Kakek mengingat satu nama']];
-Object.assign(BEATS, { menara: [[10, 'Abu turun seperti salju. Tiga menara tua berdiri di tebing, dan jendelanya menyala tanpa ada yang menyalakan.']],
-  jembatan: [[16, 'Di jembatan, seseorang menghadang. Zirahnya sama dengan zirahmu, hanya jauh lebih tua. Lentera tergantung di ujung tombaknya.']],
-  dulu: [[17, 'Dulu sekali, Laras bersumpah di bawah pohon yang sama. Zirahnya masih berkilau, dan tidak ada yang ia takuti.'], [17, 'Lalu suatu malam cahaya pohon itu meredup. Ia berangkat ke timur mencari apinya, dan belum pernah pulang.']],
-  ngengat: [[18, 'Tiga menara menyala. Dari jendelanya keluar orang-orang yang tertawa, makan malam yang hangat, nama-nama yang lama hilang.'], [18, 'Lalu sesuatu yang sangat besar menutupi bintang-bintang.']],
-  pagi: [[19, 'Paginya, abu berhenti turun. Untuk pertama kali, dari atas tebing, kampung kelihatan hijau.'], [19, 'Tidak ada yang bicara. Setelah malam seperti itu, duduk bersama saja sudah cukup.']] });
-const PENUTUP2 = [[10, 'Tiga menara menyala sampai ke padang. Malam itu, orang-orang saling memanggil dengan nama lengkap, hanya karena mereka bisa.'], [10, 'Tapi di balik gerbang kawah, sesuatu yang lebih besar dari ngengat membuka matanya.'], [8, 'Sebelum turun ke sana, ada tiga orang di kampung yang masih menyimpan janji. Dan sebuah janji sebaiknya tidak dibawa ke dalam kawah.']];
+Object.assign(BEATS, { menara: [['tigamenara', 'Abu turun seperti salju. Tiga menara tua berdiri di tebing, dan jendelanya menyala tanpa ada yang menyalakan.']],
+  jembatan: [['dijembatan', 'Di jembatan, seseorang menghadang. Zirahnya sama dengan zirahmu, hanya jauh lebih tua. Lentera tergantung di ujung tombaknya.']],
+  dulu: [['sumpahlaras', 'Dulu sekali, Laras bersumpah di bawah pohon yang sama. Zirahnya masih berkilau, dan tidak ada yang ia takuti.'], ['sumpahlaras', 'Lalu suatu malam cahaya pohon itu meredup. Ia berangkat ke timur mencari apinya, dan belum pernah pulang.']],
+  ngengat: [['ingatanpulang', 'Tiga menara menyala. Dari jendelanya keluar orang-orang yang tertawa, makan malam yang hangat, nama-nama yang lama hilang.'], ['ingatanpulang', 'Lalu sesuatu yang sangat besar menutupi bintang-bintang.']],
+  pagi: [['pagihijau', 'Paginya, abu berhenti turun. Untuk pertama kali, dari atas tebing, kampung kelihatan hijau.'], ['dudukbersama', 'Tidak ada yang bicara. Setelah malam seperti itu, duduk bersama saja sudah cukup.']] });
+const PENUTUP2 = [['namalengkap', 'Tiga menara menyala sampai ke padang. Malam itu, orang-orang saling memanggil dengan nama lengkap, hanya karena mereka bisa.'], ['matagerbang', 'Tapi di balik gerbang kawah, sesuatu yang lebih besar dari ngengat membuka matanya.'], ['tigajanji', 'Sebelum turun ke sana, ada tiga orang di kampung yang masih menyimpan janji. Dan sebuah janji sebaiknya tidak dibawa ke dalam kawah.']];
 const punya = () => [0, 1, 2].filter(i => state.f['serpih' + i]).length, sisa = () => punya() - menyala();
 // ---- before the cliffs: the village forgets --------------------------------------------------------------
 function treeAbu() {

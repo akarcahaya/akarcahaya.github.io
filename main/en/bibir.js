@@ -12,7 +12,7 @@ Object.assign(BARANG, {
   palubara: { k: 'misi', n: 'Ember Hammer', d: () => 'A head of stone core, a handle of Thorn Shell. It does not burn, it only gets warm.' },
   sukura: { k: 'misi', n: 'Name Fragment', d: () => 'One syllable: Ra. Very heavy for something so short.' },
 });
-Object.assign(BEATS, { kawah: [[11, 'Behind the gate, the air throbs. Not wind. Not an earthquake. The whole crater breathes in one rhythm.'], [11, 'Thud. Thud. Then the lava rises, touches the lip of the stone, and sinks again. As if it had done so for a thousand years.']] });
+Object.assign(BEATS, { kawah: [['kawahbernapas', 'Behind the gate, the air throbs. Not wind. Not an earthquake. The whole crater breathes in one rhythm.'], ['kawahbernapas', 'Thud. Thud. Then the lava rises, touches the lip of the stone, and sinks again. As if it had done so for a thousand years.']] });
 STORY2.push(['kawah0', 'Down to the Ember Crater'], ['kembar0', 'Someone wears your armour'], ['palubara', 'Bram forges the Ember Hammer'], ['landas2_', 'Three anvils ring again'], ['nama1', 'One syllable found'], ['bibir', 'Your shadow goes down to the City of Smiths']);
 // ---- Laras by the fire ----------------------------------------------------------------------------------
 const larasDiKawah = () => { const f = state.f; return f.nama1 ? ['kawah', 26.4, 7.4] : landas() > 2 ? ['kawah', 21.9, 7] : ['kawah', -22, 9.4]; };
@@ -52,7 +52,7 @@ function namaPertama() {
 function temuKembar() {
   if (!KEMBAR) muncul(28, 5, [30.6, 5]); H.right = 1; H.back = 0; talk([[HERO_, 'Who are you?', 1], [KEMBAR_, 'Who are you?'], [LARAS_, 'Guardian. That voice.', 2], [HERO_, 'I know. That is my voice.', 2], [KEMBAR_, 'I was seven. I fell out of an apple tree. Mother laughed first, and only then cried.'], [HERO_, 'I never had an apple tree.', 1], [KEMBAR_, 'Not any more.'], ['', 'There is an empty place in your head, the size of a tree. You only now notice it is empty.'], [KIRU_, 'Peep...', 2], [KEMBAR_, 'He is cold down there. So I bring him warm things. You have so many.'], ['', 'It raises the same sword, gives the same salute, then turns towards the city.']], () => { flag('bibir'); pergi_(); sfx('breath'); later(2.4, () => { state.rest = ['kawah', 25.6, 5.4]; save(); tale(PENUTUP4, () => showEnd(4)); }); });
 }
-const PENUTUP4 = [[12, 'Beyond the gate a road leads down to a sleeping city. Its chimneys still smoke, though nobody is cooking.'], [12, 'And in one of its windows, there is a lamp nobody has put out.'], [12, 'The road to the city is open.', 2]];
+const PENUTUP4 = [['kotatidur', 'Beyond the gate a road leads down to a sleeping city. Its chimneys still smoke, though nobody is cooking.'], ['kotatidur', 'And in one of its windows, there is a lamp nobody has put out.'], ['kotatidur', 'The road to the city is open.', 2]];
 // ---- the next step, what can be used, what begins by being somewhere --------------------------------------------------
 function goalKawah(W) {
   const f = state.f, K = (x, z) => ({ at: 'kawah', x, z }), dekat = L => L.sort((a, b) => Math.hypot(a[0] - H.x, a[1] - H.z) - Math.hypot(b[0] - H.x, b[1] - H.z))[0]; if (!f.makan || JAMUAN) return null; if (f.bibir) return goalKota(W); if (PALU) return ['Strike when the ground beats', null]; if (!f.kawah0) return ['Enter the Ember Crater through the gate in the east of the Ash Cliffs', K(-22, 10.4)]; if (!f.kawah1) return W('laras', 'Meet Laras at the campfire'); if (!f.kembar0) return ['Follow the glowing footprints across the river', K(-10.2, 5)];
