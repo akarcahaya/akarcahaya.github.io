@@ -11,8 +11,8 @@ const PART = leaf => `vec3 part=vec3(0.);if(ip.y>-.5&&ip.y<${leaf ? '2.7' : '.5'
   ? `float r=u.z*1.12,k=clamp((r-l)/r,0.,1.)*u.w*(1.-smoothstep(1.9,2.7,ip.y));part.xz+=d/l*k*r;part.y-=k*.12;float s=u.w*uS*(1.-smoothstep(r,r*1.9,l));part.x+=s*.05*sin(uW*22.+ip.x*9.+ip.y*7.);part.y+=s*.03*sin(uW*27.+ip.z*11.);}`
   : `float k=(1.-smoothstep(u.z*.3,u.z,l))*u.w;part.xz+=d/l*k*.52*uv.y;part.y-=k*.27*uv.y;if(i>=${REACH}){part.y-=k*.16*uv.y;vColor.rgb*=1.-k*.34;}}`) + (leaf ? `part.x+=${POHON_AYUN};` : '');
 function parting(s, leaf) {
-  s.uniforms.uT = TOUCH; s.uniforms.uS = STIR; s.uniforms.uF = DEPAN; s.uniforms.uAn = { value: ANGIN_ };
-  s.vertexShader = `uniform vec4 uT[${REACH + JEJAK_N}];uniform vec2 uAn;uniform float uS;uniform vec4 uF;\n` + s.vertexShader.replace('#include <project_vertex>', PART(leaf) + (leaf ? LIPAT + 'transformed*=1.-tb;' : '') + '\nvec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.xyz+=part;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;');
+  s.uniforms.uT = TOUCH; s.uniforms.uS = STIR; s.uniforms.uF = DEPAN; s.uniforms.uAn = { value: ANGIN_ }; s.uniforms.uBc = BECEK_;
+  s.vertexShader = `uniform vec4 uT[${REACH + JEJAK_N}];uniform vec2 uAn;uniform float uS,uBc;uniform vec4 uF;\n` + s.vertexShader.replace('#include <project_vertex>', PART(leaf) + (leaf ? LIPAT + 'transformed*=1.-tb;' : RENDAM_F) + '\nvec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.xyz+=part;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;');
 }
 const mark = (x, z, r, w = 1, l = .9) => { MARK.push({ x, z, r, w, l, t: 0 }); if (MARK.length > 6) MARK.shift(); };
 function touching(dt) { bendaStep(dt); DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d + 1.5, FILM && KAM.a.d < .9 ? KAM.k : DEPAN.value.w * .9 < .02 ? 0 : DEPAN.value.w * .9); // who is pressing on the green right now, and where it is still springing back

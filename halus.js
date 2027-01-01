@@ -1,16 +1,16 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Finer surfaces, normal graphics only: the painted textures get real relief, metal and wet stone a small shine, and everything that stands on the ground a soft dark foot.
 'use strict';
-const HALUS = { a: 1, k: 1, b: 1, f: 2.8 }; // a: relief, k: shine, b: dark foot. One box shared by every Lambert material (three keeps plain objects by reference)
+const HALUS = { a: 1, k: 1, b: 1, f: 2.8, w: 0, z: 999 }; // a: relief, k: shine, b: dark foot. One box shared by every Lambert material (three keeps plain objects by reference)
 (() => {
   const P = D3.ShaderLib.lambert, V = P.vertexShader, F = P.fragmentShader; P.uniforms.uH = { value: HALUS };
-  P.vertexShader = V.replace('varying vec3 vViewPosition;', 'varying vec3 vViewPosition;\nvarying float vKaki;').replace('#include <fog_vertex>', `#include <fog_vertex>
+  P.vertexShader = V.replace('varying vec3 vViewPosition;', 'varying vec3 vViewPosition;\nvarying vec3 vKaki;').replace('#include <fog_vertex>', `#include <fog_vertex>
 {vec4 q=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 q=instanceMatrix*q;
 #endif
-vKaki=(modelMatrix*q).y;}`);
-  P.fragmentShader = F.replace('void main() {', `struct Halus{float a;float k;float b;float f;};uniform Halus uH;varying float vKaki;
+vKaki=(modelMatrix*q).xyz;}`);
+  P.fragmentShader = F.replace('void main() {', `struct Halus{float a;float k;float b;float f;float w;float z;};uniform Halus uH;varying vec3 vKaki;
 #if defined(USE_MAP)&&!defined(USE_ALPHATEST)&&!defined(USE_BUMPMAP)&&defined(OPAQUE)
 #define RELIEF
 #ifndef KASAR
@@ -25,7 +25,7 @@ if(jl>0.){float h=tinggi_(sampledDiffuseColor.rgb);vec2 g=clamp(vec2(tinggi_(tex
 vec2 dh=vec2(dot(g,sx),dot(g,sy));vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt_=dot(px,r1)*faceDirection;normal=normalize(abs(dt_)*normal-sign(dt_)*(dh.x*r1+dh.y*r2));}}
 #endif
 #ifndef USE_ALPHATEST
-if(uH.b>0.&&vKaki<.9&&vKaki>-.2){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;float q=1.-smoothstep(-.05,.9,vKaki);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.44,.56),q*q*uH.b*(1.-smoothstep(.35,.8,ng)));}
+if(uH.b>0.&&vKaki.y<.9&&vKaki.y>-.2){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;float q=1.-smoothstep(-.05,.9,vKaki.y);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.44,.56),q*q*uH.b*(1.-smoothstep(.35,.8,ng)));}
 #endif`).replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
 #if defined(KILAP)&&NUM_DIR_LIGHTS>0
 if(uH.k>0.){vec3 hv=normalize(normalize(vViewPosition)+directionalLights[0].direction);float sp=pow(saturate(dot(normal,hv)),18.)*KILAP*uH.k,lt=clamp(dot(reflectedLight.directDiffuse,vec3(1.))/(dot(diffuseColor.rgb,vec3(1.))*.9+.02),0.,1.);
@@ -33,7 +33,7 @@ if(uH.k>0.){vec3 hv=normalize(normalize(vViewPosition)+directionalLights[0].dire
 sp*=.35+1.3*dot(sampledDiffuseColor.rgb,vec3(.33));
 #endif
 reflectedLight.directDiffuse+=directionalLights[0].color*sp*lt;}
-#endif`);
+#endif`).replace('#include <opaque_fragment>', `#include <opaque_fragment>${GENANG_F}`);
 })();
 // A soft dark patch on the ground under everything that stands there: one draw for the whole land
 const TAPAK_ = { value: 1 };
