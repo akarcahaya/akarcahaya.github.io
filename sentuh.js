@@ -2,17 +2,17 @@
 // Touch: grass and leaves make way for whoever walks through them and spring back, and everything
 // hard stops the body where it really stands, read from the shape itself.
 'use strict';
-const CELL = .1, REACH = 14, TOUCH = { value: Array.from({ length: REACH }, () => new D3.Vector4(0, 0, 0, 0)) }, STIR = { value: 0 }, DEPAN = { value: new D3.Vector4(0, 0, 1, 0) }; // DEPAN: what a scene looks at, how wide, how much: green before it folds away
+const CELL = .1, REACH = 14, TOUCH = { value: Array.from({ length: REACH + JEJAK_N }, () => new D3.Vector4(0, 0, 0, 0)) }, STIR = { value: 0 }, DEPAN = { value: new D3.Vector4(0, 0, 1, 0) }; // DEPAN: what a scene looks at, how wide, how much: green before it folds away
 const LIPAT = 'float tb=uF.w*smoothstep(uF.y+.75,uF.y+1.15,ip.z)*(1.-step(uF.y+11.,ip.z))*(1.-smoothstep(uF.z*.8,uF.z,abs(ip.x-uF.x)));';
 let MARK = [], rustled = 0, bumped = 0;
 // ---- soft things: the cards of grass, flowers and leaves ---------------------------------------------
 // Grass bows away from the feet; leaves are carried out of the body and shiver while it moves
-const PART = leaf => `vec3 part=vec3(0.);if(ip.y>-.5&&ip.y<${leaf ? '2.7' : '.5'})for(int i=0;i<${REACH};i++){vec4 u=uT[i];if(u.w<=0.)continue;vec2 d=ip.xz-u.xy;float l=length(d)+.001;` + (leaf
+const PART = leaf => `vec3 part=vec3(0.);if(ip.y>-.5&&ip.y<${leaf ? '2.7' : '.5'})for(int i=0;i<${leaf ? REACH : REACH + JEJAK_N};i++){vec4 u=uT[i];if(u.w<=0.)continue;vec2 d=ip.xz-u.xy;float l=length(d)+.001;` + (leaf
   ? `float r=u.z*1.12,k=clamp((r-l)/r,0.,1.)*u.w*(1.-smoothstep(1.9,2.7,ip.y));part.xz+=d/l*k*r;part.y-=k*.12;float s=u.w*uS*(1.-smoothstep(r,r*1.9,l));part.x+=s*.05*sin(uW*22.+ip.x*9.+ip.y*7.);part.y+=s*.03*sin(uW*27.+ip.z*11.);}`
-  : `float k=(1.-smoothstep(u.z*.3,u.z,l))*u.w;part.xz+=d/l*k*.52*uv.y;part.y-=k*.27*uv.y;}`);
+  : `float k=(1.-smoothstep(u.z*.3,u.z,l))*u.w;part.xz+=d/l*k*.52*uv.y;part.y-=k*.27*uv.y;if(i>=${REACH}){part.y-=k*.16*uv.y;vColor.rgb*=1.-k*.34;}}`) + (leaf ? `part.x+=${POHON_AYUN};` : '');
 function parting(s, leaf) {
-  s.uniforms.uT = TOUCH; s.uniforms.uS = STIR; s.uniforms.uF = DEPAN;
-  s.vertexShader = `uniform vec4 uT[${REACH}];uniform float uS;uniform vec4 uF;\n` + s.vertexShader.replace('#include <project_vertex>', PART(leaf) + (leaf ? LIPAT + 'transformed*=1.-tb;' : '') + '\nvec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.xyz+=part;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;');
+  s.uniforms.uT = TOUCH; s.uniforms.uS = STIR; s.uniforms.uF = DEPAN; s.uniforms.uAn = { value: ANGIN_ };
+  s.vertexShader = `uniform vec4 uT[${REACH + JEJAK_N}];uniform vec2 uAn;uniform float uS;uniform vec4 uF;\n` + s.vertexShader.replace('#include <project_vertex>', PART(leaf) + (leaf ? LIPAT + 'transformed*=1.-tb;' : '') + '\nvec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.xyz+=part;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;');
 }
 const mark = (x, z, r, w = 1, l = .9) => { MARK.push({ x, z, r, w, l, t: 0 }); if (MARK.length > 6) MARK.shift(); };
 function touching(dt) { bendaStep(dt); DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d + 1.5, FILM && KAM.a.d < .9 ? KAM.k : DEPAN.value.w * .9 < .02 ? 0 : DEPAN.value.w * .9); // who is pressing on the green right now, and where it is still springing back
@@ -20,7 +20,7 @@ function touching(dt) { bendaStep(dt); DEPAN.value.set(KAM.x, KAM.z, 7 * KAM.d +
   add(H.x, H.z + .06, R, Math.max(0, 1 - H.y * 1.4)); if (state.f.kiru) add(PET.x, PET.z + .05, R * [.55, .7, 1][stage()] * (KIRU.big || 1), 1);
   for (const f of FOES) if (!f.dead && !(f.in > 0) && Math.abs(f.x - look.x) < 11 && n < REACH - MARK.length) add(f.x, f.z + .05, R * KIND[f.k].wide * 1.15, Math.max(0, 1 - (f.y || 0)));
   for (const m of MARK) { m.t += dt; const p = m.t / m.l; add(m.x, m.z, m.r, m.w * Math.exp(-p * 3) * (.72 + .28 * Math.cos(p * 15))); } MARK = MARK.filter(m => m.t < m.l);
-  while (n < REACH) T[n++].w = 0; const v = Math.min(1, Math.hypot(H.vx, H.vz) / 3 + (H.act === 'strike' || H.act === 'dodge' ? .6 : 0)); STIR.value += (v - STIR.value) * Math.min(1, dt * 7);
+  while (n < REACH) T[n++].w = 0; jejakRumput(dt, T, REACH); const v = Math.min(1, Math.hypot(H.vx, H.vz) / 3 + (H.act === 'strike' || H.act === 'dodge' ? .6 : 0)); STIR.value += (v - STIR.value) * Math.min(1, dt * 7);
 }
 // ---- hard things ----------------------------------------------------------------------------------
 const cellAt = (B, x, z) => { const i = Math.round((x - B.x) / CELL), j = Math.round((z - B.z) / CELL); return i < 0 || j < 0 || i >= B.w || j >= B.h ? -1 : j * B.w + i; };
@@ -29,7 +29,7 @@ function shapes(G) { // where trunks, stones, walls and leaves stand at the heig
   const skip = new Set([A.out.egg, A.out.gate, A.out.relic, A.out.heart].filter(Boolean)), a = new D3.Vector3(), b = new D3.Vector3(), c = new D3.Vector3(), M = new D3.Matrix4();
   const walk = o => { if (skip.has(o) || o.userData.flat || o.userData.lewat) return; for (const q of o.children) walk(q); if (!o.isMesh || Array.isArray(o.material) || o.material.isShaderMaterial) return; o.updateWorldMatrix(true, false);
     if (o.isInstancedMesh) { if (!o.material.leafy) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const y = M.elements[13]; if (y < .1 || y > 1.7) continue; for (let u = -2; u < 3; u++) for (let v = -2; v < 3; v++) { const k = cellAt(B, M.elements[12] + u * CELL, M.elements[14] + v * CELL); if (k >= 0 && B.leaf[k] < 9) B.leaf[k]++; } } return; }
-    const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, at = (v, i) => v.fromBufferAttribute(P, I ? I.getX(i) : i).applyMatrix4(o.matrixWorld);
+    const polos = o.geometry.userData.padat, P = polos || o.geometry.attributes.position, I = polos ? null : o.geometry.index, n = I ? I.count : P.count, at = (v, i) => v.fromBufferAttribute(P, I ? I.getX(i) : i).applyMatrix4(o.matrixWorld);
     for (let i = 0; i < n; i += 3) { at(a, i); at(b, i + 1); at(c, i + 2); const lo = Math.min(a.y, b.y, c.y), hi = Math.max(a.y, b.y, c.y); if (hi < .3 || lo > 3.2) continue; const far = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a));
       if (hi > Y2) { const s = Math.min(60, Math.ceil(far / (CELL * 1.6)) || 1); for (let u = 0; u <= s; u++) for (let v = 0; v <= s - u; v++) { const p = u / s, q = v / s, r = 1 - p - q, y = a.y * r + b.y * p + c.y * q; if (y > Y2 && y < 3.2) { const k = cellAt(B, a.x * r + b.x * p + c.x * q, a.z * r + b.z * p + c.z * q); if (k >= 0) top[k] = 1; } } }
       if (lo > 1.75) continue; const s = Math.min(160, Math.ceil(far / (CELL * .8)) || 1);
