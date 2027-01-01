@@ -3,7 +3,7 @@
 // for three seconds without a scratch, and then gives all of it back at once. Also the late loading of the armour's pictures.
 'use strict';
 const BENTENG = { cbenteng: 1, kbbenteng: 1 }, bentengT = { get T() { return tune.benteng_lama + .75; } };
-for (const [id, job, n, d] of [['cbenteng', undefined, 'Benteng Cahaya', 'Berdiri di balik perisai menara. Semua pukulan ditahan tanpa luka, lalu dilepas kembali sebagai ledakan cahaya. Tekan serang untuk melepas lebih cepat.'], ['kbbenteng', 'bara', 'Benteng Bara', 'Pedang ditancapkan dan zirah mengunci. Semua pukulan ditelan tanpa luka, lalu dilepas kembali sebagai ledakan api. Tekan serang untuk melepas lebih cepat.']]) JURUS[id] = Object.defineProperty({ job, c: 3, r: 1, n, d, at: 1 }, 'T', { get: () => bentengT.T, enumerable: true });
+for (const [id, job, n, d] of [['cbenteng', undefined, 'Benteng Cahaya', 'Senjata ditancapkan dan zirah mengunci. Semua pukulan ditahan tanpa luka, lalu dilepas kembali sebagai ledakan cahaya. Tekan serang untuk melepas lebih cepat.'], ['kbbenteng', 'bara', 'Benteng Bara', 'Pedang ditancapkan dan zirah mengunci. Semua pukulan ditelan tanpa luka, lalu dilepas kembali sebagai ledakan api. Tekan serang untuk melepas lebih cepat.']]) JURUS[id] = Object.defineProperty({ job, c: 3, r: 1, n, d, at: 1 }, 'T', { get: () => bentengT.T, enumerable: true });
 Object.assign(LEBIH, { cbenteng: 'Sebagian dari pukulan yang ditahan kembali menjadi darahmu.', kbbenteng: 'Setiap pukulan yang ditelan mengisi Baramu.' });
 Object.assign(CERMIN, { cbenteng: 'dinding', kbbenteng: 'dinding' });
 SUSUN.unshift('cbenteng'); SUSUN_BARA.unshift('kbbenteng');
@@ -28,8 +28,8 @@ Object.assign(FINISH, {
   kbbenteng(x, z) { flash(.7); beam(x, z, 3, '#ff9a45', .9, 10); rays(x, 1, z + .3, 8, '#ffc070', .5); rune(x, z, 3.2, AMBER, 1.1, { spin: -1 }); lamp(x, 1.5, z + .7, AMBER, 58, 14, .8); embers(x, z, 3.2, 50, '#ffb050', 1.8); wave(x, .8, z, 1.5, .7); },
 });
 Object.assign(SFX, { j_cbenteng: (t, o) => { pukul('gong', t, .36, o, .8); arpa(t, o, [57, 64, 69, 76], .05, .16); hiss(t, .6, .3, 500, o, 'lowpass', 2400, .03); }, j_kbbenteng: (t, o) => { pukul('gong', t, .4, o, .7); pukul('taiko', t + .02, .6, o, .6); hiss(t, .9, .4, 260, o, 'lowpass', 1700, .04); } });
-function bentengPose() { // the great armour has pictures of its own for this; whoever has not, stands behind the shield
-  const f = H.back ? 'belakang' : 'depan', t = H.t, L = tune.benteng_lama; if (tank3()) return f + '_benteng' + (H.did ? t < L + .4 ? 3 : 2 : t < .14 ? 0 : t < .3 ? 1 : bentengIsi() > .5 || H.telan && clock < H.kataB - .28 ? 3 : 2);
+function bentengPose() { // the great armour has pictures of its own for this; whoever does not wear it, stands behind the shield
+  const f = H.back ? 'belakang' : 'depan', t = H.t, L = tune.benteng_lama; if (zirah3()) return f + '_benteng' + (H.did ? t < L + .4 ? 3 : 2 : t < .14 ? 0 : t < .3 ? 1 : bentengIsi() > .5 || H.telan && clock < H.kataB - .28 ? 3 : 2);
   const b = SH[badan()].b, n = H.did && t < L + .45 ? f + '_jurus15' : f + '8'; return b[n] ? n : b[f + '8'] ? f + '8' : 'depan8';
 }
 function bentengHud(u) { // over his head: how long he still holds, and how much he holds
