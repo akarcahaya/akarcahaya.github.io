@@ -16,7 +16,7 @@ const tuju = (() => {
     jamur: () => { const n = [0, 1, 2, 3, 4].filter(i => state.f['jamur' + i]).length; return n > 4 ? W('nira', 'Bawa Jamur Biru ke Nira') : benda(`Cari Jamur Biru (${n}/5)`, ['jamur0', 'jamur1', 'jamur2', 'jamur3', 'jamur4']); },
     emas: () => { const n = Math.min(3, state.emas || 0); if (n > 2) return W('sura', 'Ambil hadiah buruan emas di Sura'); const e = FOES.find(o => o.emas && !o.dead && o.hp > 0), t = `Kalahkan monster yang berkilau emas (${n}/3)`; return e ? [t, { at: state.area, x: e.x, z: e.z }] : nest(t, '', 'padang'); },
     buru: () => { const B = state.buru; return !B ? null : B.n >= B.need ? W('sura', 'Ambil hadiah buruan di Sura') : nest(`Buruan Sura: ${KIND[B.k].n} (${B.n}/${B.need})`, B.k, rumahnya(B.k)); },
-    zirah3: () => goalZirah(), janji: () => goalCerita(), resep: () => goalCerita(), perak: () => goalCerita() };
+    zirah3: () => goalZirah(), tempaan: () => ['Bantu Bram di landasannya', { at: 'padang', x: LANDAS_T[0] + 1.3, z: LANDAS_T[1] + .3 }], luncur: () => ['Cari kereta luncur di samping pondok Tala', { at: 'lembah', x: -21.8, z: -.3 }], ceruk: () => ['Cari lubang di dinding belakang Rawa Spora', { at: 'rawa', x: PINTU_CERUK[0], z: PINTU_CERUK[1] + 1.2 }], janji: () => goalCerita(), resep: () => goalCerita(), perak: () => goalCerita() };
   const usai = id => id === 'buru' ? !state.buru : !!state.f[id];
   function pilihan() { // the goal that was chosen, or null when the story leads
     const T = ada(); if (!T || KETAT()) return null; if (T.k === 'titik') return [T.n ? `Menuju ${T.n}` : 'Menuju titik di peta', { at: T.at, x: T.x, z: T.z }];

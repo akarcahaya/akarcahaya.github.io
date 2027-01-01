@@ -66,7 +66,7 @@ function bangunDermaga(S) {
 }
 function dermagaDraw(t, dt) { // the sea, the gates, the boat; and the boat that waits at home
   if (state.area === 'bakau') return bakauDraw(t, dt); if (state.area === 'karam' || state.area === 'mercu') return karamDraw(t, dt);
-  if (state.area === 'pesisir') return pesisirDraw(t); if (state.area === 'selat') return selatDraw(t, dt);
+  if (state.area === 'pesisir') return pesisirDraw(t); if (state.area === 'selat') return selatDraw(t, dt); { const m = mainDi(); if (m) return m.draw(t, dt); }
   const D = WORLD.dermaga; if (!D) return; const k = halus(Math.max(0, Math.min(1, (13.35 - LAUT.z) / .8))), y = -.5 + k * .55; AIRLAUT_.uG.value = LAUT.z + .62 * (1 - k); D.laut.position.y = LAUT_DI.dermaga = y; if (!(FILM && FILM.kapal)) ayunKapal(D.P, LABUH_.dermaga, y + .16, t); ayunKapal(D.P2, LABUH_.selatan, y + .16, t + 2); // one sea: first it fills up to the rim of the land, then it comes in
   D.pintu.forEach((q, i) => { const mau = state.f['pintu' + i] ? 1 : state.f.pintu2a && i === 2 ? .45 : 0; q.u = q.u === undefined ? mau : q.u + (mau - q.u) * Math.min(1, dt * 1.4); q.G.position.y = q.u * .95; q.K.rotation.z = q.u * 7; q.l.intensity = q.u * 7; });
 }

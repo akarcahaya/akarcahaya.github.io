@@ -58,5 +58,5 @@ function buildRawa(S) {
   // lily pads and their lights on the water
   const pad = new D3.MeshLambertMaterial({ color: '#4f8f56', emissive: '#12352a' }), bud = glowM('#8dffe0', 1.3); for (const p of A.ponds) for (let i = 0; i < 9; i++) { const a = dr() * 6.283, r = Math.sqrt(dr()) * .78, x = p.x + Math.cos(a) * r * p.rx, z = p.z + Math.sin(a) * r * p.rz, q = put(S, new D3.CircleGeometry(.2 + dr() * .16, 9, .3, 5.7), pad, 0); q.rotation.x = -Math.PI / 2; q.position.set(x, -.52, z); if (i % 3 === 0) { const b = put(S, new D3.OctahedronGeometry(.08), bud, 0); b.position.set(x, -.42, z); } }
   flowers(S, [...Array(24)].map(() => [(dr() * 2 - 1) * A.w, A.z0 + dr() * (A.z1 - A.z0), 1.1 + dr(), 20]), ['#a8ffe4', '#d9b8ff']); foliage(S, [...Array(30)].map(() => hid((dr() * 2 - 1) * A.w, A.z0 + dr() * (A.z1 - A.z0), 1.1 + dr() * .9)), LEAFK, 13, .8, { hid: 1 });
-  const f = finds(S); flush(S); return Object.assign(f, { bells, jerat });
+  const f = finds(S); pintuCeruk(S); flush(S); return Object.assign(f, { bells, jerat });
 }
