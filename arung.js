@@ -2,7 +2,7 @@
 // Penjaga Pasang: Arung, the last Keeper of the south, who holds the sea and has forgotten how hands open.
 // His last third tears the floor in two: the Paladin stands in the west, Nira in the east, and his chain looks for whoever is not being played.
 'use strict';
-const ARUNG_ = 'Arung', JANGKAR_ = [[-6.4, 2.2], [10.4, 2.2]], AR = { on: null, x: 2, z: 2.4, belah: 0, naik: 0, jk: [0, 0], kena: [0, 0], ayun: 0, pose: null, fig: null, incar: null, seret: null };
+const ARUNG_ = (ORANG.Arung = 'arung', 'Arung'), JANGKAR_ = [[-6.4, 2.2], [10.4, 2.2]], AR = { on: null, x: 2, z: 2.4, belah: 0, naik: 0, jk: [0, 0], kena: [0, 0], ayun: 0, pose: null, fig: null, incar: null, seret: null };
 KIND.arung = { s: 'pasukanpasang', i: 0, r: .8, h: 3.3, es: 0, n: 'Penjaga Pasang', wide: 1.4, big: 1, boss: 1 }; TINGKAT_BOS.arung = 34; BAHAN_BUNYI.arung = 'besi'; SERU_.arung = ['perak', .74, 1.3]; seruKan('arung');
 LAWAN.arung = { n: 'Penjaga Pasang', bab: 4, h: 'pitasekar', ada: () => state.f.arungusai }; BALA.arung = { l: [34, 11.2], w: [['belutjala', 'lenteraan'], ['pintuan'], ['botolan', 'belutjala']] }; PANGGIL_.arung = 'Yang tenggelam ikut berbaris!';
 Object.assign(BARANG, { pitasekar: { k: 'aksesori', n: 'Pita Sekar', d: () => 'Pita biru yang diikat satu kali, longgar, supaya mudah dibuka. Yang memakainya lebih cepat pulih, dan lebih ringan melangkah.', mpt: () => tune.pita_mpt, regen: () => tune.pita_pulih, speed: () => tune.pita_laju } });

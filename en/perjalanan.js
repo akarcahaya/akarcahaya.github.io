@@ -36,7 +36,7 @@ function potret_() { // the screen as it is now, held still: a phone needs a mom
 function curtain(id) { // hang the picture and set the two runners off
   const s = stage(); $('fn').textContent = LANDS[id].name; $('fn').append(Object.assign(document.createElement('small'), { textContent: `Level ${tingkat('', 0, id)} monsters` })); $('ft').textContent = LANDS[id].sela ? LANDS[id].sub : TIPS[state.tip = ((state.tip ?? -1) + 1) % TIPS.length]; // the short roads are crossed too fast to read a tip
   potret_(); strip($('fp'), pakaian, SH[badan()].b, [...Array(12)].map((_, i) => 'depan_lari' + i), 210, 206, dressed);
-  strip($('fk'), lembar().im, lembar().b, larinya(), 210, 206, s + (state.w || '')); $('fk').parentNode.hidden = !state.f.kiru;
+  const J_ = punyaK('lari0'), K_ = J_ ? SH['pasukankiru' + tubuhKiru()] : lembar(); strip($('fk'), K_.im, K_.b, larinya(), 250, 206, s + (state.w || '') + J_); $('fk').parentNode.classList.toggle('lebar', J_); $('fk').parentNode.hidden = !state.f.kiru;
   const f = $('f'); f.classList.toggle('kiri', H.right < 0); f.classList.remove('on', 'jalan', 'tampak'); void f.offsetWidth; f.classList.add('on', 'jalan'); document.body.classList.add('pindah'); f.setAttribute('aria-hidden', 'false');
 }
 async function travel(id, x, z) {

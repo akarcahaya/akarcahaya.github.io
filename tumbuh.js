@@ -31,11 +31,11 @@ function besarkan(w) { // one step in age, or another form
 }
 // ---- the pictures of each form ------------------------------------------------------------------------------------
 const lembar = () => stage() === 2 && state.w ? SH.wujud : SH.kiru; // the sheet he is drawn from now
-const larinya = () => [0, 1, 2, 3].map(i => stage() === 2 && state.w ? state.w + (4 + i) : 'kiru_lari' + (stage() * 4 + i));
+const larinya = () => punyaK('lari0') ? [0, 1, 2, 3, 4, 5, 6, 7].map(i => `${tubuhKiru()}_lari${i}`) : [0, 1, 2, 3].map(i => stage() === 2 && state.w ? state.w + (4 + i) : 'kiru_lari' + (stage() * 4 + i));
 const mukaKiru = () => stage() === 2 && state.w ? ['wujud', state.w + '_muka'] : (n => [SHEETS.wajah[n] ? 'wajah' : 'potret', n])('kiru' + (stage() ? stage() + 1 : 0));
-function bulu() { if (!KIRU) return; const q = lembar(); KIRU.b = q.b; KIRU.w = q.w; KIRU.h = q.h; KIRU.m.map = KIRU.m.emissiveMap = KIRU.a.material.map = KIRU.c.material.map = q.map; }
-function gaya(w) { // a grown form has poses of its own; w is its name
-  const P = PET, n = P.sakit > 0 ? 3 : P.howl > 0 ? w === 'perisai' ? P.howl > .3 ? 2 : 1 : 10 : P.tahan > 0 ? 1 : P.act === 'leap' ? P.t < .16 ? 8 : w === 'taring' && P.seri > 0 && P.t > .55 ? 2 : 9 : P.y > .05 ? 9 : P.happy > 0 || clock - P.since > 3.5 && !P.obat ? 11 : P.ph ? 4 + (P.ph | 0) % 4 : P.obat > 0 ? 1 : -1; return n < 0 ? `${w}_diam${(clock / 1.7 * 8 | 0) % 8}` : w + n;
+function bulu(q = lembar()) { if (!KIRU) return; KIRU.b = q.b; KIRU.w = q.w; KIRU.h = q.h; KIRU.m.map = KIRU.m.emissiveMap = KIRU.a.material.map = KIRU.c.material.map = q.map; }
+function gaya(w, j, L_) { // a grown form has poses of its own; w is its name
+  const P = PET; if (j && !(P.sakit > 0 || P.howl > 0 || P.tahan > 0)) return j; const n = P.sakit > 0 ? 3 : P.howl > 0 ? w === 'perisai' ? P.howl > .3 ? 2 : 1 : 10 : P.tahan > 0 ? 1 : P.act === 'leap' ? P.t < .16 ? 8 : w === 'taring' && P.seri > 0 && P.t > .55 ? 2 : 9 : P.y > .05 ? 9 : P.happy > 0 || clock - P.since > 3.5 && !P.obat ? 11 : P.ph && !L_ ? 4 + (P.ph | 0) % 4 : P.obat > 0 ? 1 : -1; return n < 0 ? `${w}_diam${(clock / 1.7 * 8 | 0) % 8}` : w + n;
 }
 // ---- what each form does in a fight -----------------------------------------------------------------------------------
 const wujud = k => stage() === 2 && state.w === k;

@@ -28,7 +28,7 @@ function muatPasukan(k, ke = 0) {
   s.onload = () => { const im = new Image(); im.onload = () => { SH[k] = { b: SHEETS[k], w: im.width, h: im.height, im, map: sheetTex(im) }; delete PICS[k]; MUAT_[k] = 0; for (const f of FOES) if (f.fig.tunggu === k) { const big = f.fig.big; f.fig = figure(k); f.fig.big = big; if (f.emas) f.fig.m.color.set('#ffd880'); f.in = .85; } }; im.onerror = gagal; im.src = PICS[k]; }; s.onerror = gagal; s.src = `assets/${k}.js`; document.head.append(s);
 }
 const siapPasukan = id => { for (const n of LEMBARAN[id] || []) muatPasukan('pasukan' + n); };
-const gambarTunggu = k => { muatPasukan(k); const diam = () => {}; return { tunggu: k, busy: 1, big: 1, k: '', u: { value: 0 }, m: { color: { set: diam } }, hide: diam, show: diam, glow: diam, move: diam, kick: diam }; }; // stands in until the sheet is here; its owner keeps arriving
+const gambarTunggu = k => { muatPasukan(k); const diam = () => {}; return { tunggu: k, busy: 1, big: 1, k: '', u: { value: 0 }, m: { color: { set: diam, copy: diam } }, a: {}, c: {}, o: {}, hide: diam, show: diam, glow: diam, move: diam, kick: diam }; }; // stands in until the sheet is here; its owner keeps arriving
 const sosokDi = (o, k) => o.fig && !(o.fig.tunggu && SH[k]) ? o.fig : o.fig = figure(k); // one that stood in gives its place to the real one, however slow the line is
 // ---- what they share ---------------------------------------------------------------------------------------------------------------
 const sebaris = (f, r) => FOES.filter(o => o !== f && o.on && o.hp > 0 && !o.uji && !(o.in > 0) && !(o.rebah > 0) && dist(o, f) < r), gairah = f => f.semangat > 0 ? KIND[f.k].boss ? tune.semangat_bos : tune.semangat_kuat : 1;
