@@ -3,7 +3,7 @@
 // at whatever is within reach, and feet that follow the road to the next goal. Nothing here is free: the flasks come out of
 // the bag, every blow costs its breath, and dodging, guarding and skills stay with the player.
 'use strict';
-const PINTU_ = ['Naik', 'Turun', 'Masuk', 'Ke utara'];
+const PINTU_ = ['Naik', 'Turun', 'Masuk', 'Ke utara', 'Naik perahu', 'Berlayar ke selatan'];
 const oto = (() => {
   const KEEP = 'akar-cahaya-oto', PILIH_ = [0, 30, 50, 70], sah = q => ({ m: PILIH_.includes(q && +q.m) ? +q.m : 0, b: PILIH_.includes(q && +q.b) ? +q.b : 0, s: q && q.s ? 1 : 0 });
   let P = sah(), own = 0, minum = 0, jalan = 0, J = null, sia = 0; const letak = {}; // P: red and blue flask at how many percent, blade; J: the way being walked
@@ -33,10 +33,10 @@ const oto = (() => {
     const f = dekatLawan(6); if (!f) sia = 0; else if (P.s && sia < 5) { const d = dist(H, f); sia = d > 2 ? sia + dt : 0; J = null; return d > 1.5 ? [(f.x - H.x) / d, (f.z - H.z) / d, 0] : null; } // with a blade that swings by itself a fight comes first, and one that keeps away for long is left alone; without it he runs past them
     const g = target(); if (!g) { henti(); return null; } const G = goal()[1], pindah = G.at !== state.area && state.area !== 'puncak', tepi = pindah && Math.abs(g.x) > A.w, tx = tepi ? Math.sign(g.x) * (A.w + 1) : g.x, tz = g.z, rad = tepi ? .5 : tune.oto_dekat;
     if (!tepi && Math.hypot(tx - H.x, tz - H.z) < rad + .15) { const lain = pindah || state.area === 'puncak' && G.at !== 'puncak', p = spots().filter(q => Math.hypot(q[0] - tx, q[1] - tz) < (lain ? 2.4 : 1) && (lain || PINTU_.includes(q[3]))).sort((a, b) => Math.hypot(a[0] - tx, a[1] - tz) - Math.hypot(b[0] - tx, b[1] - tz))[0]; if (p && !(tuju.ada() && tuju.ada().k === 'titik' && !lain)) { J = null; p[4](); return null; } /* a door on the way to another land: he goes through and walks on */ henti('Sampai'); sfx('pick'); return null; }
-    if (!J || J.a !== state.area || Math.hypot(J.x - tx, J.z - tz) > 1 || J.ulang) { const lama = J && J.a === state.area && Math.hypot(J.x - tx, J.z - tz) < 1, macet = J && J.a === state.area ? J.macet : 0, r = cari(tx, tz, rad); J = { a: state.area, x: tx, z: tz, L: r.L, macet, t: 0, px: H.x, pz: H.z, sampai: r.sampai, sisa: r.sisa, coba: lama ? J.coba : 0 }; }
+    if (!J || J.a !== state.area || Math.hypot(J.x - tx, J.z - tz) > 1 || J.ulang) { const lama = J && J.a === state.area && Math.hypot(J.x - tx, J.z - tz) < 1, macet = J && J.a === state.area ? J.macet : 0, r = terbukaAir(() => cari(tx, tz, rad)); J = { a: state.area, x: tx, z: tz, L: r.L, macet, t: 0, px: H.x, pz: H.z, sampai: r.sampai, sisa: r.sisa, coba: lama ? J.coba : 0 }; }
     J.t += dt; if (J.t > 1) { if (Math.hypot(H.x - J.px, H.z - J.pz) < .3) { J.macet++; J.ulang = 1; } else J.macet = Math.max(0, J.macet - .2); J.t = 0; J.px = H.x; J.pz = H.z; if (J.macet > 3) { henti('Jalannya terhalang'); return null; } }
     while (J.L.length > 1 && Math.hypot(J.L[0][0] - H.x, J.L[0][1] - H.z) < .45) J.L.shift(); const q = J.L[0]; if (!q) return null; const a = q[0] - H.x, b = q[1] - H.z, l = Math.hypot(a, b); if (J.L.length === 1 && l < .3) { if (tepi && J.sampai) return [Math.sign(g.x), 0, 0]; if (!J.sampai && J.sisa >= 1 && J.coba < 3) { J.coba++; J.ulang = 1; return null; } /* the search went only part of the way: look again from here */ henti(J.sisa < 2.5 ? 'Sampai' : 'Jalannya terhalang'); return null; }
-    const kejar = f && !P.s && H.g > tune.guard_max * .12; return [a / l, b / l, kejar || J.L.length > 14 && H.g > tune.guard_max * .5 || J.lari && H.g > tune.guard_max * .25 && J.L.length > 8 ? J.lari = 1 : J.lari = 0];
+    if (tungguAir(H.x + a / l * .7, H.z + b / l * .7) || tungguAir(H.x + a / l * 1.4, H.z + b / l * 1.4)) { J.t = 0; J.px = H.x; J.pz = H.z; if (!(clock - J.kata < 6)) { J.kata = clock; kata('Menunggu air'); } return null; } const kejar = f && !P.s && H.g > tune.guard_max * .12; return [a / l, b / l, kejar || J.L.length > 14 && H.g > tune.guard_max * .5 || J.lari && H.g > tune.guard_max * .25 && J.L.length > 8 ? J.lari = 1 : J.lari = 0];
   }
   function langkah(dt) {
     tuju.langkah();

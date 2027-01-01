@@ -84,8 +84,8 @@ function tentaraPose(f) {
 }
 // ---- blows that meet a shield, an oath, or somebody in the middle of helping ---------------------------------------------------------------
 function tentaraTahan(f, n, x, who) { // what is left of the blow; null when it does not count at all
-  if (f.rebah > 0) return null; if (f.k !== 'tamengbara' || f.act === 'daze' || f.goyah || f.act === 'go' && f.did || who > 1) return n; if (Math.sign(x - f.x || 1) !== f.right) { if (!who && !(clock - f.kataB < 1.2)) { f.kataB = clock; say(f.x, 3.3, f.z, 'From behind!', '#ffe27a', 1); } return n * tune.tameng_belakang; }
-  if (H.act === 'plunge' && !who) return n; sfx('block', f); burst(f.x + f.right * .9, 1.3, f.z + .2, 8, '#ffb070', 3); if (!(clock - f.kataB < 1.2)) { f.kataB = clock; say(f.x, 3.3, f.z, 'Blocked by the shield', '#d8c4b0'); } return n * tune.tameng_sisa;
+  if (f.rebah > 0) return null; if (f.k !== 'tamengbara' && f.k !== 'pintuan' || f.act === 'daze' || f.goyah || f.act === 'go' && f.did || who > 1) return n; if (Math.sign(x - f.x || 1) !== f.right) { if (!who && !(clock - f.kataB < 1.2)) { f.kataB = clock; say(f.x, 3.3, f.z, 'From behind!', '#ffe27a', 1); } return n * tune.tameng_belakang; }
+  if (H.act === 'plunge' && !who) return n; sfx('block', f); burst(f.x + f.right * .9, 1.3, f.z + .2, 8, '#ffb070', 3); if (!(clock - f.kataB < 1.2)) { f.kataB = clock; say(f.x, 3.3, f.z, f.k === 'pintuan' ? 'The door takes the blow' : 'Blocked by the shield', '#d8c4b0'); } return n * tune.tameng_sisa;
 }
 function tentaraKena(f, who) { if (f.act !== 'mantra' || who > 1) return; f.act = 'daze'; f.dz = 1; f.t = 0; f.bw = tune.pasukan_jeda; say(f.x, KIND[f.k].h + .3, f.z, 'Interrupted!', '#ffe27a', 1); sfx('perfect', f); H.g = Math.min(tune.guard_max, H.g + tune.putus_sp); if (f.k === 'pelita') for (const o of FOES) if (o.rebah > 0) o.rebah = Math.min(o.rebah, .05); }
 const pelitaNyala = f => FOES.some(o => o.k === 'pelita' && o.on && o.hp > 0 && dist(o, f) < 13);

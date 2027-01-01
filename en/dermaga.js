@@ -10,7 +10,7 @@ LANDS.dermaga = {
   ponds: [], paths: [[[-23, 10.4], [-19, 7.4], [-13, 5.2], [-5, 5], [4, 5.4], [12, 4.8], [22, 5]], [[-11, 5], [-9.4, 8.4]], [[4, 5.4], [4.2, 9]], [[15, 4.9], [17.2, 8.2]]],
   exits: [], start: [-19.4, 8.6], bare: [[-18.4, 3.4, 1.5], [-9.4, 9, 1.6], [4.2, 9.6, 1.6], [17.2, 8.8, 1.6], [-3, 0, 3.4], [10.6, -.6, 3]],
   keep: [[-18.4, 3.4, 2.8], [-9.4, 9, 2.6], [4.2, 9.6, 2.6], [17.2, 8.8, 2.6], [-20, 9.6, 3.4], [-13, 1, 3.6], [-3, 0, 4], [10.6, -.6, 3.6], [-12, 5.4, 2.4], [22.6, -1.6, 2], [1.6, -3.6, 1.8], [-22.4, -2.8, 2], [21.8, 7.4, 1.8]],
-  packs: [{ x: 7, z: 1.6, of: ['kepiting', 'katak'], when: () => state.f.dermaga1 }, { x: 18.6, z: 1, of: ['kepiting', 'kepiting', 'katak'], when: () => state.f.dermaga1 }, { x: 11.4, z: 9.6, of: ['katak', 'spitter', 'katak'], when: () => state.f.dermaga1 }],
+  packs: [{ x: 7, z: 1.6, of: ['pintuan', 'belutjala'], when: () => state.f.dermaga1 }, { x: 18.6, z: 1, of: ['botolan', 'botolan', 'lenteraan'], when: () => state.f.dermaga1 }, { x: 11.4, z: 9.6, of: ['belutjala', 'lenteraan', 'belutjala'], when: () => state.f.dermaga1 }],
   wild: 12.2, chests: [[22.6, -1.6], [-22.4, -2.8]], lore: [[1.6, -3.6], [21.8, 7.4]],
 };
 TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Salt Pier', 36, 93]); TO_.dermaga = 'tempat_dermaga';
@@ -22,8 +22,8 @@ Object.assign(BARANG, {
 });
 STORY2.push(['dermaga0', 'Sail to the Salt Pier'], ['dermaga1', 'The sea rises every night'], ['dermagausai', 'Three sluice gates open again']);
 // ---- the tide -------------------------------------------------------------------------------------------------------------
-const pintuBuka = () => [0, 1, 2].filter(i => state.f['pintu' + i]).length, LAUT = { t: 0, z: 13.4, naik: 0, lama: 0 };
-const pasangKe = () => 7.6 + pintuBuka() * 1.5, terendam = (x, z) => state.area === 'dermaga' && z > LAUT.z + .3, lajuPasang = () => terendam(H.x, H.z) && !H.k && !H.air ? tune.pasang_lambat : 1; // how far in it comes: every open gate holds back a part
+const jalaLaju = () => H.jala > 0 ? tune.jala_lambat : 1, pintuBuka = () => [0, 1, 2].filter(i => state.f['pintu' + i]).length, LAUT = { t: 0, z: 13.4, naik: 0, lama: 0 };
+const pasangKe = () => 7.6 + pintuBuka() * 1.5, terendam = (x, z) => state.area === 'dermaga' && z > LAUT.z + .3 || dalamAir(x, z) || arusDi(x, z), lajuPasang = () => terendam(H.x, H.z) && !H.k && !H.air ? tune.pasang_lambat * jalaLaju() : jalaLaju(); // how far in it comes: every open gate holds back a part
 function lautStep(dt) {
   LAUT.t += dt; const u = LAUT.t / tune.pasang_lama * 6.283, k = halus(Math.max(0, Math.min(1, .5 - Math.cos(u) * .85))), z = lerp(13.4, pasangKe(), k), naik = z < LAUT.z - 1e-4 ? 1 : 0; LAUT.z = z; if (naik && !LAUT.naik && dt) { sfx('dodge', { x: H.x, z: 12 }); if (state.f.dermaga1 && !state.f.dermagausai && LAUT.lama++ < 2) banner('High tide', 'Heavy armour slows down in the water. Nira does not'); } LAUT.naik = naik;
   if (terendam(H.x, H.z) && H.moving && vr() < dt * 16) burst(H.x, .12, H.z + .1, 3, '#d8fbff', 1.5, { l: .4, g: 5 });
@@ -64,14 +64,19 @@ function bangunDermaga(S) {
   const pintu = SLUIS_.map((q, i) => pintuAir(S, q, i)), P = perahuKecil(S); P.scale.setScalar(1.9); P.position.set(PERAHU_.dermaga[0] + 1.4, .05, PERAHU_.dermaga[1] + 1.4); for (const [x, c] of [[-13.4, '#ffbf6a'], [15.4, '#ffbf6a'], [2, '#ffd9a0']]) lampLight(S, x, 2, 1.8, c, 7, 8); const f = finds(S); flush(S); return Object.assign(f, { dermaga: { pintu, P } });
 }
 function dermagaDraw(t, dt) { // the sea, the gates, the boat; and the boat that waits at home
+  if (state.area === 'bakau') return bakauDraw(t, dt);
   if (state.area === 'padang') { if (!state.f.nlatih || FILM) { if (WORLD.perahu) WORLD.perahu.visible = false; return; } if (!WORLD.perahu) { WORLD.perahu = perahuKecil(WORLD.g); WORLD.perahu.scale.setScalar(1.6); } const P = WORLD.perahu, [x, z] = PERAHU_.padang; P.visible = true; P.position.set(x + .5, -.42 + Math.sin(t * 2) * .03, z); P.rotation.set(Math.sin(t * 1.7) * .04, 2.4, 0); return; }
   const D = WORLD.dermaga; if (!D) return; AIRLAUT_.uG.value = LAUT.z; const k = halus(Math.max(0, Math.min(1, (13.2 - LAUT.z) / 4))); D.P.position.y = -.38 + k * .42 + Math.sin(t * 1.9) * .04; D.P.rotation.set(Math.sin(t * 1.6) * .05, .5, Math.sin(t * 2.1) * .05);
   D.pintu.forEach((q, i) => { const mau = state.f['pintu' + i] ? 1 : state.f.pintu2a && i === 2 ? .45 : 0; q.u = q.u === undefined ? mau : q.u + (mau - q.u) * Math.min(1, dt * 1.4); q.G.position.y = q.u * .95; q.K.rotation.z = q.u * 7; q.l.intensity = q.u * 7; });
 }
 // ---- who lives there -----------------------------------------------------------------------------------------------------------
-const RONA_D = { a: new D3.Color('#bfe0e4'), b: new D3.Color('#ffd9b8'), c: new D3.Color('#d4f0d0'), d: new D3.Color('#cfd2f4') };
+Object.assign(ORANG, { [ASIN_]: 'asin', [JALA_]: 'jala', [RIAK_]: 'riak', [KARANG_]: 'karang', Sekar: 'sekar' });
 function wargaDermaga() {
-  if (state.area !== 'dermaga') return; for (const [k, x, z, rona, tutur, roam] of [['penenun', -11, 5.4, 'a', bicaraAsin], ['petani', -5.6, 4, 'b', bicaraJala, [[-5.6, 4], [-7.6, 5.8], [.4, 4.4]]], ['anak', -16, 6.6, 'c', bicaraRiak, [[-16, 6.6], [-14, 4.4], [-18.6, 6.6], [-12.8, 6.8]]], ['kakek', 13, 3.4, 'd', bicaraKarang]]) { const [a, b] = near_(x, z, .3); PEOPLE.push({ k, x: a, z: b, tx: a, tz: b, right: 1, ph: 0, wait: 2 + vr() * 4, i: 0, o: vr() * 6, rona: RONA_D[rona], tutur, roam, nama: { penenun: ASIN_, petani: JALA_, anak: RIAK_, kakek: KARANG_ }[k], fig: figure('warga') }); }
+  if (state.area !== 'dermaga') return; for (const [k, x, z, nama, tutur, roam] of [['asin', -11, 5.4, ASIN_, bicaraAsin], ['jala', -5.6, 4, JALA_, bicaraJala, [[-5.6, 4], [-7.6, 5.8], [.4, 4.4]]], ['riak', -16, 6.6, RIAK_, bicaraRiak, [[-16, 6.6], [-14, 4.4], [-18.6, 6.6], [-12.8, 6.8]]], ['karang', 13, 3.4, KARANG_, bicaraKarang]]) { const [a, b] = near_(x, z, .3); PEOPLE.push({ k, x: a, z: b, tx: a, tz: b, right: 1, ph: 0, wait: 2 + vr() * 4, i: 0, o: vr() * 6, tutur, roam, nama, rupa: poseDermaga, besar: .6, fig: figure('wargalaut') }); }
+}
+function poseDermaga(p, t) { // at work, on the way, in talk, or looking out to sea
+  const k = p.k, c = (t + p.o * 3) % 16, diam = [`${k}_diam${((t / 2.7 + p.o) * 8 | 0) % 8}`], satu = (i, lean, y) => [k + i, y || 0, lean]; if (p.moving) return satu((p.ph / 2 | 0) % 2, 0, (p.ph / 2 | 0) % 2 * .04);
+  if (SAY && ORANG[SAY.lines[SAY.i][0]] === k) return satu(SAY.lines[SAY.i][2] === 1 || SAY.lines[SAY.i][2] === 2 ? 3 : 2); if (SERBU) return satu(3); if (k === 'asin') return c < 7 ? satu(0, Math.sin(t * 2.4) * .035) : diam; if (k === 'riak' && Math.hypot(p.x - H.x, p.z - H.z) < 3) return satu(2, 0, Math.abs(Math.sin(t * 5)) * .16); return !state.f.dermagausai && c > 12 ? satu(3) : diam;
 }
 function bicaraAsin() {
   const f = state.f, n = pintuBuka();
@@ -84,7 +89,7 @@ const bicaraJala = () => talk([[JALA_, state.f.dermagausai ? 'My nets are full a
 const bicaraRiak = () => talk([[RIAK_, state.f.dermagausai ? 'I have a floor again! Want to see it? It is only a floor, but it is mine.' : 'My room is on the roof now. Mbok says the other children are jealous. But there are no other children.'], ...(state.f.kiru ? [[KIRU_, 'Kirr?', 1]] : [])]);
 const bicaraKarang = () => talk([[KARANG_, state.f.pintu2 ? 'The southern Keepers used to wear the same crest as you. They marched into their city, and the water went in after them.' : 'There used to be people in armour like yours in the south. They told the sea to leave every morning. One day, someone told it to stay.']]);
 // ---- the three gates ------------------------------------------------------------------------------------------------------------
-const RAMAI_ = [[['katak', 'kepiting'], ['kepiting', 'katak', 'spitter']], [['katak', 'katak', 'spitter'], ['prowler', 'katak', 'perawat']], [['kepiting', 'kepiting'], ['prowler', 'kepiting', 'katak'], ['golem', 'katak', 'perawat']]];
+const RAMAI_ = [[['belutjala', 'botolan'], ['pintuan', 'lenteraan']], [['lenteraan', 'belutjala'], ['botolan', 'botolan', 'lenteraan']], [['pintuan', 'belutjala'], ['botolan', 'belutjala', 'lenteraan'], ['pintuan', 'pintuan', 'lenteraan']]];
 function pintuBerbunyi(i) { flag('pintu' + i); save(); shake = .4; sfx('slam'); ringAt(SLUIS_[i][0], SLUIS_[i][1], 7, 1.1, '#8ff0ff').soft = 1; burst(SLUIS_[i][0], .8, SLUIS_[i][1] + .4, 60, '#bff6ff', 4.4, { l: .9, g: 5 }); coins(120); const n = pintuBuka(); banner(`Sluice gates open: ${n} of 3`, n > 2 ? 'Tell Mbok Asin' : 'The water now stops further from the houses'); }
 function putarPintu(i) {
   const f = state.f, [x, z] = SLUIS_[i], nira = !!H.k, ganti = TOUCH_ ? 'Touch your friend\'s face to switch' : 'Press X to swap characters', no = (w, s, m) => talk([[w, s, m]], () => banner('This is a job for your friend', ganti)), jaga = then => serbu('Guard the sluice gate', x, z - 2.6, RAMAI_[i], A.wild, then);
@@ -95,15 +100,16 @@ function putarPintu(i) {
   if (nira) return no(NIRA_, 'I took care of the root. The rest is muscle.', 3); laku('lentera', x); jaga(() => pintuBerbunyi(2));
 }
 function suratSekar() {
-  shake = .2; talk([['', 'The water under the pier draws back, and back, until it shows a post Riak has never seen in all their life.'], [RIAK_, 'Mbok! There is a bottle on the post! It is tied on!'], [NIRA_, 'The same wax. The same knot. She always ties it twice, because the first one is for herself.', 2], ['', '"Little Nira. If you are reading this, you are old enough not to obey. Do not follow me to the city. This sea is not angry. It is only held too tightly. Sekar."'], [NIRA_, 'She knew I would come.', 1], [HERO_, 'And she knew you would not obey.'], [KARANG_, 'Held too tightly. Only one person can hold the sea. He wears the same crest as you, Keeper, and he never learned to let go.'], [KIRU_, 'Kirr...', 2], ['', 'To the south, across the bay, a forest stands upside down. Its roots are on top. It has just opened a single gap.']], () => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('The Salt Pier is safe', 'The Upside-Down Mangroves are being built. More to come'); });
+  shake = .2; talk([['', 'The water under the pier draws back, and back, until it shows a post Riak has never seen in all their life.'], [RIAK_, 'Mbok! There is a bottle on the post! It is tied on!'], [NIRA_, 'The same wax. The same knot. She always ties it twice, because the first one is for herself.', 2], ['', '"Little Nira. If you are reading this, you are old enough not to obey. Do not follow me to the city. This sea is not angry. It is only held too tightly. Sekar."'], [NIRA_, 'She knew I would come.', 1], [HERO_, 'And she knew you would not obey.'], [KARANG_, 'Held too tightly. Only one person can hold the sea. He wears the same crest as you, Keeper, and he never learned to let go.'], [KIRU_, 'Kirr...', 2], ['', 'To the south, across the bay, a forest stands upside down. Its roots are on top. It has just opened a single gap.']], () => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('The Salt Pier is safe', 'Another boat waits at the eastern pier. It faces south'); });
 }
 // ---- the boat, the next step ----------------------------------------------------------------------------------------------------
-const berlayar = ke => { sfx('dodge'); const d = ke === 'dermaga'; travel(ke, d ? -19.4 : 3.9, d ? 8.8 : 10.9); };
+const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -23.4, 7.6); const d = ke === 'dermaga', t = d && state.area === 'bakau'; travel(ke, t ? 12.4 : d ? -19.4 : 3.9, t ? 10.2 : d ? 8.8 : 10.9); };
 function spotsDermaga(o) {
+  spotsBakau(o);
   const f = state.f, [x, z] = PERAHU_.padang; if (state.area === 'padang' && f.nlatih) o.push([x - 1.5, z, 1.7, 'Take the boat', () => berlayar('dermaga')]); if (state.area !== 'dermaga') return; o.push([-18.4, 4.1, 1.8, 'Rest', rest]); if (SERBU) return; o.push([PERAHU_.dermaga[0], PERAHU_.dermaga[1], 1.7, 'Go home', () => berlayar('padang')]); SLUIS_.forEach(([a, b], i) => { if (!f['pintu' + i]) o.push([a, b + .7, 1.9, f.dermaga1 ? 'Open the gate' : 'Look', () => putarPintu(i)], [a, b - .7, 1.7, f.dermaga1 ? 'Open the gate' : 'Look', () => putarPintu(i)]); });
 }
 function goalDermaga() {
-  const f = state.f, D = (x, z) => ({ at: 'dermaga', x, z }); if (!f.nlatih) return null; if (state.area !== 'dermaga') return f.dermagausai ? null : [f.dermaga0 ? 'Return to the Salt Pier by the boat in the village pond' : 'Take the little boat in the village pond', { at: 'padang', x: PERAHU_.padang[0] - 1.6, z: PERAHU_.padang[1] }];
+  const f = state.f, D = (x, z) => ({ at: 'dermaga', x, z }); if (!f.nlatih) return null; { const g = goalBakau(); if (g) return g; } if (state.area !== 'dermaga') return f.dermagausai ? null : [f.dermaga0 ? 'Return to the Salt Pier by the boat in the village pond' : 'Take the little boat in the village pond', { at: 'padang', x: PERAHU_.padang[0] - 1.6, z: PERAHU_.padang[1] }];
   if (!f.dermaga1) return ['Talk to Mbok Asin', D(-11, 6)]; const q = SLUIS_.map((p, i) => [p, i]).filter(p => !f['pintu' + p[1]]).sort((a, b) => Math.abs(a[0][0] - H.x) - Math.abs(b[0][0] - H.x))[0]; if (q) return [`Open the sluice gate ${['that is heavy, with the Paladin', 'that is bound by roots, with Nira', f.pintu2a ? 'that is left, with the Paladin' : 'that is left, Nira first'][q[1]]} (${pintuBuka()}/3)`, D(q[0][0], q[0][1] - 1)];
   return f.dermagausai ? ['Take the boat back to the village', D(-19.8, 10)] : ['Tell Mbok Asin', D(-11, 6)];
 }

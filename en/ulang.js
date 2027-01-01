@@ -7,7 +7,7 @@ let ULANG = null; const LAWAN = { // bosses in order: what the first victory giv
 };
 const menangKe = k => (state.ulang || {})[k] | 0;
 function daftarUlang(bab) {
-  if (!bab) return pilih('"I remember everyone who ever fell in this realm. Here they are as strong as your fear. Who?"', [['Chapter 1: The Cracked Heart', 'Three memories', () => daftarUlang(1)], ['Chapter 2: The Ember Crater', 'Five memories', () => daftarUlang(2)], ...state.f.zirah3 || state.f.musimusai ? [['Chapter 3: The Last Season', state.f.zirah3 && state.f.musimusai ? 'Two memories' : 'One memory', () => daftarUlang(3)]] : [], ['Not now', 'Back to the lake', () => {}]]);
+  if (!bab) return pilih('"I remember everyone who ever fell in this realm. Here they are as strong as your fear. Who?"', [['Chapter 1: The Cracked Heart', 'Three memories', () => daftarUlang(1)], ['Chapter 2: The Ember Crater', 'Five memories', () => daftarUlang(2)], ...state.f.zirah3 || state.f.musimusai ? [['Chapter 3: The Last Season', state.f.zirah3 && state.f.musimusai ? 'Two memories' : 'One memory', () => daftarUlang(3)]] : [], ...state.f.karangusai ? [['Chapter 4: The Sea That Will Not Ebb', 'One memory', () => daftarUlang(4)]] : [], ['Not now', 'Back to the lake', () => {}]]);
   pilih('They are stronger than before, and never below your level.', [...Object.entries(LAWAN).filter(q => q[1].bab === bab && (!q[1].ada || q[1].ada())).map(([k, o]) => [o.n, menangKe(k) ? `Won ${menangKe(k)} times` : `First reward: ${BARANG[o.h].n}`, () => mulaiUlang(k)]), ['Back', 'Choose another chapter', () => daftarUlang()]]);
 }
 function oborTelaga(on) { // the moth only comes down where a flame is
