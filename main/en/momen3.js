@@ -22,10 +22,10 @@ const duduk = (x, z, right = 1) => { const o = TIM.lain; if (!o) return; const q
 const orangnya = (k, x, z, right) => { const p = PEOPLE.find(q => q.k === k); if (p) { p.x = p.tx = x; p.z = p.tz = z; p.right = right; p.wait = 99; p.ph = 0; } return p; };
 // ---- a day and a night on the water -----------------------------------------------------------------------------------------------
 function momenTiba(usai) {
-  const P = WORLD.dermaga.P, px = P.position.x, pz = P.position.z, sk = P.scale.x, N = niraMain(0, 0); let u = 0, naik = 1, jalan = null; const L_ = P.children.find(q => q.geometry && q.geometry.type === 'OctahedronGeometry'), ly = L_ ? L_.position.y : 0; if (L_) { L_.scale.setScalar(.42); L_.position.y = .9; }
-  const diAtas = () => { const x = P.position.x, z = P.position.z, y = P.position.y; H.x = x + .1; H.z = z + .1; H.y = y + .34; N.x = x + 1.45; N.z = z - .02; N.y = y + .36; PET.x = x - 1.95; PET.z = z + .02; PET.y = y + .5; PET.right = H.right = N.right = -1; };
+  const P = WORLD.dermaga.P, N = niraMain(0, 0); let u = 0, naik = 1, jalan = null;
+  const diAtas = () => { const x = P.position.x, z = P.position.z, y = P.position.y; H.x = x + .55; H.z = z + .14; H.y = y + .32; N.x = x + 2.2; N.z = z + .1; N.y = y + .32; PET.x = x - 1.75; PET.z = z + .1; PET.y = y + .32; PET.right = H.right = N.right = -1; };
   const gambar = (t, dt) => {
-    FILM.duduk = naik; if (naik) { u = Math.min(1, u + dt / 15); LAUT.t = 0; LAUT.z = AIRLAUT_.uG.value = 13.2; const k = u * (2 - u), x = -3 - 13.2 * k, z = 21 - 6 * k, y = -.34 + Math.sin(t * 1.9) * .05, g = Math.sin(t * 1.6) * .035; P.scale.set(3.9, 3.1, 3.1); P.position.set(x, y, z); P.rotation.set(g, .16 + Math.sin(t * .7) * .05, Math.sin(t * 2.1) * .04);
+    FILM.duduk = FILM.kapal = naik; if (naik) { u = Math.min(1, u + dt / 15); LAUT.t = 0; LAUT.z = AIRLAUT_.uG.value = 13.2; const k = u * (2 - u), x = -3 - 13.2 * k, z = 21.6 - 3.4 * k; P.scale.set(-1, 1, 1); P.userData.layar(1); ayunKapal(P, [x, z], -.34, t, .1); const y = P.position.y;
       diAtas(); if (dt && vr() < dt * 34) burst(x + 2.2 + vr() * .5, .02, z + (vr() - .5) * .8, 2, '#e8fbff', 1.1, { l: 1.1, g: 2 }); if (dt && vr() < .5) lamp(x + .5, 1.2, z + .4, '#ffc870', 9, 5, .2); }
     N.gambar(t, dt);
   };
@@ -35,8 +35,8 @@ function momenTiba(usai) {
     { tiap: () => diAtas(), kata: [[NIRA_, 'Look at the houses. Their legs were lengthened. Twice, three times.', 2]], in() { kameraKe(-14, 1.2, 4, .74, .9); } },
     { kata: [[HERO_, 'They did not move away.']], in() { u = Math.max(u, .72); FILM.pose = 'adegan3'; }, tiap: () => { diAtas(); kameraKe(H.x + .1, 1.4, H.z - .2, .46, 1.8); } },
     { kata: [[NIRA_, 'Stubborn people. I like them already.', 3]], in() { N.pose = 3; }, tiap: () => { diAtas(); kameraKe(N.x - .2, 1.4, N.z - .2, .42, 1.9); } },
-    { l: 2.4, in() { naik = 0; orangnya('riak', -14.9, 6.4, -1); N.y = H.y = PET.y = 0; P.scale.setScalar(sk); P.position.set(px, .05, pz); H.x = -19.9; H.z = 10; N.x = -18.7; N.z = 9.6; PET.x = -21.2; PET.z = 9.8; PET.happy = 1.4; N.pose = 'diam'; N.right = 1; N.ke = [-17.4, 7.7, 1]; H.right = 1; FILM.pose = null; redam(1, 1); potongKe(-18.6, 1.5, 8.6, .7, .8); jalan = melangkah(-19.1, 8.5, 1.3); }, tiap(_, t, dt) { LAUT.t = 0; if (jalan) jalan(t); hanyut([-20.4, 9], dt * 3); } },
-  ], usai, { gambar, beres() { N.usai(); P.scale.setScalar(sk); P.position.set(px, .05, pz); if (L_) { L_.scale.setScalar(1); L_.position.y = ly; } gather_(); berdiri(-19.1, 8.5); duduk(-17.4, 7.7); } });
+    { l: 2.4, in() { naik = 0; orangnya('riak', -14.9, 6.4, -1); N.y = H.y = PET.y = 0; P.scale.set(1, 1, 1); P.userData.layar(0); H.x = -21.5; H.z = 11.4; N.x = -20.2; N.z = 9.4; PET.x = -21.8; PET.z = 10.2; PET.happy = 1.4; N.pose = 'diam'; N.right = 1; N.ke = [-17.4, 7.7, 1]; H.right = 1; FILM.pose = null; redam(1, 1); potongKe(-18.6, 1.5, 8.6, .7, .8); jalan = melangkah(-19.6, 8.5, 1.7); }, tiap(_, t, dt) { LAUT.t = 0; if (jalan) jalan(t); hanyut([-20.4, 9], dt * 3); } },
+  ], usai, { gambar, beres() { N.usai(); P.scale.set(1, 1, 1); P.userData.layar(0); gather_(); berdiri(-19.6, 8.5); duduk(-17.4, 7.7); } });
 }
 // ---- the bottle that was tied twice -------------------------------------------------------------------------------------------------
 function momenSurat(usai) {

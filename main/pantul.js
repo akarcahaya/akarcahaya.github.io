@@ -3,7 +3,7 @@
 'use strict';
 const PANTUL_ = { kuat: 1, riak: 1, air: -9, awan: 1, rona: null }, NAFAS_ = { value: new D3.Vector2(0, 1) }; // the second: how lamps, windows and runes breathe
 // how wet the ground is, 0 to 1; the height of the open sea; what falls [how many, two colours]; what glows [how many, colour]; the tint of the shade, of the light, and how full the colours are
-const BASAH_ = { rawa: .5, akarbasah: .42, hutan: .2, bakau: .42, dermaga: .12, karam: .55, mercu: .62 }, LAUT_DI = { dermaga: .05, bakau: .05, karam: .42, mercu: .16 };
+const BASAH_ = { rawa: .5, akarbasah: .42, hutan: .2, bakau: .42, dermaga: .12, karam: .55, mercu: .62 }, LAUT_DI = { pesisir: -.34, selat: 0, dermaga: .05, bakau: -.5, karam: .42, mercu: .16 };
 const GUGUR_DI = { padang: [14, '#d9a03a', '#8fae42'], tepihutan: [14, '#b88a34', '#5f9a4c'], hutan: [14, '#3f8a66', '#8fc07a'], akarbasah: [12, '#4a8a58', '#a8a04a'], rawa: [9, '#3f8f6c', '#8a9a48'], lerengkering: [14, '#b0602a', '#e0a648'], senja: [9, '#c0703a', '#e6b25c'], lantaisemi: [18, '#f2a8be', '#fff0f2'], bakau: [11, '#4f9a84', '#b0c070'] };
 const KUNANG_DI = { tepihutan: [12, '#d8f58a'], hutan: [20, '#9dffb4'], akarbasah: [18, '#8affc8'], rawa: [24, '#7dffd8'], bakau: [22, '#a4ffd6'] }, KUNANG_MALAM = [22, '#ffe78a'];
 const RONA_DI = {
@@ -41,7 +41,7 @@ PANTUL_.siap = (u, C) => { u.vp.value.multiplyMatrices(C.projectionMatrix, C.mat
 const genangan = (x, z) => Math.sin(x * .83 + 1.7 * Math.sin(z * .61)) + Math.sin(z * 1.27 + 1.3 * Math.sin(x * .47 + 1)) + .5 * Math.sin(x * 2.3 + z * 1.9), batasGenang = w => 2.15 - 1.7 * w;
 const GENANG_F = `
 #if defined(OPAQUE)&&!defined(KERING)
-if(uH.w>0.&&vKaki.y<.45&&vKaki.y>-.35){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;if(ng>.9){vec2 q=(floor(vKaki.xz*22.)+.5)/22.;float g=sin(q.x*.83+1.7*sin(q.y*.61))+sin(q.y*1.27+1.3*sin(q.x*.47+1.))+.5*sin(q.x*2.3+q.y*1.9)-2.15+1.7*uH.w,b=smoothstep(0.,.12,g)*.85+smoothstep(-.3,0.,g)*.1;
+if(uH.w>0.&&vKaki.y<.45&&vKaki.y>-.35){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;if(ng>.955){vec2 q=(floor(vKaki.xz*22.)+.5)/22.;float g=sin(q.x*.83+1.7*sin(q.y*.61))+sin(q.y*1.27+1.3*sin(q.x*.47+1.))+.5*sin(q.x*2.3+q.y*1.9)-2.15+1.7*uH.w,b=smoothstep(0.,.12,g)*.85+smoothstep(-.3,0.,g)*.1;
 #ifdef KILAP
 b=max(b,.3*uH.w);
 #endif

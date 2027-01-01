@@ -3,7 +3,7 @@
 // at whatever is within reach, and feet that follow the road to the next goal. Nothing here is free: the flasks come out of
 // the bag, every blow costs its breath, and dodging, guarding and skills stay with the player.
 'use strict';
-const PINTU_ = ['Climb', 'Go down', 'Enter', 'Go north', 'Take the boat', 'Sail south', 'Ride Old Coral'];
+const PINTU_ = ['Climb', 'Go down', 'Enter', 'Go north', 'Take the boat', 'To the beach', 'To the village', 'Go home', 'Sail south', 'Ride Old Coral'];
 const oto = (() => {
   const KEEP = 'akar-cahaya-oto', PILIH_ = [0, 30, 50, 70], sah = q => ({ m: PILIH_.includes(q && +q.m) ? +q.m : 0, b: PILIH_.includes(q && +q.b) ? +q.b : 0, s: q && q.s ? 1 : 0 });
   let P = sah(), own = 0, minum = 0, jalan = 0, J = null, sia = 0; const letak = {}; // P: red and blue flask at how many percent, blade; J: the way being walked
