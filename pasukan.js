@@ -29,6 +29,7 @@ function muatPasukan(k, ke = 0) {
 }
 const siapPasukan = id => { for (const n of LEMBARAN[id] || []) muatPasukan('pasukan' + n); };
 const gambarTunggu = k => { muatPasukan(k); const diam = () => {}; return { tunggu: k, busy: 1, big: 1, k: '', u: { value: 0 }, m: { color: { set: diam } }, hide: diam, show: diam, glow: diam, move: diam, kick: diam }; }; // stands in until the sheet is here; its owner keeps arriving
+const sosokDi = (o, k) => o.fig && !(o.fig.tunggu && SH[k]) ? o.fig : o.fig = figure(k); // one that stood in gives its place to the real one, however slow the line is
 // ---- what they share ---------------------------------------------------------------------------------------------------------------
 const sebaris = (f, r) => FOES.filter(o => o !== f && o.on && o.hp > 0 && !o.uji && !(o.in > 0) && !(o.rebah > 0) && dist(o, f) < r), gairah = f => f.semangat > 0 ? KIND[f.k].boss ? tune.semangat_bos : tune.semangat_kuat : 1;
 function beriSemangat(f, r, t, c) { const L = sebaris(f, r); for (const o of L) { if (!(o.semangat > .5)) say(o.x, KIND[o.k].h + 1, o.z, 'Semangat!', c); o.semangat = Math.max(o.semangat || 0, t); burst(o.x, KIND[o.k].h * .5, o.z + .1, 14, c, 2.6, { g: -1.6, l: .8 }); } return L.length; }

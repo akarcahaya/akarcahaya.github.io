@@ -100,7 +100,7 @@ function putarPintu(i) {
   if (nira) return no(NIRA_, 'Akarnya sudah kuurus. Sisanya otot.', 3); laku('lentera', x); jaga(() => pintuBerbunyi(2));
 }
 function suratSekar() {
-  shake = .2; talk([['', 'Air di bawah dermaga mundur, dan terus mundur, sampai memperlihatkan tiang yang belum pernah dilihat Riak seumur hidupnya.'], [RIAK_, 'Mbok! Ada botol di tiangnya! Diikat!'], [NIRA_, 'Lilinnya sama. Ikatannya juga. Ia selalu mengikat dua kali, karena yang pertama untuk dirinya sendiri.', 2], ['', '"Nira kecil. Kalau kau membaca ini, berarti kau sudah cukup besar untuk tidak menurut. Jangan ikuti aku ke kota. Laut ini tidak marah. Ia hanya dipegang terlalu erat. Sekar."'], [NIRA_, 'Ia tahu aku akan datang.', 1], [HERO_, 'Dan ia tahu kau tidak akan menurut.'], [KARANG_, 'Dipegang terlalu erat. Hanya satu orang yang bisa memegang laut. Ia memakai lambang yang sama denganmu, Penjaga, dan ia tidak pernah belajar melepaskan.'], [KIRU_, 'Kirr...', 2], ['', 'Di selatan, di seberang teluk, sebuah hutan berdiri terbalik. Akarnya di atas. Ia baru saja membuka satu celah.']], () => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('Dermaga Garam selamat', 'Ada perahu lain di dermaga timur. Ia menghadap ke selatan'); });
+  momenSurat(() => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('Dermaga Garam selamat', 'Ada perahu lain di dermaga timur. Ia menghadap ke selatan'); });
 }
 // ---- the boat, the next step ----------------------------------------------------------------------------------------------------
 const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -23.4, 7.6); const d = ke === 'dermaga', t = d && state.area === 'bakau'; travel(ke, t ? 12.4 : d ? -19.4 : 3.9, t ? 10.2 : d ? 8.8 : 10.9); };
@@ -114,5 +114,5 @@ function goalDermaga() {
   return f.dermagausai ? ['Pulang ke kampung dengan perahu', D(-19.8, 10)] : ['Kabari Mbok Asin', D(-11, 6)];
 }
 function langkahDermaga() {
-  const f = state.f; if (f.dermaga0) return 0; f.dermaga0 = 1; gather_(); LAUT.t = 0; talk([['', 'Sehari semalam di atas air. Lalu bau garam, bau ikan asin, dan lampu-lampu kecil yang berdiri di atas kaki kayu.'], [NIRA_, 'Lihat rumah-rumahnya. Kakinya disambung. Dua kali, tiga kali.', 2], [HERO_, 'Mereka tidak pindah.'], [NIRA_, 'Orang yang keras kepala. Aku sudah suka mereka.', 3]], () => { save(); banner('Dermaga Garam', 'Air pasang datang dan pergi. Perhatikan garis buihnya'); }); return 1;
+  const f = state.f; if (f.dermaga0) return 0; f.dermaga0 = 1; gather_(); LAUT.t = 0; momenTiba(() => { save(); banner('Dermaga Garam', 'Air pasang datang dan pergi. Perhatikan garis buihnya'); }); return 1;
 }

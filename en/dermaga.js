@@ -100,7 +100,7 @@ function putarPintu(i) {
   if (nira) return no(NIRA_, 'I took care of the root. The rest is muscle.', 3); laku('lentera', x); jaga(() => pintuBerbunyi(2));
 }
 function suratSekar() {
-  shake = .2; talk([['', 'The water under the pier draws back, and back, until it shows a post Riak has never seen in all their life.'], [RIAK_, 'Mbok! There is a bottle on the post! It is tied on!'], [NIRA_, 'The same wax. The same knot. She always ties it twice, because the first one is for herself.', 2], ['', '"Little Nira. If you are reading this, you are old enough not to obey. Do not follow me to the city. This sea is not angry. It is only held too tightly. Sekar."'], [NIRA_, 'She knew I would come.', 1], [HERO_, 'And she knew you would not obey.'], [KARANG_, 'Held too tightly. Only one person can hold the sea. He wears the same crest as you, Keeper, and he never learned to let go.'], [KIRU_, 'Kirr...', 2], ['', 'To the south, across the bay, a forest stands upside down. Its roots are on top. It has just opened a single gap.']], () => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('The Salt Pier is safe', 'Another boat waits at the eastern pier. It faces south'); });
+  momenSurat(() => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('The Salt Pier is safe', 'Another boat waits at the eastern pier. It faces south'); });
 }
 // ---- the boat, the next step ----------------------------------------------------------------------------------------------------
 const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -23.4, 7.6); const d = ke === 'dermaga', t = d && state.area === 'bakau'; travel(ke, t ? 12.4 : d ? -19.4 : 3.9, t ? 10.2 : d ? 8.8 : 10.9); };
@@ -114,5 +114,5 @@ function goalDermaga() {
   return f.dermagausai ? ['Take the boat back to the village', D(-19.8, 10)] : ['Tell Mbok Asin', D(-11, 6)];
 }
 function langkahDermaga() {
-  const f = state.f; if (f.dermaga0) return 0; f.dermaga0 = 1; gather_(); LAUT.t = 0; talk([['', 'A day and a night on the water. Then the smell of salt, the smell of dried fish, and small lamps standing on wooden legs.'], [NIRA_, 'Look at the houses. Their legs were lengthened. Twice, three times.', 2], [HERO_, 'They did not move away.'], [NIRA_, 'Stubborn people. I like them already.', 3]], () => { save(); banner('Salt Pier', 'The tide comes and goes. Watch the line of foam'); }); return 1;
+  const f = state.f; if (f.dermaga0) return 0; f.dermaga0 = 1; gather_(); LAUT.t = 0; momenTiba(() => { save(); banner('Salt Pier', 'The tide comes and goes. Watch the line of foam'); }); return 1;
 }
