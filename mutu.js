@@ -11,7 +11,7 @@ const mutu = (() => {
   }
   function pasang() { // shadows, lamps of the skills, grass and specks
     const S = SUNL.shadow, n = low ? tune.mutu_bayang : touch ? 1536 : 2048; if (S.mapSize.x !== n) { S.mapSize.set(n, n); if (S.map) { S.map.dispose(); S.map = null; } }
-    R3.shadowMap.autoUpdate = !low; R3.shadowMap.needsUpdate = true; BULB.forEach((b, i) => { b.visible = !low || !i; }); tata(SC);
+    R3.shadowMap.autoUpdate = !low; R3.shadowMap.needsUpdate = true; BULB.forEach((b, i) => { b.visible = !low || !i; }); tata(SC); aturHalus(!low);
   }
   function pilihan(v) { low = !!v; tawar = false; tulis_(KEEP, low ? 'rendah' : 'normal'); cap = slow = seen = berat = 0; pasang(); resize(); }
   const tenang = () => scene === 'play' && !state.fight && !state.bossOn && !SERBU && !UJI && !ING && !SAY && !TANYA && !BURU && !FOES.some(f => f.on && !f.dead);
