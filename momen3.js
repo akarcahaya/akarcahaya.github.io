@@ -25,7 +25,7 @@ function momenTiba(usai) {
   const P = WORLD.dermaga.P, px = P.position.x, pz = P.position.z, sk = P.scale.x, N = niraMain(0, 0); let u = 0, naik = 1, jalan = null; const L_ = P.children.find(q => q.geometry && q.geometry.type === 'OctahedronGeometry'), ly = L_ ? L_.position.y : 0; if (L_) { L_.scale.setScalar(.42); L_.position.y = .9; }
   const diAtas = () => { const x = P.position.x, z = P.position.z, y = P.position.y; H.x = x + .1; H.z = z + .1; H.y = y + .34; N.x = x + 1.45; N.z = z - .02; N.y = y + .36; PET.x = x - 1.95; PET.z = z + .02; PET.y = y + .5; PET.right = H.right = N.right = -1; };
   const gambar = (t, dt) => {
-    if (naik) { u = Math.min(1, u + dt / 15); LAUT.t = 0; LAUT.z = AIRLAUT_.uG.value = 13.2; const k = u * (2 - u), x = -3 - 13.2 * k, z = 21 - 6 * k, y = -.34 + Math.sin(t * 1.9) * .05, g = Math.sin(t * 1.6) * .035; P.scale.set(3.9, 3.1, 3.1); P.position.set(x, y, z); P.rotation.set(g, .16 + Math.sin(t * .7) * .05, Math.sin(t * 2.1) * .04);
+    FILM.duduk = naik; if (naik) { u = Math.min(1, u + dt / 15); LAUT.t = 0; LAUT.z = AIRLAUT_.uG.value = 13.2; const k = u * (2 - u), x = -3 - 13.2 * k, z = 21 - 6 * k, y = -.34 + Math.sin(t * 1.9) * .05, g = Math.sin(t * 1.6) * .035; P.scale.set(3.9, 3.1, 3.1); P.position.set(x, y, z); P.rotation.set(g, .16 + Math.sin(t * .7) * .05, Math.sin(t * 2.1) * .04);
       diAtas(); if (dt && vr() < dt * 34) burst(x + 2.2 + vr() * .5, .02, z + (vr() - .5) * .8, 2, '#e8fbff', 1.1, { l: 1.1, g: 2 }); if (dt && vr() < .5) lamp(x + .5, 1.2, z + .4, '#ffc870', 9, 5, .2); }
     N.gambar(t, dt);
   };
@@ -110,43 +110,43 @@ function rantaiLaut() { // six chains from his two hands; j: how far each has le
   }, usai() { SC.remove(I); I.dispose(); g.dispose(); m.dispose(); } };
 }
 function momenArung(usai) {
-  const x = 2, z = 2.4, N = niraMain(-6.4, 3.6), R = rantaiLaut(), jalan = melangkah(-1.7, 3.5, 1.5); let y = 1.5, ayun = 0; AR.x = x; AR.z = z; AR.pose = null;
+  const x = 2, z = 2.4, N = niraMain(-6.4, 3.6), R = rantaiLaut(), jalan = melangkah(-1.7, 3.5, 1.5); let y = 1.5, ayun = 0; const lihat = s => kameraKe(-.9 + s * .7, 2, z + .5, .76, .7, .9); /* one distance for the whole talk: it only leans towards whoever speaks */ AR.x = x; AR.z = z; AR.pose = null;
   const gambar = (t, dt) => { R.gambar(t, dt, x, y + ayun * .5, z); if (dt && ayun && vr() < dt * 60) burst(x + (vr() - .5) * 16, .1, z + (vr() - .3) * 7, 2, '#dffaff', 2.4, { l: .7, g: 5 }); N.gambar(t, dt); };
   adegan_([...tungguLembar('pasukanpasang', -6, 2, 3, .9, .5),
-    { kata: [['', 'Ia berdiri membelakangi pintu. Dari kedua tangannya, rantai turun ke laut di segala arah, dan semuanya tegang.']], in() { FILM.lagu = 'genting'; redam(.35, .5); dim(.35, 99); H.right = 1; H.back = 0; N.ke = [-3.3, 3, 1]; kameraKe(x, 2, z + .4, 1.02, 1, .8); }, saat: [[1.4, () => sfx('rantai')], [3.4, () => sfx('ombak')]], tiap: (_, t, dt) => { jalan(t); hanyut([-5.3, 4.2], dt * 4); if (t > 3.2) kameraKe(x - .1, 2.2, z, .66, .6); } },
-    { kata: [[ARUNG_, 'Kalian menginjak air. Jadi kalian nyata. Baik. Yang lain tidak pernah menimbulkan riak.']], in() { kameraKe(x - .3, 2.5, z, .52, 1.2); } },
-    { kata: [[HERO_, 'Arung. Kami membawa sumpahmu dari utara.']], in() { FILM.pose = 'adegan3'; ringAt(H.x, H.z + .1, 1.6, 1, '#bfeaff').soft = 1; kameraKe(H.x + .2, 1.35, H.z - .1, .38, 1.9); } },
-    { kata: [[ARUNG_, 'Laut boleh datang, laut boleh pergi. Aku yang mengajarkannya. Lalu laut pergi membawa empat ratus dua belas orang, dan aku berhenti percaya pada bagian yang kedua.']], in() { FILM.pose = null; redam(.2, .8); AR.pose = 'penjagapasang11'; kameraKe(x - .1, 2.5, z, .52, 1.3); }, tiap: (_, t) => { KAM.a.d = Math.max(.44, .52 - t * .008); } },
-    { kata: [[NIRA_, 'Mereka tidak ada di bawah sana. Yang ada cuma rumah basah.', 1]], in() { N.pose = 0; kameraKe(N.x + .2, 1.3, N.z, .35, 1.8); } },
-    { kata: [[ARUNG_, 'Selama airnya tinggi, aku tidak perlu tahu itu. Pergilah. Aku hanya punya dua tangan, dan keduanya sedang dipakai.']], in() { AR.pose = 'penjagapasang12'; sfx('rantai'); redam(.5, .5); kameraKe(x - .2, 2.5, z, .54, 1.5); } },
-    { kata: [[HERO_, 'Kalau begitu, kami buka satu per satu.']], in() { FILM.pose = 'adegan4'; N.pose = 'siap0'; kameraKe(H.x - .2, 1.35, H.z - .1, .44, 1.8); } },
-    { l: 2.6, in() { AR.pose = 'penjagapasang10'; ayun = 1; redam(1, .3); sfx('roar'); sfx('ombak'); shake = .3; flash(.35); wave(x, 2, z, 1.6, 1); ringAt(x, z, 11, 1.4, '#9fe0ff').soft = 1; burst(x, 1, z + .4, 120, '#dffaff', 8, { l: 1.4, g: 5 }); kameraKe(x - 1, 2.2, z + .4, 1, 2.2, .75); } },
+    { kata: [['', 'Ia berdiri membelakangi pintu. Dari kedua tangannya, rantai turun ke laut di segala arah, dan semuanya tegang.']], in() { FILM.lagu = 'genting'; redam(.35, .5); dim(.35, 99); H.right = 1; H.back = 0; N.ke = [-3.3, 3, 1]; potongKe(-.9, 2, z + .5, 1, .5, .9); }, saat: [[1.4, () => sfx('rantai')], [3.4, () => sfx('ombak')]], tiap: (_, t, dt) => { jalan(t); hanyut([-5.3, 4.2], dt * 4); } },
+    { kata: [[ARUNG_, 'Kalian menginjak air. Jadi kalian nyata. Baik. Yang lain tidak pernah menimbulkan riak.']], in() { lihat(1); } },
+    { kata: [[HERO_, 'Arung. Kami membawa sumpahmu dari utara.']], in() { FILM.pose = 'adegan3'; ringAt(H.x, H.z + .1, 1.6, 1, '#bfeaff').soft = 1; lihat(-1); } },
+    { kata: [[ARUNG_, 'Laut boleh datang, laut boleh pergi. Aku yang mengajarkannya. Lalu laut pergi membawa empat ratus dua belas orang, dan aku berhenti percaya pada bagian yang kedua.']], in() { FILM.pose = null; redam(.2, .8); AR.pose = 'penjagapasang11'; lihat(1); } },
+    { kata: [[NIRA_, 'Mereka tidak ada di bawah sana. Yang ada cuma rumah basah.', 1]], in() { N.pose = 0; lihat(.4); } },
+    { kata: [[ARUNG_, 'Selama airnya tinggi, aku tidak perlu tahu itu. Pergilah. Aku hanya punya dua tangan, dan keduanya sedang dipakai.']], in() { AR.pose = 'penjagapasang12'; sfx('rantai'); redam(.5, .5); lihat(1); } },
+    { kata: [[HERO_, 'Kalau begitu, kami buka satu per satu.']], in() { FILM.pose = 'adegan4'; N.pose = 'siap0'; lihat(-1); } },
+    { l: 2.6, in() { AR.pose = 'penjagapasang10'; ayun = 1; redam(1, .3); sfx('roar'); sfx('ombak'); shake = .3; flash(.35); wave(x, 2, z, 1.6, 1); ringAt(x, z, 11, 1.4, '#9fe0ff').soft = 1; burst(x, 1, z + .4, 120, '#dffaff', 8, { l: 1.4, g: 5 }); kameraKe(-.4, 2, z + .5, 1, 1.4, .9); } },
   ], usai, { gambar, beres() { N.usai(); R.usai(); AR.pose = null; } });
 }
 // ---- laut boleh pergi ---------------------------------------------------------------------------------------------------------------------------
 function momenLepas(usai) {
-  const x = 2, z = 2.6, N = niraMain(x - 3.5, z + .5), R = rantaiLaut(), K = pemeran('pasukankarang'); let kx = -17, jalanK = 0, lk = 0; AR.x = x; AR.z = z; AR.pose = 'penjagapasang14'; H.x = x - 2.4; H.z = z + 1.1; PET.x = x - 4.6; PET.z = z + 1.6; PET.y = 0; for (const i of [1, 4]) R.L[i].t = 9;
+  const x = 2, z = 2.6, N = niraMain(x - 3.5, z + .5), R = rantaiLaut(), K = pemeran('pasukankarang'), lihat = (a, v = .7) => kameraKe(a, 1.9, z + .7, .76, v, .9); let kx = -17, jalanK = 0, lk = 0; AR.x = x; AR.z = z; AR.pose = 'penjagapasang14'; H.x = x - 2.4; H.z = z + 1.1; PET.x = x - 4.6; PET.z = z + 1.6; PET.y = 0; for (const i of [1, 4]) R.L[i].t = 9;
   const gambar = (t, dt) => {
     muatPasukan('pasukankarang'); R.gambar(t, dt, x, 1.05, z); if (jalanK) { const a = lk; lk += dt; kx = Math.min(-5.4, kx + dt * 3.1); if (kx < -5.4 && dt && (lk * 3 | 0) !== (a * 3 | 0)) { sfx('tapak'); shake = .02; } const F = K.f; F.move(0, 0, dt); F.show(kx < -5.4 ? 'karangtua' + (1 + (lk * 3 | 0) % 2) : 'karangtua_diam' + ((t / 3.4 * 8 | 0) % 8), kx, 0, z - .9, false, 0, 1); F.glow(0); }
     if (AR.surut && dt && vr() < dt * 30) burst(x + (vr() - .5) * 20, .1 + vr() * 2, z + (vr() - .5) * 8, 1, '#ffeec0', .4, { g: -.6, l: 2 }); N.gambar(t, dt);
   };
   adegan_([...tungguLembar('pasukanpasang', -6, 2, 3, .9, .5),
-    { kata: [['', 'Rantainya jatuh satu per satu. Yang terakhir ia pegang sedikit lebih lama.']], in() { FILM.lagu = 'sedih'; redam(.2, .4); dim(.4, 99); H.right = 1; H.back = 0; FILM.pose = 'adegan0'; potongKe(x, 1.6, z + .3, .9, .6, .85); kameraKe(x, 1.2, z + .2, .6, .4); }, saat: [[.8, () => R.lepas(0)], [1.9, () => R.lepas(5)], [3, () => R.lepas(3)]] },
-    { kata: [[ARUNG_, 'Kalau kulepas, aku akan melihatnya. Jalan-jalannya. Pintu-pintunya.']], in() { for (const i of [0, 5, 3]) if (!R.L[i].t) R.L[i].t = 9; kameraKe(x - .3, 1.9, z, .5, 1.1); } },
-    { kata: [[NIRA_, 'Iya. Aku juga takut waktu membuka buku resep ibuku. Aku tetap di sini selama kau melihatnya.', 1]], in() { N.ke = [x - 1.35, z + .25, 1]; N.pose = 0; kameraKe(x - .9, 1.9, z + .1, .48, 1.1); } },
-    { kata: [[HERO_, 'Sumpahnya dua baris, Arung. Kau sudah menjaga yang pertama sendirian. Yang kedua, kami bantu.']], in() { N.ke = null; N.x = x - 1.35; N.z = z + .25; N.right = 1; FILM.pose = 'adegan3'; kameraKe(H.x + .8, 1.9, H.z - .4, .5, 1.4); } },
-    { kata: [['', 'Ia membuka tangannya.']], in() { redam(.02, .5); AR.pose = 'penjagapasang15'; FILM.pose = 'adegan1'; kameraKe(x + .2, 2.1, z, .5, 1); }, saat: [[1, () => R.lepas(2)]] },
-    { l: 4.6, in() { if (!R.L[2].t) R.lepas(2); AR.surut = 1; FILM.lagu = 'senja'; redam(.9, 2); sfx('ombak'); dim(0, .1); flash(.5); rays(x, 5, z, 10, '#ffe6b0', 4); wave(x, 1.6, z, 1.8, 1.4); ringAt(x, z, 14, 2.4, '#ffe6b0').soft = 1; for (const [a, b, c] of [[-9, 7, -7], [2, 9, -3], [13, 7, -7]]) lamp(a, b, c, '#ffcf8a', 46, 20, 34); burst(x, 1, z + .4, 120, '#e8fbff', 7, { l: 2, g: 2 }); kameraKe(x, 2.4, z + .6, 1.16, .9, .72); } },
-    { kata: [['', 'Laut surut. Tidak tergesa-gesa, seperti seseorang yang akhirnya boleh pulang. Di bawahnya: jalan, tangga, jemuran, dan empat ratus dua belas pintu yang semuanya terbuka.']], in() { kameraKe(-7, 3, -3, 1.05, .7, .6); }, tiap: (_, t) => kameraKe(Math.min(11, -7 + t * 1.9), 3, -3, 1.05, .7, .6) },
-    { kata: [[ARUNG_, 'Terbuka. Mereka membuka pintunya. Mereka... keluar?']], in() { AR.pose = null; kameraKe(x - .2, 2.5, z, .5, 1.9); } },
-    { l: 2.9, in() { jalanK = 1; kx = -14; kameraKe(-6, 1.9, z - .4, .92, 1.6, .85); H.right = N.right = PET.right = -1; } },
-    { kata: [['Sekar', 'Tentu saja mereka keluar, tua bangka. Malam itu juga, lewat bukit belakang. Siapa kau kira yang membangun Dermaga Garam?', 1]], in() { kx = Math.max(kx, -5.5); lamp(-5.2, 3.4, z + .6, '#ffcf80', 22, 6, 12); kameraKe(-5.5, 2.7, z - .9, .42, 1.3); } },
-    { kata: [[ARUNG_, 'Aku memegang laut enam puluh tahun untuk kota yang kosong.']], in() { FILM.lagu = 'sedih'; redam(.5, 1); AR.pose = 'penjagapasang11'; kameraKe(x - .2, 2.5, z, .5, 1.7); } },
-    { kata: [['Sekar', 'Kau memegang laut enam puluh tahun untuk orang-orang yang kau sayangi. Alamatnya saja yang salah.', 0]], in() { kameraKe(-5.5, 2.6, z - .9, .38, 1.5); } },
-    { kata: [[NIRA_, 'Mbok Asin bilang pemimpin mereka hilang di laut. Ia masih menaruh satu piring untuknya.', 2]], in() { N.right = 1; H.right = 1; N.pose = 2; kameraKe(N.x + .3, 2.2, N.z, .5, 1.7); } },
-    { kata: [[HERO_, 'Kalau begitu, makanannya dingin. Ayo.']], in() { FILM.pose = 'adegan3'; FILM.lagu = 'kampung'; redam(.9, 1); kameraKe(H.x + 1, 2.1, H.z - .4, .52, 1.5); } },
-    { kata: [[KIRU_, 'Kirr!', 0]], in() { PET.happy = 1.6; PET.right = 1; N.pose = 3; AR.pose = 'penjagapasang15'; kameraKe(-1.2, 1.9, z, 1, .8, .85); } },
-    { l: 2.4, in() { rays(x, 5, z, 10, '#ffe6b0', 2.4); kameraKe(-1.2, 2.6, z - .4, 1.2, .5, .7); } },
+    { kata: [['', 'Rantainya jatuh satu per satu. Yang terakhir ia pegang sedikit lebih lama.']], in() { FILM.lagu = 'sedih'; redam(.2, .4); dim(.4, 99); H.right = 1; H.back = 0; FILM.pose = 'adegan0'; potongKe(.2, 1.9, z + .7, .76, .7, .9); }, saat: [[.8, () => R.lepas(0)], [1.9, () => R.lepas(5)], [3, () => R.lepas(3)]] },
+    { kata: [[ARUNG_, 'Kalau kulepas, aku akan melihatnya. Jalan-jalannya. Pintu-pintunya.']], in() { for (const i of [0, 5, 3]) if (!R.L[i].t) R.L[i].t = 9; lihat(.7); } },
+    { kata: [[NIRA_, 'Iya. Aku juga takut waktu membuka buku resep ibuku. Aku tetap di sini selama kau melihatnya.', 1]], in() { N.ke = [x - 1.35, z + .25, 1]; N.pose = 0; lihat(.2); } },
+    { kata: [[HERO_, 'Sumpahnya dua baris, Arung. Kau sudah menjaga yang pertama sendirian. Yang kedua, kami bantu.']], in() { N.ke = null; N.x = x - 1.35; N.z = z + .25; N.right = 1; FILM.pose = 'adegan3'; lihat(-.2); } },
+    { kata: [['', 'Ia membuka tangannya.']], in() { redam(.02, .5); AR.pose = 'penjagapasang15'; FILM.pose = 'adegan1'; lihat(.6); }, saat: [[1, () => R.lepas(2)]] },
+    { l: 4.6, in() { if (!R.L[2].t) R.lepas(2); AR.surut = 1; FILM.lagu = 'senja'; redam(.9, 2); sfx('ombak'); dim(0, .1); flash(.5); rays(x, 5, z, 10, '#ffe6b0', 4); wave(x, 1.6, z, 1.8, 1.4); ringAt(x, z, 14, 2.4, '#ffe6b0').soft = 1; for (const [a, b, c] of [[-9, 7, -7], [2, 9, -3], [13, 7, -7]]) lamp(a, b, c, '#ffcf8a', 46, 20, 34); burst(x, 1, z + .4, 120, '#e8fbff', 7, { l: 2, g: 2 }); kameraKe(.6, 2.4, z + .6, 1.16, .9, .72); } },
+    { kata: [['', 'Laut surut. Tidak tergesa-gesa, seperti seseorang yang akhirnya boleh pulang. Di bawahnya: jalan, tangga, jemuran, dan empat ratus dua belas pintu yang semuanya terbuka.']], in() { potongKe(-7, 3, -3, 1.05, .7, .6); }, tiap: (_, t) => kameraKe(Math.min(11, -7 + t * 1.9), 3, -3, 1.05, .7, .6) },
+    { kata: [[ARUNG_, 'Terbuka. Mereka membuka pintunya. Mereka... keluar?']], in() { AR.pose = null; potongKe(.6, 1.9, z + .7, .76, .7, .9); } },
+    { l: 2.9, in() { jalanK = 1; kx = -14; lihat(-1.5, 1.1); H.right = N.right = PET.right = -1; } },
+    { kata: [['Sekar', 'Tentu saja mereka keluar, tua bangka. Malam itu juga, lewat bukit belakang. Siapa kau kira yang membangun Dermaga Garam?', 1]], in() { kx = Math.max(kx, -5.5); lamp(-5.2, 3.4, z + .6, '#ffcf80', 22, 6, 12); lihat(-1.3); } },
+    { kata: [[ARUNG_, 'Aku memegang laut enam puluh tahun untuk kota yang kosong.']], in() { FILM.lagu = 'sedih'; redam(.5, 1); AR.pose = 'penjagapasang11'; lihat(-1.3); } },
+    { kata: [['Sekar', 'Kau memegang laut enam puluh tahun untuk orang-orang yang kau sayangi. Alamatnya saja yang salah.', 0]], in() { lihat(-1.3); } },
+    { kata: [[NIRA_, 'Mbok Asin bilang pemimpin mereka hilang di laut. Ia masih menaruh satu piring untuknya.', 2]], in() { N.right = 1; H.right = 1; N.pose = 2; lihat(-1.3); } },
+    { kata: [[HERO_, 'Kalau begitu, makanannya dingin. Ayo.']], in() { FILM.pose = 'adegan3'; FILM.lagu = 'kampung'; redam(.9, 1); lihat(-1.3); } },
+    { kata: [[KIRU_, 'Kirr!', 0]], in() { PET.happy = 1.6; PET.right = 1; N.pose = 3; AR.pose = 'penjagapasang15'; lihat(-1.3); } },
+    { l: 2.4, in() { rays(x, 5, z, 10, '#ffe6b0', 2.4); kameraKe(-1.4, 2.4, z + .4, 1.05, .6, .85); } },
   ], usai, { gambar, beres() { N.usai(); R.usai(); K.usai(); AR.surut = 0; AR.pose = null; berdiri(x - 2.4, z + 1.1); duduk(x - 1.35, z + .4); } });
 }
 if (typeof CONTOH_ !== 'undefined') { // ?adegan=...: one moment alone, nothing is saved

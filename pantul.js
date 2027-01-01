@@ -40,7 +40,7 @@ PANTUL_.siap = (u, C) => { u.vp.value.multiplyMatrices(C.projectionMatrix, C.mat
 // The same gentle waves here and in the shader, so a foot knows when it stands in a puddle
 const genangan = (x, z) => Math.sin(x * .83 + 1.7 * Math.sin(z * .61)) + Math.sin(z * 1.27 + 1.3 * Math.sin(x * .47 + 1)) + .5 * Math.sin(x * 2.3 + z * 1.9), batasGenang = w => 2.15 - 1.7 * w;
 const GENANG_F = `
-#ifdef OPAQUE
+#if defined(OPAQUE)&&!defined(KERING)
 if(uH.w>0.&&vKaki.y<.45&&vKaki.y>-.35){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;if(ng>.9){vec2 q=(floor(vKaki.xz*22.)+.5)/22.;float g=sin(q.x*.83+1.7*sin(q.y*.61))+sin(q.y*1.27+1.3*sin(q.x*.47+1.))+.5*sin(q.x*2.3+q.y*1.9)-2.15+1.7*uH.w,b=smoothstep(0.,.12,g)*.85+smoothstep(-.3,0.,g)*.1;
 #ifdef KILAP
 b=max(b,.3*uH.w);
