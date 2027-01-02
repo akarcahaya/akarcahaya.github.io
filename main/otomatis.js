@@ -43,7 +43,7 @@ const oto = (() => {
     const main = scene === 'play' && !FILM && !UJI && !LAT, lihat = scene === 'play' && !FILM && !UJI && !bigMap; bj.hidden = !lihat || !state.f.met; bs.hidden = !lihat; for (const [e, n] of [['km', '--kt'], ['km', '--kr'], ['mo', '--mr'], ['mo', '--mt']]) { const v = $(e).style.getPropertyValue(n); if (v !== letak[n]) { letak[n] = v; for (const b of [bj, bs]) b.style.setProperty(n, v); } } if (!main) { if (jalan && (UJI || LAT)) henti(); return; }
     if (jalan && (Math.hypot(joy.x, joy.y) > .3 || KEY.w || KEY.a || KEY.s || KEY.d || KEY.arrowup || KEY.arrowdown || KEY.arrowleft || KEY.arrowright)) henti(); // whoever takes the wheel walks himself
     if (H.act === 'down' || H.hp <= 0) return henti();
-    minum -= dt; if (minum <= 0) { if (P.m && H.hp < maxHp() * P.m / 100 && count('ramuan') > 0) { minum = tune.oto_minum; quick(); } else if (P.b && H.mp < maxMp() * P.b / 100 && count('ramuanbiru') > 0 && !(H.rb > 0)) { minum = tune.oto_minum; minumBiru(); } }
+    minum -= dt; if (minum <= 0) { if (P.m && H.hp < maxHp() * P.m / 100 && count('ramuan') > 0) { minum = tune.oto_minum; quick(); } else if (P.b && H.mp < maxMp() * P.b / 100 && count('ramuanbiru') > 0) { minum = tune.oto_minum; minumBiru(); } }
     if (P.s && !H.act && !H.air && !KEY.l && !KEY.tangkis && !lelah() && H.g > tune.guard_max * tune.oto_sisa) { const f = aim(tune.oto_jangkau); if (f && (f.on || KIND[f.k].boss)) begin('strike'); }
   }
   // ---- its page in the menu ---------------------------------------------------------------------------------------------------

@@ -36,7 +36,7 @@ function readRune(i) { talk([[RUNE, LORE[state.area][i]]], () => { if (state.are
 function spots() {
   if (MAIN_SINI) return MAIN_SINI.spots([]); const o = [], f = state.f; if (JAMUAN) return o; if (state.area === 'padang') { o.push([8.6, .1, 1.7, 'Talk', treeTalk], [5.9, 1.9, 1.7, 'Rest', rest], [1.7, -2.1, 1.9, 'Altar', altar]); if (!f.kiru) o.push([17.2, 10.3, 1.7, 'Touch the egg', hatch]); }
   else if (state.area === 'puncak') { if (!state.bossOn) o.push([0, 8.6, 1.5, 'Go down', () => travel('padang', 8.6, 1.4)]); } else if (state.area === 'hutan') { LANDS.hutan.wards.forEach(([x, z], i) => { if (!f['ward' + i] && !SERBU) o.push([x, z + 1.2, 1.9, 'Light it', () => light(i)]); }); o.push([24.8, 8.9, 1.9, 'Rest', rest]); if (!isOpen()) o.push([A.gate[0] + 1.4, 5, 1.8, wardsLit() > 2 && !f.duri ? 'Look at the thorns' : 'Look', thorns]); }
-  moreSpots(o); saji.titik(o); totem.spots(o); kecilSpots(o); spotsTitipan(o); petiSpots(o); simpananSpots(o);
+  moreSpots(o); saji.titik(o); mekar.titik(o); totem.spots(o); kecilSpots(o); spotsTitipan(o); petiSpots(o); simpananSpots(o);
   A.chests.forEach(([x, z], i) => { if (!f[state.area + 'chest' + i]) o.push([x, z + .6, 1.5, 'Open chest', () => openChest(i)]); }); A.lore.forEach(([x, z], i) => o.push([x, z + .6, 1.4, 'Read', () => readRune(i)])); return o;
 }
 let HERE = null; function lookAround() { HERE = null; if (scene !== 'play' || SERBU || UJI || PET.masuk || H.act || !menaraHidup() && FOES.some(f => f.on && !f.dead && dist(f, H) < 5)) return; let b = 9; for (const s of spots()) { const d = Math.hypot(s[0] - H.x, s[1] - H.z) / s[2], e = d + (s[3] === 'Greet' ? 1 : s[3] === 'Look' ? .6 : 0); if (d < 1 && e < b) { b = e; HERE = s; } } }

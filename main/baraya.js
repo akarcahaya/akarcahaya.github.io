@@ -99,7 +99,7 @@ function loncengStep(dt) {
 // ---- what happens when somebody says your name -------------------------------------------------------------------------------------------------
 const akhirBabDua = () => tale(PENUTUP6, () => { state.f.barakstria = 1; flag('babdua'); give('zbaraya'); give('pedangbaraya'); state.rest = ['telaga', 0, 7]; save(); showEnd(6); });
 function usaiTua() {
-  const T = TUA; if (ULANG) return menangUlang(T.f); T.s = 'ingat'; T.lon = null; state.fase = 0; for (const r of RING) r.dead = 1; SHOT = []; LATER.length = 0; BILAH = []; for (const h of T.L) { h.s = 'tarik'; h.t = 0; } T.buka = null; stop = .4; shake = .8; sfx('chest'); T.f.hp = 0; FOES = FOES.filter(q => { if (!BAYANG[q.k] && q.k !== 'tua') return 1; q.fig.hide(); q.fig.busy = 0; }); state.bossOn = state.fight = 0; H.safe = 9; if (KEMBAR) { KEMBAR.s = 'diam'; KEMBAR.act = 0; }
+  const T = TUA; buku.catat(T.f); if (ULANG) return menangUlang(T.f); T.s = 'ingat'; T.lon = null; state.fase = 0; for (const r of RING) r.dead = 1; SHOT = []; LATER.length = 0; BILAH = []; for (const h of T.L) { h.s = 'tarik'; h.t = 0; } T.buka = null; stop = .4; shake = .8; sfx('chest'); T.f.hp = 0; FOES = FOES.filter(q => { if (!BAYANG[q.k] && q.k !== 'tua') return 1; q.fig.hide(); q.fig.busy = 0; }); state.bossOn = state.fight = 0; H.safe = 9; if (KEMBAR) { KEMBAR.s = 'diam'; KEMBAR.act = 0; }
   gain(tune.xp_tua); state.jp += 3; coins(400); give('ramuan', 2); state.f.tua = 1; save();
   later(1, () => momenNama(() => later(.4, akhirBabDua)));
 }

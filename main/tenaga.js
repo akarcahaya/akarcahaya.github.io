@@ -22,13 +22,13 @@ function kenaMp() { if (H.act !== 'strike' || H.mpT === clock) return; H.mpT = c
 function tepatMp() { isiMp(worn('mpt')); }
 function tenagaStep(dt, jaga) {
   const ramai = bertarung(); for (const k of ['lelah', 'spT', 'mpKurang', 'spKurang']) if (H[k] > 0) H[k] -= dt;
-  if (H.rb > 0) H.rb -= dt; if (LAT) { H.g = tune.guard_max; return; }
+  if (LAT) { H.g = tune.guard_max; return; }
   if (ramai) isiMp(worn('mpr') * dt); if (H.k !== 'nira') state.mp = +H.mp.toFixed(1); if (!ramai && H.k !== 'nira' && scene === 'play') state.mpT = state.mp; // mpT: what he had before the fight, and what he has again if he falls in it
   if (H.run && ramai) bayarSp(tune.sp_lari * dt); else if (!jaga && !(H.spT > 0) && H.act !== 'dodge' && H.act !== 'berat') H.g = Math.min(tune.guard_max, H.g + tune.guard_back * dt);
 }
 function segar() { H.g = tune.guard_max; H.lelah = 0; }
 // ---- the blue potion ---------------------------------------------------------------------------------------------------
-BARANG.ramuanbiru = { k: 'pakai', n: 'Ramuan Biru', d: () => `Memulihkan ${pct(tune.rb_pulih)} MP. Setelah diminum, tunggu ${tune.rb_jeda} detik.`, use() { if (H.rb > 0) return `Tunggu ${Math.ceil(H.rb)} detik lagi`; if (H.mp >= maxMp()) return 'MP-mu masih penuh'; H.rb = tune.rb_jeda; isiMp(maxMp() * tune.rb_pulih); burst(H.x, 1, H.z, 26, '#7ab0ff', 2.6, { g: -2, l: .9 }); sfx('eat'); } };
+BARANG.ramuanbiru = { k: 'pakai', n: 'Ramuan Biru', d: () => `Memulihkan ${pct(tune.rb_pulih)} MP.`, use() { if (H.mp >= maxMp()) return 'MP-mu masih penuh'; H.biru = (H.biru || 0) + 1; isiMp(maxMp() * tune.rb_pulih); burst(H.x, 1, H.z, 26, '#7ab0ff', 2.6, { g: -2, l: .9 }); sfx('eat'); } };
 RESEP.splice(1, 0, { k: 'ramuanbiru', j: 1, b: [['duri', 3]], buka: () => 1, dari: '' }); // known from the first fire, from a shell that falls in every land
 function minumBiru() { // its own button, always there
   if (UJI || scene !== 'play' || H.act === 'down') return; const no = count('ramuanbiru') ? useItem('ramuanbiru') : 'Ramuan Biru habis, racik di api unggun'; if (no) say(H.x, 2.7, H.z, no, '#bcd2ff'); else laku('minum');

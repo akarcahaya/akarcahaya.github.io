@@ -146,5 +146,5 @@ function buildPadang(S) {
   flowers(S, [[-1.7, .2, 1.2, 26], [3.6, 2.9, 1.7, 46], [-10.6, 2, 1.4, 26], [1.6, -3.9, 1.6, 34], [11.6, 2.4, 1.6, 30], [-15, 11, 2, 40], [15.8, 11, 2, 44], ...[...Array(22)].map(() => [(dr() * 2 - 1) * A.w, A.z0 + dr() * (A.z1 - A.z0), 1.2 + dr(), 26])]);
   foliage(S, [...Array(26)].map(() => hid((dr() * 2 - 1) * A.w, 5 + dr() * 10, 1 + dr() * .7)).concat([[-10.5, 2.4, 1.6], [-8.8, .2, 1.2], [-2.6, -2.4, 1.3], [4.4, -1.7, 1.2], [7.6, 2.2, 1.5], [10.6, 1.2, 1.2]].map(q => hid(...q))), LEAFT, 13, .8, { hid: 1 });
   const egg = telurBaru(); egg.position.set(17.2, 0, 9.7); S.add(egg);
-  const kampung = buildKampung(S), f = finds(S); gerbangSelatan(S); flush(S); return Object.assign(f, { relic, egg, kampung, longsor });
+  const kampung = buildKampung(S), f = finds(S); gerbangSelatan(S); flush(S); return Object.assign(f, { relic, egg, kampung, longsor, mekar: mekar.dirikan(S) });
 }
