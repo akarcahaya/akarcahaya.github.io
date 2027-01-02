@@ -63,7 +63,7 @@ function selesaiPesanan() {
   pilih(`${P.n} selesai. ${nama}`, [['Start from the horseshoe again', 'Go for nine stars', () => { T.b = -1; lanjutDari(0); }], ['Enough for now', `Your stars: ${B.reduce((a, b) => a + b, 0)} of 9`, () => selesaiTempaan()]]);
 }
 function lanjutDari(i) { const T = TEMPA; T.b = i; Object.assign(T, { r: 0, nilai: [], mau: 0, bentuk: 0, h: .22 }); banner(pesan_().n, pesan_().s); rondeT(); T.t = -1.4; }
-function selesaiTempaan() { MAIN_.tempaan.bersih(); scene = 'play'; H.laku = null; KAM.to = 0; const h = near_(LANDAS_T[0] + 1.5, LANDAS_T[1] + .6, .3); H.x = h[0]; H.z = h[1]; HERE = null; }
+function selesaiTempaan() { MAIN_.tempaan.bersih(); scene = 'play'; H.laku = null; KAM.to = 0; const h = near_(LANDAS_T[0] + 1.5, LANDAS_T[1] + .6, .3); H.x = h[0]; H.z = h[1]; HERE = null; if (SENDIRI) daftarMini(); }
 function bersihTempaan() { if (MAIN_SINI === MAIN_.tempaan) { MAIN_SINI = null; document.body.classList.remove('berlayar', 'tanpapad'); } TEMPA.fase = ''; TEMPA.jari = 0; if (WORLD && WORLD.tempaan) { obor_(0); WORLD.tempaan.G.visible = false; WORLD.tempaan.l.intensity = 0; } }
 // ---- what is seen ----------------------------------------------------------------------------------------------------------------
 function tempaanDraw(t, dt) {

@@ -44,7 +44,7 @@ const simpan = (() => {
   // ---- the player's own document; a refusal only means that this place is not available here
   const batas = (p, n) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({ code: 'lama' }), n))]);
   async function sambung(kabar) {
-    cadangan = ambil(LAMA); const c = window.claude; if (!c || typeof c.use !== 'function') { st = 'tidak'; return kabar(); }
+    if (SENDIRI) { st = 'tidak'; return kabar(); } cadangan = ambil(LAMA); const c = window.claude; if (!c || typeof c.use !== 'function') { st = 'tidak'; return kabar(); }
     try {
       const [db, user] = await Promise.all([c.use('db'), c.use('user')]), me = db && user && await user.id(); if (!me) { st = 'tidak'; return kabar(); }
       const R = {}; for (let n = 1; n <= SLOT_; n++) R[n] = db.doc(`data/users/${me}/perjalanan${n > 1 ? n : ''}`); cari(); const r = R[slot], l = db.doc(`data/users/${me}/cadangan`); let s = null; for (let i = 0; i < 4; i++) { try { s = await batas(r.get(), 12000); } catch (e) { if (e && /revoked|not_granted|capability|invalid/.test(e.code)) throw e; s = null; } if (s && !(s.metadata && s.metadata.fromCache)) break; s = null; await new Promise(f => setTimeout(f, 1500 * (i + 1))); }

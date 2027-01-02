@@ -39,6 +39,7 @@ function curtain(id) { // hang the picture and set the two runners off
   const f = $('f'); f.classList.toggle('kiri', H.right < 0); f.classList.remove('on', 'jalan', 'tampak'); void f.offsetWidth; f.classList.add('on', 'jalan'); document.body.classList.add('pindah'); f.setAttribute('aria-hidden', 'false');
 }
 async function travel(id, x, z) {
+  if (pulangSendiri(id)) return;
   if (STILL) return enter(id, x, z); scene = 'fade'; joy.x = joy.y = joy.far = 0; const lama = LANDS[id].sela ? tune.jalan_sela : A && A.sela ? tune.jalan_lama * .75 : tune.jalan_lama; curtain(id); const t = performance.now(); await wait_(420);
   enter(id, x, z); sorot(); await gambar_(3); $('f').classList.add('tampak'); await wait_(180); KAM.a.x = H.x; KAM.a.z = H.z; KAM.a.d = 1; // the first pictures of a land are the slow ones: they are drawn behind the old sight
   await wait_(Math.max(LANDS[id].sela ? 700 : 1500, lama * 1000 - (performance.now() - t))); KAM.to = 0; document.body.classList.remove('pindah');
