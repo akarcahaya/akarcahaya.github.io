@@ -27,7 +27,7 @@ function muatPasukan(k, ke = 0) {
   if (SH[k] || MUAT_[k]) return; MUAT_[k] = 1; const s = document.createElement('script'), gagal = () => { s.remove(); if (ke < 3) setTimeout(() => { MUAT_[k] = 0; muatPasukan(k, ke + 1); }, 1500 * (ke + 1)); else { MUAT_[k] = 0; FOES = FOES.filter(f => f.fig.tunggu !== k); } };
   s.onload = () => { const im = new Image(); im.onload = () => { SH[k] = { b: SHEETS[k], w: im.width, h: im.height, im, map: sheetTex(im) }; delete PICS[k]; MUAT_[k] = 0; for (const f of FOES) if (f.fig.tunggu === k) { const big = f.fig.big; f.fig = figure(k); f.fig.big = big; if (f.emas) f.fig.m.color.set('#ffd880'); f.in = .85; } }; im.onerror = gagal; im.src = PICS[k]; }; s.onerror = gagal; s.src = `assets/${k}.js`; document.head.append(s);
 }
-const siapPasukan = id => { for (const n of LEMBARAN[id] || []) muatPasukan('pasukan' + n); };
+const siapPasukan = id => { if (!state.f.kiru) muatPasukan('pasukanmula'); if (ikut_()) muatPasukan('pasukannirasa'); for (const n of LEMBARAN[id] || []) muatPasukan('pasukan' + n); };
 const gambarTunggu = k => { muatPasukan(k); const diam = () => {}; return { tunggu: k, busy: 1, big: 1, k: '', u: { value: 0 }, m: { color: { set: diam, copy: diam } }, a: {}, c: {}, o: {}, hide: diam, show: diam, glow: diam, move: diam, kick: diam }; }; // stands in until the sheet is here; its owner keeps arriving
 const sosokDi = (o, k) => o.fig && !(o.fig.tunggu && SH[k]) ? o.fig : o.fig = figure(k); // one that stood in gives its place to the real one, however slow the line is
 // ---- what they share ---------------------------------------------------------------------------------------------------------------

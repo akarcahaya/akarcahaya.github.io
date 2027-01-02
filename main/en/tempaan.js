@@ -31,7 +31,7 @@ function alatTempa() { // brazier, bellows, the piece, the Paladin's hammer; mad
 const faseT = (k, t = 0) => { TEMPA.fase = k; TEMPA.t = t; }, pesan_ = () => PESANAN[TEMPA.b];
 const obor_ = y => { if (WORLD && A && A.g) A.g.traverse(q => { if (q.isPointLight && q.userData.y0 === undefined && Math.hypot(q.position.x - LANDAS_T[0] + 1.13, q.position.z - LANDAS_T[1] + .6) < .9 && q.position.y > 1.2) q.userData.y0 = q.position.y; if (q.isPointLight && q.userData.y0 !== undefined) { q.position.y = q.userData.y0 + y; q.updateMatrix(); } }); }; // the fire of the big forge is lifted off Bram's chest while he stands right before it
 function mulaiTempaan() {
-  obor_(1.7); MAIN_SINI = MAIN_.tempaan; pulangPaladin(); HERE = null; joy.x = joy.y = joy.far = 0; for (const k in KEY) KEY[k] = 0; document.body.classList.add('berlayar', 'tanpapad'); Object.assign(TEMPA, { r: 0, h: .22, v: 0, nilai: [], bentuk: 0, mau: 0, akhir: 0, jari: 0, kata: '', bram: 0, pukul: 0 }); const B = state.tempabintang ||= [0, 0, 0]; TEMPA.b = Math.max(0, B.findIndex(n => !n)); pemegang(); faseT('masuk', .6);
+  obor_(1.7); MAIN_SINI = MAIN_.tempaan; oto.henti(); pulangPaladin(); HERE = null; joy.x = joy.y = joy.far = 0; for (const k in KEY) KEY[k] = 0; document.body.classList.add('berlayar', 'tanpapad'); Object.assign(TEMPA, { r: 0, h: .22, v: 0, nilai: [], bentuk: 0, mau: 0, akhir: 0, jari: 0, kata: '', katat: 0, bram: 0, pukul: 0, pompa: false, gosong: 0, terbang: 0, pola: [], kena: [], salah: 0 }); const B = state.tempabintang ||= [0, 0, 0]; TEMPA.b = Math.max(0, B.findIndex(n => !n)); pemegang(); faseT('masuk', .6);
 }
 function pemegang() { // who stands where
   const [x, z] = LANDAS_T, o = TIM.lain; H.x = x + 1.3; H.z = z + .28; H.y = 0; H.vx = H.vz = 0; H.right = -1; H.back = 0; H.act = null; H.ph = 0; H.gt = 0; H.moving = false; H.still = -9; H.laku = 'peti'; H.lt = clock; const p = PEOPLE.find(q => q.k === 'bram'); if (p) { p.x = x - 1.13; p.z = z + .12; p.right = 1; p.wait = 9; } PET.x = x + 3.35; PET.z = z - .5; PET.y = 0; PET.ph = 0; PET.act = null; PET.right = -1; if (o) { o.x = x - 3; o.z = z + 1.3; o.y = 0; o.right = -1; o.ph = 0; o.act = null; }
@@ -86,7 +86,10 @@ function tempaanHud(W, S, u) {
     if (tiru && T.b < 1 && T.r < 2) ink(TOUCH_ ? 'Touch the screen to Bram\'s beat' : tuts.kata('Click, J, or Space'), W / 2, S - LAYAR.b - 26 * u, 17 * u, '#fff3d0'); }
   if (T.katat > 0) { const [p, q] = spot(LANDAS_T[0], 1.75, LANDAS_T[1]); ink(T.kata, p, q - (1 - Math.min(1, T.katat)) * 16 * u, 22 * u, T.kata === 'Perfect' || T.kata === 'Good' ? '#ffe27a' : '#ffb0a0', Math.min(1, T.katat * 2)); }
 }
-const spotsTempaan = o => { o.push([H.x, H.z, 2, 'Stop forging', () => pilih('Stop forging?', [['Continue', 'The steel is still hot', () => { const T = TEMPA; if (T.fase !== 'panas') { T.pola = []; rondeT(); } }], ['Stopped', 'Finished orders stay finished', () => selesaiTempaan()]])]); return o; };
+function lanjutTempaan() { // the song was broken off: Bram strikes another one, and the blows that were missed stay missed
+  const T = TEMPA; if (T.fase !== 'contoh' && T.fase !== 'tiru') return; const luput = T.salah + T.kena.filter(k => k < 0).length * 2, { h, q } = T; rondeT(); Object.assign(T, { h, q, salah: luput, terbang: 0, i: 0 }); faseT('contoh', -.95);
+}
+const spotsTempaan = o => { o.push([H.x, H.z, 2, 'Stop forging', () => pilih('Stop forging?', [['Continue', 'The steel is still hot', lanjutTempaan], ['Stopped', 'Finished orders stay finished', () => selesaiTempaan()]])]); return o; };
 addEventListener('pointerdown', e => { if (MAIN_SINI !== MAIN_.tempaan || scene !== 'play' || e.target.closest('button')) return; const [x] = layar.titik(e); if (TEMPA.fase === 'panas' && x < LAYAR.w / 2) { TEMPA.jari = e.pointerId + 1; return; } tekanT(); });
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (TEMPA.jari === e.pointerId + 1) TEMPA.jari = 0; });
 addEventListener('blur', () => { TEMPA.jari = 0; });

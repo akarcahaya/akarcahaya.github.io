@@ -15,7 +15,7 @@ const oto = (() => {
   const kata = (s, c = '#fff3d0') => say(H.x, 2.7, H.z, s, c);
   function tebas() { if (scene !== 'play' || UJI) return; P.s = P.s ? 0 : 1; keep(); sfx('ui'); kata(P.s ? 'Auto attack on' : 'Auto attack off'); }
   function henti(s) { if (!jalan) return; jalan = 0; J = null; tanda(); if (s) kata(s); if (s === 'Arrived') tuju.sampai(); }
-  function ikut() { if (scene !== 'play' || UJI) return; if (jalan) return henti('Stopped'); if (!target()) return kata('Nowhere to go right now'); jalan = 1; J = null; tanda(); sfx('ui'); kata(tuju.ada() ? goal()[0].split(' (')[0] : 'Heading for the quest goal'); }
+  function ikut() { if (scene !== 'play' || UJI) return; if (jalan) return henti('Stopped'); if (diMain()) return kata('Not possible right now'); if (!target()) return kata('Nowhere to go right now'); jalan = 1; J = null; tanda(); sfx('ui'); kata(tuju.ada() ? goal()[0].split(' (')[0] : 'Heading for the quest goal'); }
   // ---- the way: A* over the ground a body can stand on ----------------------------------------------------------------------
   function cari(tx, tz, rad) {
     const G = .4, N = 800, key = (i, j) => (i + N) * 2000 + j + N, bebas = new Map(), setengah = (i, j) => { const k = key(i, j); let v = bebas.get(k); if (v === undefined) { v = free3(H.x + i * G / 2, H.z + j * G / 2); bebas.set(k, v); } return v; }, ok = (i, j) => setengah(i * 2, j * 2);

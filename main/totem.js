@@ -7,7 +7,7 @@ BARANG.batujejak = { k: 'pakai', n: 'Batu Jejak', d: () => 'Buka peta negeri dar
 RESEP.push({ k: 'batujejak', j: 1, b: [['inti', 1], ['embun', 1]], buka: () => state.f.totem0, dari: 'Menyentuh Totem Jejak' }); CEPAT.push('batujejak');
 const totem = (() => {
   let kilat = 0, pinjam = 0; const CY = '#7ff0ff', dekat = () => { const q = TOTEM_[state.area]; return !!q && Math.hypot(q[0] - H.x, q[1] - H.z) < 2.6; };
-  const larang = () => state.fight || state.bossOn || SERBU || UJI || LAT || ULANG || CEKAL || BURU ? 'Tidak bisa berpindah saat bertarung' : '';
+  const larang = () => diMain() ? 'Belum bisa sekarang' : state.fight || state.bossOn || SERBU || UJI || LAT || ULANG || CEKAL || BURU ? 'Tidak bisa berpindah saat bertarung' : '';
   // ---- the thing itself: three carved faces, old and worn, each a stone of its own that leans a little and slowly looks around ----------
   // P the stone from dark to light, G what grows in its texture, L how that tints the shaded places, T what lies on whatever looks up: [dark, light, from which slope], api: fire in the cracks
   const HIJAU = ['#3f5128', '#5b6f31', '#7c8b41'], ABU = ['#17141a', '#2a2429', '#40373a', '#5a4d4c', '#786762', '#9a867c'], KELABU = ['#2c3040', '#474e62', '#646d84', '#858ea4', '#a4adc0', '#c6cedc'], CUACA = {

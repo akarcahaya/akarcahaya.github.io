@@ -32,4 +32,4 @@ function aksiK() { // what he does besides walking, out of his sheet of deeds; '
   if (!FILM && (H.act === 'down' || H.hp <= 0)) return n('lelah', 2.6); if (P.happy > 0) return ''; if (AKSI_K.makan) return b + (AKSI_K.makan * 3.4 % 2 > 1 ? '_makan' : '_endus'); if (UJI && UJI.cium > .6 || AKSI_K.cium || ENDUS && scene === 'play' && !kelahi) return b + (clock % 1.6 > 1.1 ? '_makan' : '_endus'); if (K.back || P.obat > 0 || kelahi || UJI) return '';
   const t = K.diam; if (t < 3.5) return ''; if (t < 4.7) return b + '_toleh'; if (FILM || SAY) return n('duduk', 2.2); return t < 15 ? n('duduk', 2.2) : t < (stage() ? 15.5 : 18) ? b + '_kibas' : n('tidur', 3.4);
 }
-function pakaiLembar(n) { const k = 'pasukankiru' + tubuhKiru(), q = SH[k] && SH[k].b[n] ? SH[k] : lembar(); if (KIRU.b !== q.b) bulu(q); return n; } // his steps are on a sheet of their own
+function pakaiLembar(n) { const k = 'pasukankiru' + tubuhKiru(), q = SH[k] && SH[k].b[n] ? SH[k] : n.startsWith('tetas') ? SH.pasukanmula : lembar(); if (KIRU.b !== q.b) bulu(q); return n; } // his steps are on a sheet of their own

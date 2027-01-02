@@ -4,7 +4,7 @@
 // Every verse is longer and quicker, and has a trick of its own. After the sixth the song is whole; the long song goes on for as long as the ear holds.
 // MAIN_: lands that are games. Each has step, draw, hud, spots, bersih and pulang (the land one wakes up in). The shared files only ask this table.
 'use strict';
-const MAIN_ = {}, mainDi = () => MAIN_SINI || MAIN_[state && state.area]; let MAIN_SINI = null; // MAIN_SINI: a game played in the middle of an ordinary land
+const MAIN_ = {}, mainDi = () => MAIN_SINI || MAIN_[state && state.area]; const diMain = () => !!(state && (mainDi() || state.area === 'selat')); let MAIN_SINI = null; // MAIN_SINI: a game played in the middle of an ordinary land
 const CERUK = { on: 0, fase: '', t: 0, babak: 1, nyawa: 3, urut: [], i: 0, sisa: 0, tempat: [0, 1, 2, 3, 4], asal: null, goyang: [0, 0, 0, 0, 0], nyala: [0, 0, 0, 0, 0], tangan: 0, K: null, kunang: null, tukar: 0, pos: 1, baru: 0 };
 const PINTU_CERUK = [6.9, -6.5], NADA_C = [57, 60, 62, 64, 67], WARNA_C = ['#4fe8d8', '#6ca0ff', '#b88cff', '#ff8cc4', '#ffc65a'], TINGGI_C = [2.7, 2.35, 2, 1.68, 1.4], LETAK_C = [[-6.3, 2.5], [-3.25, .75], [0, .15], [3.25, .75], [6.3, 2.5]], RUMAH_C = [1.6, 2.7];
 const BAIT_C = [ // n: how many notes; v: seconds from one to the next; tukar: they change places; gelap: no light; balik: backwards
@@ -41,7 +41,7 @@ function bangunCeruk(S) {
 // ---- the game -------------------------------------------------------------------------------------------------------------------
 const diCeruk = i => LETAK_C[CERUK.tempat[i]], faseC = (k, t) => { CERUK.fase = k; CERUK.t = t; };
 function mulaiCeruk() { // the first time it is told, afterwards it is only sung
-  const C = CERUK; Object.assign(C, { on: 1, babak: 1, nyawa: 3, urut: [], i: 0, tempat: [0, 1, 2, 3, 4], asal: null, pos: 1, gagal: 0, K: { x: RUMAH_C[0], y: 0, z: RUMAH_C[1], di: -1, u: 1, a: null }, goyang: [0, 0, 0, 0, 0], nyala: [0, 0, 0, 0, 0], tamat: 0 }); pulangPaladin(); if (ikut_() && !TIM.lain) timMulai(); TIM.area = 'ceruk'; FOES = []; PET.happy = 0; document.body.classList.add('berlayar', 'tanpapad'); faseC('masuk', 1.4); berdiriC();
+  const C = CERUK; Object.assign(C, { on: 1, babak: 1, nyawa: 3, urut: [], i: 0, tempat: [0, 1, 2, 3, 4], asal: null, pos: 1, gagal: 0, K: { x: RUMAH_C[0], y: 0, z: RUMAH_C[1], di: -1, u: 1, a: null }, goyang: [0, 0, 0, 0, 0], nyala: [0, 0, 0, 0, 0], tamat: 0, pindah: null, kunang: null, sudah: 0, luput: 0, tukar: 0, sabar: 0, tangan: 0 }); pulangPaladin(); if (ikut_() && !TIM.lain) timMulai(); TIM.area = 'ceruk'; FOES = []; PET.happy = 0; document.body.classList.add('berlayar', 'tanpapad'); faseC('masuk', 1.4); berdiriC();
 }
 function berdiriC() { // the big ones watch from the edge of the water
   H.x = -6.3; H.z = 6.4; H.y = 0; H.vx = H.vz = 0; H.right = 1; H.back = 1; H.ph = 0; H.act = null; H.moving = false; const K = CERUK.K, o = TIM.lain; if (o) { o.x = 6.5; o.z = 6.3; o.y = 0; o.right = -1; o.ph = 0; o.act = null; o.vx = o.vz = 0; } PET.x = K.x; PET.y = K.y; PET.z = K.z; PET.ph = 0; PET.act = null; PET.tumpu = K.u >= 1 ? 1 : 0;
@@ -73,7 +73,7 @@ function cerukStep(dt) {
   lookAround();
 }
 function giliranC() { CERUK.kunang = null; CERUK.i = 0; CERUK.sisa = sabarC() + .6; faseC('ulang', 0); }
-function ulangiC(n) { const C = CERUK; C.babak = n; C.nyawa = 3; C.pos = n; susunBait(n); faseC('jeda', .9); const B = baitC(n); banner(`Verse ${n}`, B.s || `${B.n} nada`); }
+function ulangiC(n) { const C = CERUK; C.babak = n; C.nyawa = 3; C.pos = n; C.pindah = null; C.sudah = C.luput = 0; susunBait(n); faseC('jeda', .9); const B = baitC(n); banner(`Verse ${n}`, B.s || `${B.n} nada`); }
 function habisC() { const C = CERUK, n = C.babak > 6 ? 1 : C.pos; faseC('jeda', 9); pilih(C.babak > 6 ? `The long song stopped at verse ${C.babak}. Longest: ${Math.max(C.babak - 1, state.nyanyi || 0)}` : 'The song broke off again', [['Sing again', `From verse ${n}`, () => ulangiC(n)], ['Back to the marsh', 'The mushrooms will go on waiting', pulangC]]); }
 function utuhC() { // the sixth verse: the song is whole
   const f = state.f, mula = !f.ceruk; f.ceruk = 1; const k = mula ? coins(240) : 0; if (mula) state.jp++; save(); sfx('fuse'); flash(.3); for (const [x, z] of LETAK_C) burst(x, 2.6, z, 26, '#c8fff0', 2.6, { l: 1.6, g: -.5 }); faseC('jeda', 1);
@@ -82,7 +82,7 @@ function utuhC() { // the sixth verse: the song is whole
 }
 const pulangC = () => travel('rawa', PINTU_CERUK[0], PINTU_CERUK[1] + 1.3);
 function bersihCeruk() { CERUK.on = 0; CERUK.fase = ''; PET.tumpu = 0; PET.y = 0; document.body.classList.remove('tanpapad'); }
-const spotsCeruk = o => { if (CERUK.fase !== 'masuk') o.push([H.x, H.z, 2, 'Back to the marsh', () => pilih('Stop singing?', [['Continue', 'Hear the verse from the start', () => { CERUK.i = 0; CERUK.K.di >= 0 && lompatC(-1); CERUK.pindah = null; faseC('jeda', .6); }], ['Back to the marsh', 'The mushrooms will go on waiting', pulangC]])]); };
+const spotsCeruk = o => { if (CERUK.fase !== 'masuk') o.push([H.x, H.z, 2, 'Back to the marsh', () => pilih('Stop singing?', [['Continue', 'From right here', () => 0], ['Back to the marsh', 'The mushrooms will go on waiting', pulangC]])]); };
 // ---- what is seen ---------------------------------------------------------------------------------------------------------------
 function cerukDraw(t, dt) {
   const D = WORLD.ceruk, C = CERUK; if (!D) return; if (!C.on) mulaiCeruk(); const gelap_ = C.fase === 'dengar' && baitC(C.babak).gelap;
@@ -103,6 +103,6 @@ function cerukHud(W, S, u) { // whose turn it is, how far, and how many mistakes
 addEventListener('pointerdown', e => { // the nearest cap to the finger
   if (!state || state.area !== 'ceruk' || scene !== 'play' || e.target.closest('button')) return; const [cx, cy] = layar.titik(e); let b = -1, n = LAYAR.w * .11; for (let i = 0; i < 5; i++) { const [x, z] = diCeruk(i), [p, q] = spot(x, TINGGI_C[i] * .8, z), d = Math.hypot(p - cx, (q - cy) * .62); if (d < n) { n = d; b = i; } } if (b >= 0) tekanC(b);
 });
-addEventListener('keydown', e => { if (e.repeat || !state || state.area !== 'ceruk' || scene !== 'play') return; const k = '12345'.indexOf(e.key); if (k >= 0) tekanC(CERUK.tempat.indexOf(k)); }); // the keys stand for places, as on a keyboard
+addEventListener('keydown', e => { if (e.repeat || !state || state.area !== 'ceruk' || scene !== 'play') return; const k = /^(?:Numpad)?([1-5])$/.exec(e.asal || e.key); if (k) tekanC(CERUK.tempat.indexOf(k[1] - 1)); }); // the keys stand for places, as on a keyboard
 MAIN_.ceruk = { step: cerukStep, draw: cerukDraw, hud: cerukHud, spots: spotsCeruk, bersih: bersihCeruk, pulang: ['rawa', 6.9, -5.3] };
 SIDE.push({ id: 'ceruk', on: 'sura', i: 'jamur', n: 'The Broken Song', by: 'Mushroom Hollow', d: () => 'In the back wall of Spore Marsh there is a low hole between two mushrooms. From inside comes a song that always stops halfway.', g: 'Coins and 1 skill point' });

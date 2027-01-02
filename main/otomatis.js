@@ -15,7 +15,7 @@ const oto = (() => {
   const kata = (s, c = '#fff3d0') => say(H.x, 2.7, H.z, s, c);
   function tebas() { if (scene !== 'play' || UJI) return; P.s = P.s ? 0 : 1; keep(); sfx('ui'); kata(P.s ? 'Serang otomatis menyala' : 'Serang otomatis mati'); }
   function henti(s) { if (!jalan) return; jalan = 0; J = null; tanda(); if (s) kata(s); if (s === 'Sampai') tuju.sampai(); }
-  function ikut() { if (scene !== 'play' || UJI) return; if (jalan) return henti('Berhenti'); if (!target()) return kata('Belum ada tempat untuk dituju'); jalan = 1; J = null; tanda(); sfx('ui'); kata(tuju.ada() ? goal()[0].split(' (')[0] : 'Menuju tujuan misi'); }
+  function ikut() { if (scene !== 'play' || UJI) return; if (jalan) return henti('Berhenti'); if (diMain()) return kata('Belum bisa sekarang'); if (!target()) return kata('Belum ada tempat untuk dituju'); jalan = 1; J = null; tanda(); sfx('ui'); kata(tuju.ada() ? goal()[0].split(' (')[0] : 'Menuju tujuan misi'); }
   // ---- the way: A* over the ground a body can stand on ----------------------------------------------------------------------
   function cari(tx, tz, rad) {
     const G = .4, N = 800, key = (i, j) => (i + N) * 2000 + j + N, bebas = new Map(), setengah = (i, j) => { const k = key(i, j); let v = bebas.get(k); if (v === undefined) { v = free3(H.x + i * G / 2, H.z + j * G / 2); bebas.set(k, v); } return v; }, ok = (i, j) => setengah(i * 2, j * 2);

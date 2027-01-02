@@ -23,7 +23,7 @@ const tuts = (() => {
     const lama = kini(a), b = pemilik(k); P[a] = k; if (b && b !== a) P[b] = lama; for (const i of IDS) if (P[i] === i) delete P[i]; kata_ = b && b !== a ? `Swapped: ${AKSI_[b]} now uses ${label(lama)}.` : ''; keep();
   }
   const ganti = (e, k) => { Object.defineProperty(e, 'key', { value: k }); Object.defineProperty(e, 'code', { value: /^\d$/.test(k) ? 'Digit' + k : '' }); };
-  function ubah(e) { if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = nama(e); if (!k) return; const a = pemilik(k); if (a) ganti(e, a); else if (AKSI_[k] || AKSI_[(e.key || '').toLowerCase()]) ganti(e, 'Unidentified'); }
+  function ubah(e) { if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = nama(e); if (!k) return; e.asal = k; const a = pemilik(k); if (a) ganti(e, a); else if (AKSI_[k] || AKSI_[(e.key || '').toLowerCase()]) ganti(e, 'Unidentified'); }
   addEventListener('keydown', e => {
     if (e.target.tagName !== 'INPUT') tekan = 1; if (!tunggu) return ubah(e); if (scene !== 'menu' || menu.tab !== 'tuts') { tunggu = ''; return ubah(e); }
     if (e.key === 'Tab') { tunggu = ''; menu.show(); return; } e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; if (e.key === 'Escape') { tunggu = kata_ = ''; return menu.show(); }

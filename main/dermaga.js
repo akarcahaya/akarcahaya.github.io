@@ -126,7 +126,7 @@ function suratSekar() {
   momenSurat(() => { flag('dermagausai'); state.jp += 3; coins(400); give('embun', 2); save(); sfx('level'); banner('Dermaga Garam selamat', 'Ada perahu lain di dermaga timur. Ia menghadap ke selatan'); });
 }
 // ---- the boat, the next step ----------------------------------------------------------------------------------------------------
-const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -24, 13.4); const d = ke === 'dermaga', t = d && state.area === 'bakau'; travel(ke, t ? 12.4 : d ? -21.6 : KAYU_P.x, t ? 16.4 : d ? 15.2 : 13.8); };
+const berlayar = ke => { sfx('dodge'); if (ke === 'bakau') return travel(ke, -24, 13.4); const d = ke === 'dermaga', t = d && state.area === 'bakau'; return travel(ke, t ? 12.4 : d ? -21.6 : KAYU_P.x, t ? 16.4 : d ? 15.2 : 13.8); };
 function spotsDermaga(o) {
   spotsBakau(o); spotsKaram(o);
   const f = state.f; spotsPesisir(o); if (state.area !== 'dermaga') return; o.push([-18.4, 4.1, 1.8, 'Istirahat', rest]); if (SERBU) return; o.push([-21.2, 16.2, 1.5, 'Pulang', () => berlayar('pesisir')]); SLUIS_.forEach(([a, b], i) => { if (!f['pintu' + i]) o.push([a, b + .7, 1.9, f.dermaga1 ? 'Buka pintu air' : 'Periksa', () => putarPintu(i)], [a, b - .7, 1.7, f.dermaga1 ? 'Buka pintu air' : 'Periksa', () => putarPintu(i)]); });

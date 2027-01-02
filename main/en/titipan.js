@@ -160,5 +160,5 @@ SIDE.push(
 );
 STORY2.push(['janji', 'Laras\'s spearhead is whole again'], ['resep', 'Nira remembers Seruni'], ['perak', 'Sura stops chasing'], ['makan', 'Dinner at the longest table']);
 addEventListener('pointerdown', () => { if (scene === 'palu') pukulPalu(); });
-addEventListener('keydown', e => { if (e.repeat) return; const k = e.key.toLowerCase(); if (scene === 'palu' && ('ej '.includes(k) || k === 'enter')) pukulPalu(); else if (scene === 'pilih' && /^[12]$/.test(k)) jawab(k - 1); });
+addEventListener('keydown', e => { if (e.repeat) return; const k = e.key.toLowerCase(); if (scene === 'palu' && ('ej '.includes(k) || k === 'enter')) pukulPalu(); else if (scene === 'pilih' && /^[1-9]$/.test(k)) { e.stopImmediatePropagation(); jawab(k - 1); } /* the same press must not also cast, or touch a cap */ });
 $('pl').onclick = e => { const b = e.target.closest('button'); if (b) jawab(+b.dataset.i); };

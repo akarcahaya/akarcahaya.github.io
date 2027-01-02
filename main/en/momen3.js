@@ -11,18 +11,18 @@ const pemeran = k => { let F = figure(k); return { get f() { if (F.tunggu && SH[
 const tungguLembar = (k, ...kam) => SH[k] ? [] : [{ l: 9, in() { muatPasukan(k); redam(.2, .3); potongKe(...kam); }, tiap() { if (SH[k]) maju(); } }]; // nobody rides on a crab that is not there yet: the picture waits on the land, and never long
 const potongKe = (x, y, z, d, v, s) => { KAM.k = KAM.to = 1; kameraKe(x, y, z, d, v, s); Object.assign(KAM, KAM.a); }; // a straight cut, as in a film
 function niraMain(x, z, right = 1) { // Nira as a player in the scene: calm in the clothes of the village, quick in those of the road
-  const A_ = pemeran('warga'), B_ = pemeran('nira'), N = { x, z, y: 0, right, pose: 'diam', ke: null, v: 2.5, ph: 0, big: 1 };
+  const A_ = pemeran('warga'), B_ = pemeran('nira'), C_ = pemeran('pasukannirasa'), N = { x, z, y: 0, right, pose: 'diam', ke: null, v: 2.5, ph: 0, big: 1 };
   N.gambar = (t, dt) => {
-    FILM.fokus = { x: KAM.x, z: KAM.z }; let n = N.pose, jalan = 0; if (N.ke) { const a = N.ke[0] - N.x, b = N.ke[1] - N.z, l = Math.hypot(a, b), v = N.v * dt; if (l <= v || l < .03) { N.x = N.ke[0]; N.z = N.ke[1]; if (N.ke[2]) N.right = N.ke[2]; N.ke = null; } else { jalan = 1; N.x += a / l * v; N.z += b / l * v; N.ph += v * 2.3; if (Math.abs(a) > .2) N.right = Math.sign(a); n = (b < 0 && -b > Math.abs(a) ? 'nira_punggung' : 'nira_jalan') + (N.ph | 0) % 4; } }
-    const tenang = !jalan && (n === 'diam' || typeof n === 'number'), F = (tenang ? A_ : B_).f, L = (tenang ? B_ : A_).f; L.hide(); if (tenang) n = n === 'diam' ? 'nira_diam' + ((t / 2.6 * 8 | 0) % 8) : 'nira' + n; else if (!jalan) n = 'nira_' + n; F.move(jalan ? N.right * .04 : 0, jalan ? .02 * Math.sin(N.ph * Math.PI) : 0, dt); F.show(n, N.x, N.y, N.z, N.right < 0, 0, N.y > .2 ? .01 : .56); F.glow(0);
+    FILM.fokus = { x: KAM.x, z: KAM.z }; let n = N.pose, jalan = 0; if (N.ke) { const a = N.ke[0] - N.x, b = N.ke[1] - N.z, l = Math.hypot(a, b), v = N.v * dt; if (l <= v || l < .03) { N.x = N.ke[0]; N.z = N.ke[1]; if (N.ke[2]) N.right = N.ke[2]; N.ke = null; } else { jalan = 1; N.x += a / l * v; N.z += b / l * v; N.ph += v * 4 / tune.nira_langkah; if (Math.abs(a) > .2) N.right = Math.sign(a); n = (b < 0 && -b > Math.abs(a) ? 'nira_punggung' : 'nira_jalan') + (N.ph * 4 | 0) % 16; } }
+    const rasa = !jalan && typeof n === 'string' && n.startsWith('rasa') && !C_.f.tunggu ? namaRasa(n.slice(4)) : null; if (rasa) { A_.f.hide(); B_.f.hide(); C_.f.move(0, 0, dt); C_.f.show(rasa, N.x, N.y, N.z, N.right < 0, 0, N.y > .2 ? .01 : .6); C_.f.glow(0); return; } C_.f.hide(); if (!jalan && typeof n === 'string' && n.startsWith('rasa')) n = 'diam'; const tenang = !jalan && (n === 'diam' || typeof n === 'number'), F = (tenang ? A_ : B_).f, L = (tenang ? B_ : A_).f; L.hide(); if (tenang) n = n === 'diam' ? 'nira_diam' + ((t / 2.6 * 8 | 0) % 8) : 'nira' + n; else if (!jalan) n = 'nira_' + n; F.move(jalan ? N.right * .04 : 0, 0, dt); F.show(n, N.x, N.y, N.z, N.right < 0, 0, N.y > .2 ? .01 : .56); F.glow(0);
   };
-  N.usai = () => { A_.usai(); B_.usai(); }; return N;
+  N.usai = () => { A_.usai(); B_.usai(); C_.usai(); }; return N;
 }
 const duduk = (x, z, right = 1) => { const o = TIM.lain; if (!o) return; const q = near_(x, z, .25); o.x = q[0]; o.z = q[1]; o.right = right; o.vx = o.vz = o.ph = 0; }, berdiri = (x, z, right = 1) => { const q = near_(x, z, .3); H.x = q[0]; H.z = q[1]; H.y = PET.y = 0; H.right = right; H.back = 0; H.ph = 0; PET.x = q[0] - right * 1.4; PET.z = q[1] + .4; }; // where the scene leaves them, watched or skipped
 const orangnya = (k, x, z, right) => { const p = PEOPLE.find(q => q.k === k); if (p) { p.x = p.tx = x; p.z = p.tz = z; p.right = right; p.wait = 99; p.ph = 0; } return p; };
 // ---- a day and a night on the water -----------------------------------------------------------------------------------------------
 function momenTiba(usai) {
-  const P = WORLD.dermaga.P, N = niraMain(0, 0); let u = 0, naik = 1, jalan = null;
+  const P = WORLD.dermaga.P, N = niraMain(0, 0); let u = 0, naik = 1, jalan = null; N.pose = 'rasa10';
   const diAtas = () => { const x = P.position.x, z = P.position.z, y = P.position.y; H.x = x + .55; H.z = z + .14; H.y = y + .32; N.x = x + 2.2; N.z = z + .1; N.y = y + .32; PET.x = x - 1.75; PET.z = z + .1; PET.y = y + .32; PET.right = H.right = N.right = -1; };
   const gambar = (t, dt) => {
     FILM.duduk = FILM.kapal = naik; if (naik) { u = Math.min(1, u + dt / 15); LAUT.t = 0; LAUT.z = AIRLAUT_.uG.value = 13.2; const k = u * (2 - u), x = -3 - 13.2 * k, z = 21.6 - 3.4 * k; P.scale.set(-1, 1, 1); P.userData.layar(1); ayunKapal(P, [x, z], -.34, t, .1); const y = P.position.y;
@@ -32,9 +32,9 @@ function momenTiba(usai) {
   adegan_([
     { kata: [['', 'A day and a night on the water. Then the smell of salt, the smell of dried fish, and small lamps standing on wooden legs.']], in() { FILM.lagu = 'senja'; FILM.pose = 'adegan1'; H.back = 0; redam(.7, 1); sfx('ombak'); potongKe(-5, 1.6, 18.6, .92, .8, .8); }, tiap: () => { diAtas(); kameraKe(H.x + 1, 1.5, H.z - 1, .74, .9, .8); } },
     { l: 3.6, in() { kameraKe(-9, 1.9, 4, 1.02, .6, .72); sfx('dodge'); }, tiap: () => diAtas() },
-    { tiap: () => diAtas(), kata: [[NIRA_, 'Look at the houses. Their legs were lengthened. Twice, three times.', 2]], in() { kameraKe(-14, 1.2, 4, .74, .9); } },
+    { tiap: () => diAtas(), kata: [[NIRA_, 'Look at the houses. Their legs were lengthened. Twice, three times.', 2]], in() { N.pose = 'rasa4'; kameraKe(-14, 1.2, 4, .74, .9); } },
     { kata: [[HERO_, 'They did not move away.']], in() { u = Math.max(u, .72); FILM.pose = 'adegan3'; }, tiap: () => { diAtas(); kameraKe(H.x + .1, 1.4, H.z - .2, .46, 1.8); } },
-    { kata: [[NIRA_, 'Stubborn people. I like them already.', 3]], in() { N.pose = 3; }, tiap: () => { diAtas(); kameraKe(N.x - .2, 1.4, N.z - .2, .42, 1.9); } },
+    { kata: [[NIRA_, 'Stubborn people. I like them already.', 3]], in() { N.pose = 'rasa0'; }, tiap: () => { diAtas(); kameraKe(N.x - .2, 1.4, N.z - .2, .42, 1.9); } },
     { l: 2.4, in() { naik = 0; orangnya('riak', -14.9, 6.4, -1); N.y = H.y = PET.y = 0; P.scale.set(1, 1, 1); P.userData.layar(0); H.x = -21.5; H.z = 11.4; N.x = -20.2; N.z = 9.4; PET.x = -21.8; PET.z = 10.2; PET.happy = 1.4; N.pose = 'diam'; N.right = 1; N.ke = [-17.4, 7.7, 1]; H.right = 1; FILM.pose = null; redam(1, 1); potongKe(-18.6, 1.5, 8.6, .7, .8); jalan = melangkah(-19.6, 8.5, 1.7); }, tiap(_, t, dt) { LAUT.t = 0; if (jalan) jalan(t); hanyut([-20.4, 9], dt * 3); } },
   ], usai, { gambar, beres() { N.usai(); P.scale.set(1, 1, 1); P.userData.layar(0); gather_(); berdiri(-19.6, 8.5); duduk(-17.4, 7.7); } });
 }
@@ -47,9 +47,9 @@ function momenSurat(usai) {
     { kata: [['', 'The water under the pier draws back, and back, until it shows a post Riak has never seen in all their life.']], in() { FILM.lagu = 'ingatan'; redam(.5, .5); mau = 17; sfx('ombak'); H.back = 0; H.right = 1; potongKe(X - 1.2, 1.3, Z + 1.4, .96, .6); kameraKe(X, 1, Z + 2.2, .7, .5); } },
     { kata: [[RIAK_, 'Mbok! There is a bottle on the post! It is tied on!']], in() { if (Ri) { Ri.x = Ri.tx = X + .3; Ri.z = Ri.tz = Z + 1.5; } sfx('temu'); lamp(X + 1, 1, 13, '#8fffc8', 20, 5, 2); kameraKe(X + .6, .95, Z + 1.6, .36, 1.8); } },
     { l: 1.9, in() { N.ke = [X + .2, Z + 1.3, 1]; if (Ri) { Ri.x = Ri.tx = X + 1.7; Ri.right = -1; } kameraKe(X - .2, 1.1, Z + 1, .5, 1.3); }, saat: [[1.5, () => { B.visible = false; sfx('buka_simpul'); burst(X + .9, .4, 12.6, 26, '#9fffd0', 1.6, { l: 1, g: 1 }); }]] },
-    { kata: [[NIRA_, 'The same wax. The same knot. She always ties it twice, because the first one is for herself.', 2]], in() { N.pose = 2; kameraKe(X + .2, 1.3, Z + 1.1, .33, 1.6); } },
-    { kata: [['', '"Little Nira. If you are reading this, you are old enough not to obey. Do not follow me to the city. This sea is not angry. It is only held too tightly. Sekar."']], in() { N.pose = 'akar'; FILM.lagu = 'sedih'; redam(.7, 1.2); lamp(X + .2, 1.3, Z + 2.2, '#bfffe0', 14, 5, 7); kameraKe(X + .2, .95, Z + 1.1, .3, .9); } },
-    { kata: [[NIRA_, 'She knew I would come.', 1]], in() { N.pose = 0; N.right = -1; kameraKe(X + .1, 1.25, Z + 1, .31, 1.3); } },
+    { kata: [[NIRA_, 'The same wax. The same knot. She always ties it twice, because the first one is for herself.', 2]], in() { N.pose = 'rasa6'; kameraKe(X + .2, 1.3, Z + 1.1, .33, 1.6); } },
+    { kata: [['', '"Little Nira. If you are reading this, you are old enough not to obey. Do not follow me to the city. This sea is not angry. It is only held too tightly. Sekar."']], in() { N.pose = 'rasa6'; FILM.lagu = 'sedih'; redam(.7, 1.2); lamp(X + .2, 1.3, Z + 2.2, '#bfffe0', 14, 5, 7); kameraKe(X + .2, .95, Z + 1.1, .3, .9); } },
+    { kata: [[NIRA_, 'She knew I would come.', 1]], in() { N.pose = 'rasa3'; N.right = -1; kameraKe(X + .1, 1.25, Z + 1, .31, 1.3); } },
     { kata: [[HERO_, 'And she knew you would not obey.']], in() { FILM.pose = 'adegan3'; kameraKe(H.x - 1.2, 1.3, Z, .46, 1.7); } },
     { kata: [[KARANG_, 'Held too tightly. Only one person can hold the sea. He wears the same crest as you, Keeper, and he never learned to let go.']], in() { redam(.3, .8); FILM.pose = null; kameraKe(X + 3.3, 1.25, Z - .3, .36, 1.5); } },
     { kata: [[KIRU_, 'Kirr...', 2]], in() { kameraKe(PET.x + .3, 1, PET.z - .2, .46, 1.9); } },
@@ -62,7 +62,7 @@ function momenKarang(usai) {
   const gambar = (t, dt) => { if (miring) { KR.air = Math.min(.5, KR.air + dt * .5); if (dt && vr() < dt * 50) burst(x + (vr() - .5) * 7, .1, z + 1 + vr() * 2, 2, '#dffaff', 2, { l: .7, g: 5 }); } N.gambar(t, dt); };
   adegan_([...tungguLembar('pasukankarang', x - 8, 1.8, z, .9, .5),
     { kata: [['', 'A reef the size of a small hill, with a house on top. Between the stones, two eyes open.']], in() { FILM.lagu = 'genting'; redam(.4, .5); dim(.3, 99); H.right = 1; H.back = 0; N.ke = [x - 5.5, z + 1.1, 1]; kameraKe(x - 1.2, 1.8, z + .4, .84, 1); }, tiap: (_, t, dt) => { jalan(t); hanyut([x - 7.3, z + 1.9], dt * 4); if (t > 3) kameraKe(x, 1, z + .2, .46, .8); } },
-    { kata: [[NIRA_, 'The window of that house is still lit. An oil lamp, its wick cut at a slant. That is how Sekar does it.', 2]], in() { N.pose = 0; lamp(x + .2, 3, z + 1, '#ffcf80', 18, 5, 8); kameraKe(x - .3, 2.7, z, .38, 1.5); } },
+    { kata: [[NIRA_, 'The window of that house is still lit. An oil lamp, its wick cut at a slant. That is how Sekar does it.', 2]], in() { N.pose = 'rasa10'; lamp(x + .2, 3, z + 1, '#ffcf80', 18, 5, 8); kameraKe(x - .3, 2.7, z, .38, 1.5); } },
     { kata: [[HERO_, 'The binding goes into the shell. Every time he moves, it pulls.']], in() { FILM.pose = 'adegan3'; kameraKe(H.x + .2, 1.35, H.z, .38, 2); } },
     { kata: [[NIRA_, 'When he hides, steel will not reach him. But a liquid always finds a crack. Throw my bottles.', 0]], in() { N.pose = 'ayun'; kameraKe(N.x + .3, 1.3, N.z, .36, 1.8); } },
     { kata: [['', 'Old Coral stands up. The water of the whole forest tilts with him.']], in() { FILM.pose = 'adegan4'; N.pose = 'siap0'; KR.pose = 'karangtua8'; miring = 1; redam(.9, .3); sfx('roar'); sfx('ombak'); shake = .3; flash(.3); ringAt(x, z, 7, 1, '#9fe8ff').soft = 1; wave(x, 1.6, z, 1.4, .8); burst(x, 1, z + .4, 110, '#e0b090', 7, { l: 1.3 }); kameraKe(x - 1.6, 2, z + .3, .92, 2.4, .8); }, saat: [[1.1, () => { KR.pose = 'karangtua4'; sfx('tapak'); shake = .12; }]] },
@@ -76,11 +76,11 @@ function momenBebas(usai) {
   adegan_([...tungguLembar('pasukankarang', x - 8, 1.8, z, .9, .5),
     { kata: [['', 'The coral on his back cracks, then falls piece by piece, like someone who is finally allowed to put down what he carries.']], in() { FILM.lagu = 'sedih'; redam(.3, .4); H.right = 1; H.back = 0; FILM.pose = 'adegan0'; potongKe(x - .6, 1.7, z, .8, .7); kameraKe(x - .2, 1.5, z + .2, .6, .5); }, saat: [[.5, () => jatuh(30, -1)], [1.3, () => jatuh(26, 1.1)], [2, () => jatuh(34, .1)], [3, () => jatuh(20, -.6)]] },
     { kata: [[NIRA_, 'Hold the claw. Gently. I will undo the last binding.', 0]], in() { N.ke = [x - 2.2, z + 1.3, 1]; kameraKe(x - 2.4, 1.2, z + .9, .46, 1.3); } },
-    { kata: [['', 'The knot was tied twice. Nira unties it twice.']], in() { N.ke = null; N.x = x - 2.2; N.z = z + 1.3; N.right = 1; N.pose = 'akar'; redam(.12, .6); kameraKe(x - 1.7, .95, z + 1, .33, 1.2); }, saat: [[.8, ikat], [2.1, ikat]] },
+    { kata: [['', 'The knot was tied twice. Nira unties it twice.']], in() { N.ke = null; N.x = x - 2.2; N.z = z + 1.3; N.right = 1; N.pose = 'rasa9'; redam(.12, .6); kameraKe(x - 1.7, .95, z + 1, .33, 1.2); }, saat: [[.8, ikat], [2.1, ikat]] },
     { l: 2.8, in() { KR.pose = 'karangtua8'; FILM.lagu = 'rawa'; redam(1, .6); sfx('aum_musim'); sfx('ombak'); flash(.4); shake = .22; rays(x, 4, z + .6, 7, '#d0ffe8', 2); wave(x, 2, z, 1.4, 1); burst(x, 2, z + .4, 110, '#bff6ff', 6, { l: 1.5, g: 4 }); N.pose = 'mundur'; PET.happy = 1.4; kameraKe(x - .8, 2, z + .4, .86, 1.8, .85); }, saat: [[1.8, () => { KR.pose = null; sfx('tapak'); shake = .08; }]] },
-    { kata: [[NIRA_, 'There is writing on the door of his house. "He led me across. Once he is free, he knows the way to the city."', 1]], in() { N.pose = 0; lamp(x + .2, 3, z + 1, '#ffcf80', 18, 5, 9); kameraKe(x - .2, 2.7, z, .4, 1.2); } },
+    { kata: [[NIRA_, 'There is writing on the door of his house. "He led me across. Once he is free, he knows the way to the city."', 1]], in() { N.pose = 'rasa4'; lamp(x + .2, 3, z + 1, '#ffcf80', 18, 5, 9); kameraKe(x - .2, 2.7, z, .4, 1.2); } },
     { kata: [[HERO_, 'Sekar lived on his back.']], in() { FILM.pose = 'adegan5'; kameraKe(x - 4.2, 2, z + .5, .6, 1.5); } },
-    { kata: [[NIRA_, 'Seventy years old, riding a crab. Of course.', 3]], in() { N.pose = 3; N.right = -1; kameraKe(N.x - .1, 1.3, N.z, .34, 1.7); } },
+    { kata: [[NIRA_, 'Seventy years old, riding a crab. Of course.', 3]], in() { N.pose = 'rasa0'; N.right = -1; kameraKe(N.x - .1, 1.3, N.z, .34, 1.7); } },
     { kata: [['', 'Old Coral lifts himself. For the first time since he was bound, he walks the way he chooses: south. Then he stops, and waits.']], in() { N.pose = 'diam'; N.right = 1; N.ke = [x - 4.8, z + 1.4, 1]; FILM.pose = 'adegan1'; kr = 1; redam(1, 1); kameraKe(x - .9, 1.9, z + 1.4, .86, .9); } },
     { kata: [[HERO_, 'The city of the Keepers. Arung is there.'], [KIRU_, 'Kirr...', 2]], in() { FILM.pose = 'adegan3'; kameraKe(H.x + .2, 1.3, H.z - .1, .46, 1.4); } },
   ], usai, { gambar, beres() { N.usai(); KR.pose = null; KR.x = x; KR.z = z + 1.6; berdiri(x - 3.4, z + 2.1); duduk(x - 4.4, z + 1.2); } });
@@ -98,7 +98,7 @@ function momenKaram(usai) {
     { kata: [['', 'Old Coral stops where a gate used to be. Before him a city stands inside the sea: towers, streets, lamps still burning under the water.']], in() { kameraKe(-15, 2.2, 3, .9, .7); }, tiap: (_, t) => { diPunggung(); if (t > 2) kameraKe(Math.min(9, -15 + (t - 2) * 3), 2, 4.6, .88, .8); } },
     { l: 3.4, in() { redam(.35, .8); sfx('telan'); lamp(25.8, 9, 0, '#ffe8a8', 30, 12, 3.4); rays(25.6, 6, -.6, 7, '#ffe8a8', 2.6); kameraKe(24.6, 4.6, -.6, 1, 1.5, .5); }, tiap: () => diPunggung() },
     { kata: [[HERO_, 'The crest on the gate. That is my crest.']], in() { naik = 0; u = 1; KRM.geser = 0; KRM.pose = null; H.y = N.y = PET.y = 0; PET.ph = 0; H.x = -20.7; H.z = 4.6; N.x = -22.2; N.z = 4.3; N.pose = 'diam'; PET.x = -24.2; PET.z = 5; H.right = 1; FILM.pose = 'adegan3'; potongKe(-23.2, 1.9, 3.4, .78, .9); } },
-    { kata: [[NIRA_, 'Nothing is broken. It is all only wet. As if it were being kept.', 2]], in() { N.pose = 2; FILM.pose = 'adegan1'; redam(.8, 1); kameraKe(-22, 1.35, 4.2, .4, 1.5); } },
+    { kata: [[NIRA_, 'Nothing is broken. It is all only wet. As if it were being kept.', 2]], in() { N.pose = 'rasa13'; FILM.pose = 'adegan1'; redam(.8, 1); kameraKe(-22, 1.35, 4.2, .4, 1.5); } },
   ], usai, { gambar, beres() { N.usai(); KRM.geser = 0; KRM.pose = null; berdiri(-20.7, 4.6); duduk(-22.2, 4.3); } });
 }
 // ---- the chains that go down to the sea -----------------------------------------------------------------------------------------------------
@@ -117,7 +117,7 @@ function momenArung(usai) {
     { kata: [[ARUNG_, 'You step on water. So you are real. Good. The others never make a ripple.', 0]], in() { lihat(1); } },
     { kata: [[HERO_, 'Arung. We bring your oath from the north.']], in() { FILM.pose = 'adegan3'; ringAt(H.x, H.z + .1, 1.6, 1, '#bfeaff').soft = 1; lihat(-4); } },
     { kata: [[ARUNG_, 'The sea may come, the sea may go. I was the one who taught it. Then the sea went and took four hundred and twelve people, and I stopped believing in the second part.', 2]], in() { FILM.pose = null; redam(.2, .8); AR.pose = 'penjagapasang11'; lihat(1); } },
-    { kata: [[NIRA_, 'They are not down there. There are only wet houses.', 1]], in() { N.pose = 0; lihat(.4); } },
+    { kata: [[NIRA_, 'They are not down there. There are only wet houses.', 1]], in() { N.pose = 'rasa2'; lihat(.4); } },
     { kata: [[ARUNG_, 'As long as the water is high, I do not have to know that. Go. I have only two hands, and both are in use.', 1]], in() { AR.pose = 'penjagapasang12'; sfx('rantai'); redam(.5, .5); lihat(1); } },
     { kata: [[HERO_, 'Then we will open them, one by one.']], in() { FILM.pose = 'adegan4'; N.pose = 'siap0'; lihat(-4); } },
     { l: 2.6, in() { AR.pose = 'penjagapasang10'; ayun = 1; redam(1, .3); sfx('roar'); sfx('ombak'); shake = .3; flash(.35); wave(x, 2, z, 1.6, 1); ringAt(x, z, 11, 1.4, '#9fe0ff').soft = 1; burst(x, 1, z + .4, 120, '#dffaff', 8, { l: 1.4, g: 5 }); kameraKe(-.4, 2, z + .5, 1, 1.4, .9); } },
@@ -134,7 +134,7 @@ function momenLepas(usai) {
   adegan_([...tungguLembar('pasukanpasang', -6, 2, 3, .9, .5),
     { kata: [['', 'His chains fall, one by one. He holds the last a little longer.']], in() { FILM.lagu = 'sedih'; redam(.2, .4); dim(.4, 99); H.right = 1; H.back = 0; FILM.pose = 'adegan0'; potongKe(.2, 1.9, z + .7, .76, .7, .9); }, saat: [[.8, () => R.lepas(0)], [1.9, () => R.lepas(5)], [3, () => R.lepas(3)]] },
     { kata: [[ARUNG_, 'If I let go, I will see it. The streets. The doors.', 2]], in() { for (const i of [0, 5, 3]) if (!R.L[i].t) R.L[i].t = 9; lihat(.7); } },
-    { kata: [[NIRA_, 'Yes. I was afraid too when I opened my mother\'s recipe book. I will stay here while you look.', 1]], in() { N.ke = [x - 1.35, z + .25, 1]; N.pose = 0; lihat(.2); } },
+    { kata: [[NIRA_, 'Yes. I was afraid too when I opened my mother\'s recipe book. I will stay here while you look.', 1]], in() { N.ke = [x - 1.35, z + .25, 1]; N.pose = 'rasa5'; lihat(.2); } },
     { kata: [[HERO_, 'The oath has two lines, Arung. You kept the first one alone. With the second, we will help.']], in() { N.ke = null; N.x = x - 1.35; N.z = z + .25; N.right = 1; FILM.pose = 'adegan3'; lihat(-1.6); } },
     { kata: [['', 'He opens his hands.']], in() { redam(.02, .5); AR.pose = 'penjagapasang15'; FILM.pose = 'adegan1'; lihat(.6); }, saat: [[1, () => R.lepas(2)]] },
     { l: 4.6, in() { if (!R.L[2].t) R.lepas(2); AR.surut = 1; FILM.lagu = 'senja'; redam(.9, 2); sfx('ombak'); dim(0, .1); flash(.5); rays(x, 5, z, 10, '#ffe6b0', 4); wave(x, 1.6, z, 1.8, 1.4); ringAt(x, z, 14, 2.4, '#ffe6b0').soft = 1; for (const [a, b, c] of [[-9, 7, -7], [2, 9, -3], [13, 7, -7]]) lamp(a, b, c, '#ffcf8a', 46, 20, 34); burst(x, 1, z + .4, 120, '#e8fbff', 7, { l: 2, g: 2 }); kameraKe(.6, 2.4, z + .6, 1.16, .9, .72); } },
@@ -144,9 +144,9 @@ function momenLepas(usai) {
     { kata: [['Sekar', 'Of course they got out, you old fool. That very night, over the hill behind the city. Who do you think built Salt Pier?', 1]], in() { kx = Math.max(kx, -5.5); W.on = 1; W.x = -3.9; W.ke = -1.9; W.pose = 'sekar6'; lamp(-5.2, 3.4, z + .6, '#ffcf80', 22, 6, 12); lihat(-1.3); } },
     { kata: [[ARUNG_, 'I held the sea for sixty years for an empty city.', 2]], in() { FILM.lagu = 'sedih'; redam(.5, 1); AR.pose = 'penjagapasang11'; lihat(-1.3); } },
     { kata: [['Sekar', 'You held the sea for sixty years for people you love. You only had the wrong address.', 0]], in() { W.x = W.ke; W.pose = 'sekar5'; lihat(-1.3); } },
-    { kata: [[NIRA_, 'Mbok Asin says their leader was lost at sea. She still sets out a plate for him.', 2]], in() { W.pose = 'sekar9'; N.right = 1; H.right = 1; N.pose = 2; lihat(-1.3); } },
+    { kata: [[NIRA_, 'Mbok Asin says their leader was lost at sea. She still sets out a plate for him.', 2]], in() { W.pose = 'sekar9'; N.right = 1; H.right = 1; N.pose = 'rasa2'; lihat(-1.3); } },
     { kata: [[HERO_, 'Then his food is getting cold. Come.']], in() { W.pose = 'sekar8'; FILM.pose = 'adegan3'; FILM.lagu = 'kampung'; redam(.9, 1); lihat(-3.4); } },
-    { kata: [[KIRU_, 'Kirr!', 0]], in() { PET.happy = 1.6; PET.right = 1; N.pose = 3; W.pose = 'sekar7'; AR.pose = 'penjagapasang15'; lihat(-1.3); } },
+    { kata: [[KIRU_, 'Kirr!', 0]], in() { PET.happy = 1.6; PET.right = 1; N.pose = 'rasa14'; W.pose = 'sekar7'; AR.pose = 'penjagapasang15'; lihat(-1.3); } },
     { l: 2.4, in() { rays(x, 5, z, 10, '#ffe6b0', 2.4); kameraKe(-1.4, 2.4, z + .4, 1.05, .6, .85); } },
   ], usai, { gambar, beres() { N.usai(); R.usai(); K.usai(); W.f.usai(); AR.surut = 0; AR.pose = null; berdiri(x - 2.4, z + 1.1); duduk(x - 1.35, z + .4); } });
 }
