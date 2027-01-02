@@ -64,7 +64,7 @@ function bangunSela(S, o) {
   for (const [i, [x, z]] of scatter(o.besar || 9, 3).entries()) pilih_(x).besar(S, x, z, i); for (const [i, [x, z]] of scatter(o.sedang || 20, 1.6).entries()) pilih_(x).sedang(S, x, z, i);
   const hijau = [Q.dari, Q.ke].map(k => ({ padang: ['#fff6e6', '#c9d4ff'], hutan: ['#a8f0ff', '#d9b8ff'], rawa: ['#a8ffe4', '#d9b8ff'] })[k]); [...Array(18)].forEach(() => { const x = (dr() * 2 - 1) * A.w, c = hijau[Q.at(x) > .5 ? 1 : 0]; if (c) flowers(S, [[x, A.z0 + dr() * (A.z1 - A.z0), 1 + dr(), 16]], c); });
   for (const p of o.api || []) lampu.push({ x: p[0], l: lampLight(S, p[0], p[1], p[2], p[3], p[4], p[5]), i: p[4] });
-  const f = finds(S), ada = L_ => L_.some(k => k === Q.dari || k === Q.ke); flush(S); if (o.akhir) o.akhir(S); return Object.assign(f, { sela: { lampu, abu: ada(['tebing']) && hujanAbu(S), bara: ada(PANAS_) && baraNaik(S), draw: o.draw } });
+  const f = finds(S), ada = L_ => L_.some(k => k === Q.dari || k === Q.ke); flush(S); const lebih = o.akhir && o.akhir(S); return Object.assign(f, lebih, { sela: { lampu, abu: ada(['tebing']) && hujanAbu(S), bara: ada(PANAS_) && baraNaik(S), draw: o.draw } });
 }
 function petiSela(i) { // no armour in these small chests, only something for the road
   const [x, z] = A.chests[i]; laku('peti', x); flag(state.area + 'chest' + i); sfx('chest'); const g = A.bekal || ['ramuan', 'roti'], c = coins(Math.round(24 + A.wild * 9)); for (const k of g) give(k); later(.7, () => say(H.x, 2.9, H.z, `+${c} keping`, '#ffcf6a')); burst(x, .8, z + .2, 40, '#ffd46a', 3.4, { l: .9 }); banner('Bekal perjalanan', g.map(k => '1 ' + BARANG[k].n).join(' dan '));

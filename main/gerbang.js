@@ -29,8 +29,9 @@ const gerbang = {
   },
   ukir(D, x, y, z, m, k = 1) { const g = new D3.CylinderGeometry(.11 * k, .11 * k, .05, 4); g.rotateX(Math.PI / 2); const q = new D3.Mesh(g, m); q.position.set(x, y, z); q.scale.set(.75, 1.25, 1); D.add(q); },
   // a gate that leads nowhere for now (a fight is on) burns low; one you stand before burns high
-  draw(t, dt) { const L = WORLD.gerbang, tutup = state.bossOn || SERBU || LAT || ULANG; for (const G of L) { const d = Math.hypot(H.x - G.kaki[0], H.z - G.kaki[1]), ke = G.lewat > 0 ? 2.4 : tutup ? .16 : d < 3 ? 1.3 : 1; G.lewat = Math.max(0, (G.lewat || 0) - dt); G.k += (ke - G.k) * Math.min(1, dt * (G.lewat ? 7 : 3)); G.U.uK.value = G.k; G.l.intensity = G.terang * G.k * (.94 + .06 * Math.sin(t * 2.3)); G.tanda.color.copy(G.dasar).multiplyScalar(Math.max(.12, G.k) * (.72 + .28 * Math.sin(t * 2.1))); if (G.anak) G.anak(t, G.k); } },
-  lewat(i) { const G = WORLD.gerbang && WORLD.gerbang[i]; if (!G) return; G.lewat = 1; const c = i ? '#d8f6ff' : '#ffc46a'; burst(H.x, 1.2 + H.y, H.z + .1, 18, c, 2.2, { g: i ? 1 : -2, l: .8 }); burst(G.position.x, G.position.y + 1.4, G.position.z + .4, 22, c, 3, { g: i ? 2 : -1.5, l: .9 }); }
+  draw(t, dt) { const L = WORLD.gerbang, tutup = state.bossOn || SERBU || LAT || ULANG; for (const G of L) { const d = Math.hypot(H.x - G.kaki[0], H.z - G.kaki[1]), ke = G.lewat > 0 ? 2.4 : tutup || G.kunci && G.kunci() ? .16 : d < 3 ? 1.3 : 1; G.lewat = Math.max(0, (G.lewat || 0) - dt); G.k += (ke - G.k) * Math.min(1, dt * (G.lewat ? 7 : 3)); G.U.uK.value = G.k; G.l.intensity = G.terang * G.k * (.94 + .06 * Math.sin(t * 2.3)); G.tanda.color.copy(G.dasar).multiplyScalar(Math.max(.12, G.k) * (.72 + .28 * Math.sin(t * 2.1))); if (G.anak) G.anak(t, G.k); } },
+  lewat(i) { const G = WORLD.gerbang && WORLD.gerbang[i]; if (!G) return; G.lewat = 1; i = G.U.uD.value; const c = i ? '#d8f6ff' : '#ffc46a'; burst(H.x, 1.2 + H.y, H.z + .1, 18, c, 2.2, { g: i ? 1 : -2, l: .8 }); burst(G.position.x, G.position.y + 1.4, G.position.z + .4, 22, c, 3, { g: i ? 2 : -1.5, l: .9 }); },
+  keluar(ke) { const i = (WORLD.gerbang || []).findIndex(g => g.ke === ke); if (i >= 0) this.lewat(i); }
 };
 // the way up: wide treads of pale stone, a line of embers on every edge that runs towards the gate, a fire bowl on either side of it
 function tanggaNaik(S) {
@@ -44,12 +45,22 @@ function tanggaNaik(S) {
   const api = [-1, 1].map(s => { const a = X - .15 + s * 1.95, b = z - .72; kolom(S, a, -2, b, .3, 2 + Y + .55); const f = flame(); f.position.set(a, Y + 1.02, b + .06); f.rotation.x = -.25; f.userData.live = 1; S.add(f); return f; }); G.anak = (t, k) => api.forEach((f, i) => { f.scale.setScalar((.5 + .32 * Math.min(1.6, k)) * (1 + .06 * Math.sin(t * 9 + i * 2))); f.updateMatrix(); });
   return G;
 }
-// the way north: the wall of the cave cracked open and the cold comes in. The same arch, grown over with ice
-function lorongUtara(S) {
-  const x = -9.3, z = -2.75, es = M_.bongkah2 ||= new D3.MeshLambertMaterial({ color: '#8fc8e4', emissive: '#1f6a94', emissiveIntensity: .6 }), jernih = M_.runcing2 ||= new D3.MeshLambertMaterial({ color: '#d6f2ff', emissive: '#3f8fb8', emissiveIntensity: .7 });
-  bahanAbu(); for (const [a, b, r, h] of [[-2.5, -.5, .6, 4.2], [-1.9, -1.2, .7, 5.4], [-.9, -1.5, .74, 6.4], [.1, -1.6, .76, 6.8], [1.1, -1.5, .74, 6.2], [2, -1.2, .7, 5.2], [2.6, -.6, .56, 3.9], [-3.2, -.1, .54, 3], [3.2, -.2, .46, 2.9]]) kolom(S, x + a, -2, z + b, r, h); // the rock is always there, the way through only since the ice moved
-  const G = gerbang.buat(S, x, .2, z, 2.7, 3.7, 1, 4.2), D = new D3.Group(); G.kaki = [-8.7, -.3]; G.add(D);
+function lapisEs(G) { // the crystals that grow on a cold arch
+  const D = new D3.Group(), es = M_.bongkah2 ||= new D3.MeshLambertMaterial({ color: '#8fc8e4', emissive: '#1f6a94', emissiveIntensity: .6 }), jernih = M_.runcing2 ||= new D3.MeshLambertMaterial({ color: '#d6f2ff', emissive: '#3f8fb8', emissiveIntensity: .7 }); G.add(D);
   for (const [a, y, b, r, h] of [[-2.05, -.3, .3, .42, 2.3], [-2.5, -.3, .62, .34, 1.4], [-1.75, -.3, .8, .26, .8], [2.05, -.3, .3, .44, 1.9], [2.52, -.3, .6, .34, 1.15], [1.78, -.3, .84, .26, .66], [-1.45, 3.15, .12, .34, .9], [1.5, 3.05, .12, .34, .76], [-.66, 3.86, .1, .3, .78], [0, 4.0, .1, .38, 1.15], [.66, 3.84, .1, .3, .64]]) { const m = pilar(D, a, y, b, r, h, a * 7 + y); m.material = es; const c = new D3.Mesh(new D3.ConeGeometry(r * .84, r * 1.3, 6), jernih); c.position.set(a, y + h + r * .5, b); D.add(c); }
   for (let i = 0; i < 9; i++) { const u = (i - 4) / 4.4 * 1.3, h = .3 + (i * 5 % 4) * .15, m = new D3.Mesh(new D3.ConeGeometry(.085, h, 5), jernih); m.rotation.x = Math.PI; m.position.set(u, 2.35 + Math.sqrt(Math.max(0, 1.82 - u * u)) - h / 2, .36); D.add(m); } bake(D);
+}
+// the far side of each: the same arch at the end of a road, turned a little towards whoever looks. s: which end, kunci: when it is still shut
+function gerbangTepi(S, x, z, s, dingin, kunci) {
+  const putar = -s * .8, c = Math.cos(putar), d = Math.sin(putar), G = gerbang.buat(S, x, .06, z, 2.7, 3.7, dingin, 4.2); G.rotation.y = putar; G.kaki = [x - s * 2.6, z]; G.ke = 'telaga'; G.kunci = kunci; if (dingin) lapisEs(G);
+  for (const [a, b, r, h] of [[-2.5, -.6, .6, 3.7], [-1.9, -1.3, .7, 4.9], [-.9, -1.6, .74, 5.9], [.1, -1.7, .76, 6.3], [1.1, -1.6, .74, 5.7], [2, -1.3, .7, 4.7], [2.6, -.6, .56, 3.2]]) kolom(S, x + a * c + b * d, -.4, z - a * d + b * c, r, h);
+  for (const a of [-1.72, 1.72]) SOLID.push([x + a * c, z - a * d, .36, .36]); return G;
+}
+// the way north: the wall of the cave cracked open and the cold comes in. The same arch, grown over with ice
+function lorongUtara(S) {
+  const x = -9.3, z = -2.75;
+  bahanAbu(); for (const [a, b, r, h] of [[-2.5, -.5, .6, 4.2], [-1.9, -1.2, .7, 5.4], [-.9, -1.5, .74, 6.4], [.1, -1.6, .76, 6.8], [1.1, -1.5, .74, 6.2], [2, -1.2, .7, 5.2], [2.6, -.6, .56, 3.9], [-3.2, -.1, .54, 3], [3.2, -.2, .46, 2.9]]) kolom(S, x + a, -2, z + b, r, h); // the rock is always there, the way through only since the ice moved
+  const G = gerbang.buat(S, x, .2, z, 2.7, 3.7, 1, 4.2); G.kaki = [-8.7, -.3];
+  lapisEs(G);
   for (const [a, b, r] of [[0, 1.35, .95], [.25, 2.5, .8]]) lempeng(G, a, b, r, -.14, 1.7); const putih = new D3.Mesh(new D3.PlaneGeometry(5.6, 4.6), new D3.MeshLambertMaterial({ map: embunBeku(), transparent: true, depthWrite: false, color: '#9fb6c4', opacity: .85 })); putih.rotation.x = -Math.PI / 2; putih.position.set(.1, .0, 2.4); putih.renderOrder = 1; G.add(putih); return G;
 }
