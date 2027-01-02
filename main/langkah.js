@@ -69,7 +69,7 @@ function heroStep(dt) {
       if (p >= 1) { const held = KEY.j || KEY.serang; H.act = null; if (scene === 'play') { if (H.antre) antreStep(0); else if (ksatria() && held && !H.next) mulaiBerat(); else if (held || H.next) begin('strike'); } } }
     else if (H.act === 'hurt' && H.t > (H.broke > 0 ? .7 : .26)) H.act = null; }
   // Four beats a stride, a foot lands on every second one
-  const went_ = H.air || slide(H, mx * dt, mz * dt) && !(H.side && !H.past); if (!H.air) feel(dt, went_); const sp = Math.hypot(H.vx, H.vz), old = H.ph | 0; H.ph = sp > .3 && !H.act ? H.ph + (want ? sp / sp0 * 13 : sp / (run ? tune.run_stride : tune.walk_stride) * 4) * dt : 0; if (H.ph && (H.ph | 0) !== old && (H.ph | 0) % 2 === 0) { pijak(H.x, H.z, run); jejak(H.x, H.z); burst(H.x - H.right * .1, .05, H.z, run ? 6 : 2, dekatnya() === 'lembah' ? '#e6f2ff' : '#a08c5c', run ? 1.5 : .7, { g: 2, s: run ? 5 : 4 }); if (run) shake = Math.max(shake, .012); }
+  const went_ = H.air || slide(H, mx * dt, mz * dt) && !(H.side && !H.past); if (!H.air) feel(dt, went_); const sp = Math.hypot(H.vx, H.vz), old = H.ph | 0; H.ph = sp > .3 && !H.act ? H.ph + (want ? sp / sp0 * 13 : sp / (run ? tune.run_stride : H.k === 'nira' ? tune.nira_langkah : tune.walk_stride) * 4) * dt : 0; if (H.ph && (H.ph | 0) !== old && (H.ph | 0) % 2 === 0) { pijak(H.x, H.z, run); jejak(H.x, H.z); burst(H.x - H.right * .1, .05, H.z, run ? 6 : 2, dekatnya() === 'lembah' ? '#e6f2ff' : '#a08c5c', run ? 1.5 : .7, { g: 2, s: run ? 5 : 4 }); if (run) shake = Math.max(shake, .012); }
   if (H.arc) { H.arc += dt / .2; if (H.arc > 1) H.arc = 0; }
 }
 // Quiet everyday poses, seen while he stands still: until when, and which picture

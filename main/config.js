@@ -8,7 +8,7 @@ window.CONFIG = {
   seed: 1, // every gameplay random call reads rng(), seeded from this (or ?seed= in the address)
   volume: v_(0.5, 0, 1, 0.05),
   // Paladin (pixels per second, seconds, points)
-  hero_speed: v_(78, 40, 180, 2), run_speed: v_(150, 60, 300, 2), walk_stride: v_(1.2, 0.4, 4, 0.05), run_stride: v_(2.75, 0.8, 6, 0.05), hero_hp: v_(110, 40, 300, 5), hp_per_level: v_(6, 0, 40, 1), hp_point: v_(14, 0, 60, 1), level_power: v_(0.05, 0, 0.5, 0.01), level_cap: v_(40, 2, 60, 1), level_kuat: v_(1.075, 1, 1.4, 0.005), ikut_level: v_(0.65, 0, 1, 0.05), longgar_level: v_(2, 0, 20, 1), jauh_level: v_(2, 0, 8, 1), lunak_maks: v_(5, 0, 12, 1), status_points: v_(2, 1, 9, 1),
+  hero_speed: v_(78, 40, 180, 2), run_speed: v_(150, 60, 300, 2), walk_stride: v_(1.2, 0.4, 4, 0.05), nira_langkah: v_(1.5, 0.4, 4, 0.05), run_stride: v_(2.75, 0.8, 6, 0.05), hero_hp: v_(110, 40, 300, 5), hp_per_level: v_(6, 0, 40, 1), hp_point: v_(14, 0, 60, 1), level_power: v_(0.05, 0, 0.5, 0.01), level_cap: v_(40, 2, 60, 1), level_kuat: v_(1.075, 1, 1.4, 0.005), ikut_level: v_(0.65, 0, 1, 0.05), longgar_level: v_(2, 0, 20, 1), jauh_level: v_(2, 0, 8, 1), lunak_maks: v_(5, 0, 12, 1), status_points: v_(2, 1, 9, 1),
   dodge_speed: v_(265, 120, 450, 5), dodge_time: v_(0.26, 0.1, 0.6, 0.02), dodge_wait: v_(0.6, 0.1, 2, 0.05),
   // Jump: seconds in the air, height and longest leap in paces, height from which ground blows miss; the blow from the air
   // Light graphics: pixels drawn, side of the shadow map, pictures a second, share of the grass and of the drifting specks

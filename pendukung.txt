@@ -1,0 +1,2 @@
+# Para Penjaga Cahaya: satu baris satu nama. Baris yang diawali # tidak ditampilkan.
+# Contoh dengan ucapan:  Nama | ucapan singkat
