@@ -25,7 +25,7 @@ const mekar = (() => {
     G => { // wheat where the beetles used to eat the fence, a scarecrow, lamps and flower beds
       const L = [], [x, z] = LADANG; for (let r = 0; r < 6; r++) for (let u = -2.15; u <= 2.15; u += .15) L.push({ x: x + u + (dr() - .5) * .1, y: -.02, z: z - .78 + r * .31 + (dr() - .5) * .08, s: .85 + dr() * .3, f: dr() < .5, c: lin(['#ffffff', '#fff1cf', '#f0dcae'][dr() * 3 | 0]) }); cards(G, gandumTex, L, .42, .9, .07, { cast: 1 });
       const R = new Rakit(G, x + .5, z - .2, 0, 1, 31); R.beam('balok', [0, 0, 0], [0, 1.45, 0], .09); R.beam('balok', [-.62, 1.12, 0], [.62, 1.16, 0], .07); R.box('kulit', 0, .96, 0, .46, .56, .26); for (const s of [-1, 1]) { R.box('kulit', s * .42, 1.13, 0, .4, .19, .2, { rz: s * .06 }); R.box('jerami', s * .68, 1.12, 0, .17, .13, .13); } R.box('jerami', 0, .66, 0, .36, .14, .2); R.ball('jerami', 0, 1.42, 0, .18); R.cyl('besi', 0, 1.56, 0, .1, .2, .17, 8); R.cyl('besi', 0, 1.49, 0, .24, .25, .03, 8); R.done();
-      const P = new Rakit(G, 0, 0, 0, 1, 5); tiang(P, -12.35, 5.5); tiang(P, -1.9, 12.25); tiang(P, 4.55, 9.9, -1); P.done();
+      const P = new Rakit(G, 0, 0, 0, 1, 5); tiang(P, -12.35, 5.5); tiang(P, -9.9, 10.6); tiang(P, 4.55, 9.9, -1); P.done();
       petak(G, -9.35, 8.75, 1.5, .5, ['#ffd9c9', '#ffffff', '#f6b3a8'], 20); petak(G, 7.1, 8.35, 1.5, .5, ['#cdd3ff', '#ffffff', '#b9a6f0'], 20);
     },
     G => { // a house of grey stone, with an anvil in front of it and iron lamps along the road
@@ -48,7 +48,7 @@ const mekar = (() => {
     },
   ];
   // what one cannot walk through: [x, z, half width, half depth], and which of it is too high to jump
-  const PADAT = [[[-6.2, 12.9, .2, .18], [-12.35, 5.5, .22, .18], [-1.9, 12.25, .22, .18], [4.55, 9.9, .22, .18]], [[16.6, .7, 1.95, 1.35, 1], [15.5, 1.3, .8, .8, 1], [17.7, 1.3, .8, .8, 1], [15.45, 2.65, .42, .3], [17.75, 2.5, .36, .3], [11.3, 2.35, .3, .25], [19.1, 3.3, .3, .25]], [[4.5, 5.5, .2, .18], [6.4, 5.5, .2, .18], [5.45, 5.5, 1, .2]], [[-10.75, 13.2, 1.15, .36], [-12.1, 13.5, .32, .28], [-9.45, 13.5, .32, .26], [5.35, 13.35, 1.2, .5]]];
+  const PADAT = [[[-6.2, 12.9, .2, .18], [-12.35, 5.5, .22, .18], [-9.9, 10.6, .22, .18], [4.55, 9.9, .22, .18]], [[16.6, .7, 1.95, 1.35, 1], [15.5, 1.3, .8, .8, 1], [17.7, 1.3, .8, .8, 1], [15.45, 2.65, .42, .3], [17.75, 2.5, .36, .3], [11.3, 2.35, .3, .25], [19.1, 3.3, .3, .25]], [[4.5, 5.5, .2, .18], [6.4, 5.5, .2, .18], [5.45, 5.5, 1, .2]], [[-10.75, 13.2, 1.15, .36], [-12.1, 13.5, .32, .28], [-9.45, 13.5, .32, .26], [5.35, 13.35, 1.2, .5]]];
   function dirikan(S) { // built at the very end, with dice of its own, so that nothing older moves
     const d0 = dr; dr = mkRand(7301); const G = BANGUN.map(f => { const g = new D3.Group(); g.userData.flat = g.userData.live = 1; g.visible = false; S.add(g); f(g); return g; }), so = PADAT.map(L => L.map(([x, z, a, b, t]) => { const q = [x, z, 1e-5, 1e-5]; SOLID.push(q); return [q, a, b, t]; })); dr = d0; return { G, so, n: 0 };
   }

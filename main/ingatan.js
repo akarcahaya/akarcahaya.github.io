@@ -78,7 +78,7 @@ function goalDasar(W) {
   if (!f.namaba) { const q = WORLD && state.area === 'dasar' && WORLD.kecil && WORLD.kecil.L[0]; return ['Suruh Kiru masuk ke celah di dinding utara', q ? K(q.x, q.z + .8) : K(-7.6, -4)]; } if (!f.dasarbela) return ['Seberangi sungai timur dan temui Penjaga Bara', K(21, 5)]; return state.bossOn ? null : ['Turun ke Telaga Bara dan ucapkan namanya', T(0, 3)];
 }
 function spotsDasar(o) {
-  const f = state.f; if (state.area === 'telaga') { if (SERBU || state.bossOn || LAT || ULANG) return; o.push([-4.6, 7.9, 1.7, 'Istirahat', rest], [-8.5, 5.7, 1.7, 'Naik', () => travel('dasar', 28.8, 5)]); if (f.tua) o.push([0, -1.6, 2.4, 'Bicara', bicaraBaraya]); return; } if (state.area !== 'dasar') return; o.push([-28.6, 11.5, 1.8, 'Istirahat', rest]); if (SERBU || state.bossOn || ING || !f.dasar1) return;
+  const f = state.f; if (state.area === 'telaga') { if (SERBU || state.bossOn || LAT || ULANG) return; o.push([-4.6, 7.9, 1.7, 'Istirahat', rest], [-8.5, 5.7, 1.7, 'Naik', () => { gerbang.lewat(0); travel('dasar', 28.8, 5); }]); if (f.tua) o.push([0, -1.6, 2.4, 'Bicara', bicaraBaraya]); return; } if (state.area !== 'dasar') return; o.push([-28.6, 11.5, 1.8, 'Istirahat', rest]); if (SERBU || state.bossOn || ING || !f.dasar1) return;
   if (!f.ing0) o.push([A.landasan[0], A.landasan[1] + 1.3, 1.7, 'Jaga', jagaLandas]); if (!f.ing1) o.push([A.mangkuk[0], A.mangkuk[1] + .8, 1.6, 'Ambil api', ambilApi]); if (!f.ing2) o.push([.6, 1.6, 1.6, 'Dengarkan', dengar_]);
 }
 function langkahDasar() {
