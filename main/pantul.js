@@ -41,16 +41,16 @@ PANTUL_.siap = (u, C) => { u.vp.value.multiplyMatrices(C.projectionMatrix, C.mat
 const genangan = (x, z) => Math.sin(x * .83 + 1.7 * Math.sin(z * .61)) + Math.sin(z * 1.27 + 1.3 * Math.sin(x * .47 + 1)) + .5 * Math.sin(x * 2.3 + z * 1.9), batasGenang = w => 2.15 - 1.7 * w;
 const GENANG_F = `
 #if defined(OPAQUE)&&!defined(KERING)
-if(uH.w>0.&&vKaki.y<.45&&vKaki.y>-.35){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;if(ng>.955){vec2 q=(floor(vKaki.xz*22.)+.5)/22.;float g=sin(q.x*.83+1.7*sin(q.y*.61))+sin(q.y*1.27+1.3*sin(q.x*.47+1.))+.5*sin(q.x*2.3+q.y*1.9)-2.15+1.7*uH.w,b=smoothstep(0.,.12,g)*.85+smoothstep(-.3,0.,g)*.1;
+if(uH.w>0.&&vKaki.y<.45&&vKaki.y>-.35){float ng=inverseTransformDirection(nonPerturbedNormal,viewMatrix).y;if(ng>.8){vec2 q=(floor(vKaki.xz*22.)+.5)/22.;float g=sin(q.x*.83+1.7*sin(q.y*.61))+sin(q.y*1.27+1.3*sin(q.x*.47+1.))+.5*sin(q.x*2.3+q.y*1.9)-2.15+1.7*uH.w-3.*smoothstep(uH.t-2.,uH.t,q.y),b=(smoothstep(0.,.12,g)*.85+smoothstep(-.3,0.,g)*.1)*step(.955,ng);
 #ifdef KILAP
 b=max(b,.3*uH.w);
 #endif
-b=max(b,smoothstep(-1.5,-.2,vKaki.z-uH.z)*.62);gl_FragColor.rgb*=1.-.5*b;gl_FragColor.a=1.-b;}}
+float s=smoothstep(-.95,-.15,q.y-uH.z+.45*sin(q.x*.9+sin(q.x*.37)*2.)+.2*sin(q.x*2.7));gl_FragColor.rgb*=1.-.5*b;gl_FragColor.rgb*=mix(vec3(1.),vec3(.7,.71,.76),s);gl_FragColor.a=1.-max(b,s*.2);}}
 #endif`;
-const BECEK_ = { value: 0 }, RENDAM_F = 'if(uBc>0.&&ip.y<.4){float g=sin(ip.x*.83+1.7*sin(ip.z*.61))+sin(ip.z*1.27+1.3*sin(ip.x*.47+1.))+.5*sin(ip.x*2.3+ip.z*1.9)-2.15+1.7*uBc;transformed*=1.-.8*smoothstep(-.12,.14,g);}'; // grass hardly grows in a puddle
+const BECEK_ = { value: 0 }, tepiBecek = (z, t = HALUS.t) => 3 * halus(Math.max(0, Math.min(1, (z - t + 2) / 2))), RENDAM_F = 'if(uBc>0.&&ip.y<.4){float g=sin(ip.x*.83+1.7*sin(ip.z*.61))+sin(ip.z*1.27+1.3*sin(ip.x*.47+1.))+.5*sin(ip.x*2.3+ip.z*1.9)-2.15+1.7*uBc;transformed*=1.-.8*smoothstep(-.12,.14,g);}'; // grass hardly grows in a puddle
 function basahDi(x, z) { // 0 dry, 1 in water
   if (A.stream && (A.stream.lahar || A.stream.jurang) || A.lahar || onBridge(x, z) || diEs(x, z)) return 0; if (terendam(x, z) || waterD(x, z) < 1.12) return 1;
-  return HALUS.w > 0 && naikBatu(x, z) < .3 && genangan(x, z) > batasGenang(HALUS.w) + .05 ? .6 : 0;
+  return HALUS.w > 0 && naikBatu(x, z) < .3 && genangan(x, z) - tepiBecek(z) > batasGenang(HALUS.w) + .05 ? .6 : 0;
 }
 let riakKe = 0, tetesKe = 0; const JEJAK_AIR = new WeakMap();
 function riakDi(x, z, k) { const q = LENS.mix.uniforms.rk.value[riakKe = (riakKe + 1) % 6]; q.set(x, z, 0, k); }
@@ -73,7 +73,7 @@ float n=sin(w*1.25+k.x*3.);a=.06+.94*smoothstep(.1,.95,n);gl_Position=projection
 const PUTIH_RONA = [[1, 1, 1], [1, 1, 1], 1]; let udaraDi = '', udaraBasah = -1;
 function pantulDraw(t, dt) {
   if (!DAUNAN) buatUdara(); const u = LENS.mix.uniforms, on = !mutu.rendah, a = state.area, senja_ = a === 'senja' && state.f.senjausai; NAFAS_.value.set(t * 1.5 % 6283, on ? 1 : 0);
-  const malam = a === 'padang' && state.f.malam && !state.f.usai, D = on && GUGUR_DI[a], K = on && (malam ? KUNANG_MALAM : KUNANG_DI[a]); DAUNAN.visible = !!D; KUNANGAN.visible = !!K; HALUS.w = on ? senja_ ? .3 : BASAH_[a] || 0 : 0; BECEK_.value = HALUS.w; HALUS.z = on && a === 'dermaga' ? LAUT.z : 999; if (!on) return;
+  const malam = a === 'padang' && state.f.malam && !state.f.usai, D = on && GUGUR_DI[a], K = on && (malam ? KUNANG_MALAM : KUNANG_DI[a]); DAUNAN.visible = !!D; KUNANGAN.visible = !!K; HALUS.w = on ? senja_ ? .3 : BASAH_[a] || 0 : 0; BECEK_.value = HALUS.w; HALUS.z = on && A.laut !== undefined ? a === 'dermaga' ? LAUT.z : A.z1 + .3 : 999; HALUS.t = A.laut !== undefined ? A.z1 - .6 : 999; if (!on) return;
   UDARA_U.uC.value.set(look.x, look.z - 1); UDARA_U.uP.value.set(H.x, H.z); UDARA_U.px.value = Math.max(1, LENS.h / 620); if (D) { DAUNAN.count = Math.round(D[0] * 1.5); UDARA_U.uA.value.copy(lin(D[1])); UDARA_U.uB.value.copy(lin(D[2])); } if (K) { KUNANGAN.geometry.setDrawRange(0, K[0]); UDARA_U.uK.value.copy(lin(K[1])); }
   const R = malam ? [[.84, .96, 1.2], [1.05, 1.01, .9], 1.04] : RONA_DI[a] || PUTIH_RONA, k = udaraDi === a && dt ? 1 - Math.exp(-dt * 1.6) : 1, g = tune.rona_daerah; udaraDi = a; u.gs.value.lerp(V3.set(...R[0].map(v => 1 + (v - 1) * g)), k); u.gh.value.lerp(V3.set(...R[1].map(v => 1 + (v - 1) * g)), k); u.gj.value += (1 + (R[2] - 1) * g - u.gj.value) * k;
   u.lg.value.copy(SKY.color).multiplyScalar(A.sun[1] > 3.5 ? .36 : .27); u.rp.value.set(tune.pantulan, A.es && !senja_ ? .3 : 1, LAUT_DI[a] ?? -9, ['dasar', 'telaga', 'kota', 'kawah', 'jalantempa', 'tanggaturun'].includes(a) ? 0 : 1);

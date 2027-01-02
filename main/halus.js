@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Finer surfaces, normal graphics only: the painted textures get real relief, metal and wet stone a small shine, and everything that stands on the ground a soft dark foot.
 'use strict';
-const HALUS = { a: 1, k: 1, b: 1, f: 2.8, w: 0, z: 999 }; // a: relief, k: shine, b: dark foot. One box shared by every Lambert material (three keeps plain objects by reference)
+const HALUS = { a: 1, k: 1, b: 1, f: 2.8, w: 0, z: 999, t: 999 }; // a: relief, k: shine, b: dark foot. One box shared by every Lambert material (three keeps plain objects by reference)
 (() => {
   const P = D3.ShaderLib.lambert, V = P.vertexShader, F = P.fragmentShader; P.uniforms.uH = { value: HALUS };
   P.vertexShader = V.replace('varying vec3 vViewPosition;', 'varying vec3 vViewPosition;\nvarying vec3 vKaki;').replace('#include <fog_vertex>', `#include <fog_vertex>
@@ -10,7 +10,7 @@ const HALUS = { a: 1, k: 1, b: 1, f: 2.8, w: 0, z: 999 }; // a: relief, k: shine
 q=instanceMatrix*q;
 #endif
 vKaki=(modelMatrix*q).xyz;}`);
-  P.fragmentShader = F.replace('void main() {', `struct Halus{float a;float k;float b;float f;float w;float z;};uniform Halus uH;varying vec3 vKaki;
+  P.fragmentShader = F.replace('void main() {', `struct Halus{float a;float k;float b;float f;float w;float z;float t;};uniform Halus uH;varying vec3 vKaki;
 #if defined(USE_MAP)&&!defined(USE_ALPHATEST)&&!defined(USE_BUMPMAP)&&defined(OPAQUE)
 #define RELIEF
 #ifndef KASAR

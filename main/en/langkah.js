@@ -28,7 +28,7 @@ function fresh(from) { state = dewasakan(outfit(from || { area: 'padang', fight:
 let CILIK = 0; const stage = () => CILIK ? 0 : state.u; // for a moment he may remember being very small
 // ---- what the eye sees --------------------------------------------------------------------------
 function burst(x, y, z, n, c, sp = 3, o = {}) { const k = lin(c); for (let i = 0; i < n && FX.length < 380; i++) { const a = vr() * 6.283, s = sp * (.3 + vr() * .9); FX.push({ x, y, z, vx: Math.cos(a) * s, vy: (o.up || 1.6) * s * (vr() * .9 + .1), vz: Math.sin(a) * s * .7, t: 0, l: (o.l || .5) * (.6 + vr() * .8), g: o.g === undefined ? 9 : o.g, s: o.s || 5, c: k }); } }
-const say = (x, y, z, s, c = '#fff3d0', b = 0) => { NUM.push({ x: x + (vr() - .5) * .5, y, z, s: String(s), c, b, t: 0 }); if (NUM.length > 30) NUM.shift(); }, banner = (a, b = '') => { BAN = { a, b, t: 0 }; };
+const say = (x, y, z, s, c = '#fff3d0', b = 0) => { if (isNaN(s)) for (const n of NUM) if (isNaN(n.s) && n.t < .7 && Math.abs(n.x - x) < 3 && Math.abs(n.z - z) < 1.6 && Math.abs(n.y - y) < .44) y = n.y + .44; /* words stand above each other, not on each other */ NUM.push({ x: x + (vr() - .5) * .5, y, z, s: String(s), c, b, t: 0 }); if (NUM.length > 30) NUM.shift(); }, banner = (a, b = '') => { BAN = { a, b, t: 0 }; };
 function ringAt(x, z, r, warn, c) { const q = { x, z, r, t: 0, warn, c }; RING.push(q); return q; }
 // ---- the Paladin ----------------------------------------------------------------------------------
 function aim(r = 4.2) { let b = null, bd = r; for (const f of FOES) if (f.hp > 0 && !(f.rebah > 0) && f.in <= 0 && !terkurung(f)) { const d = dist(H, f); if (d < bd) { bd = d; b = f; } } return b; }

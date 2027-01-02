@@ -6,7 +6,7 @@
 const LOR_ = [-14.6, 13.6], TEMBOK_ = 3.8, RODA_ = [[-8.6, 7], [-2, 1.2], [5.6, 7]], GERB_ = [[-6.4, 0], [.8, 1], [8, 0]], KRM = { t: 0, lepas: [0, 0, 0], y: 0, fig: null, air: 4.9 }, MERCU_ = { x: 2, z: 3.6, rx: 12.2, rz: 6.5 }; // the two lanes, the wheels, the gates [x, lane: 0 north, 1 south]
 const gerbangBuka = () => [0, 1, 2].filter(i => state.f['roda' + i]).length, diLorong = x => x > LOR_[0] && x < LOR_[1], surutKaram = () => !!state.f.arungusai, dalamKaram = (x, z) => state.area === 'karam' && !surutKaram() && diLorong(x) && z > TEMBOK_;
 LANDS.karam = {
-  name: 'The Drowned City', sub: 'As long as the water is high, this city is only drowned', seed: 9127, bio: 'embun', w: 30, z0: -5, z1: 12, build: S => bangunKaram(S), tandus: .1,
+  name: 'The Drowned City', sub: 'As long as the water is high, this city is only drowned', seed: 9127, bio: 'embun', w: 30, z0: -5, z1: 12, tepiAir: 1, build: S => bangunKaram(S), tandus: .1,
   gold: ['#1a222c', '#26323d', '#35454f', '#47595f', '#5c6f6f', '#74877f', '#94a392', '#c2c9ac'], dirt: ['#2c3138', '#414a50', '#596467', '#737e7c', '#909a92', '#b4baaa'], cliff: ['#161d27', '#242f3a', '#36444d', '#4c5c60', '#667671', '#869284'],
   sun: ['#b4dcec', 3.2], sky: ['#7fa6c4', '#22304a', 1.7], back: '#1d3550', haze: [.14, .24, .34], shaft: [.5, .8, 1], fog: .22, mote: [.7, 1.4, 1.7], leafy: '#86b8b0',
   ponds: [], shut: (x, z) => diLorong(x) && (Math.abs(z - TEMBOK_) < .75 || dalamKaram(x, z) && !H.k || GERB_.some(([g, s], i) => Math.abs(x - g) < .55 && (s ? z > TEMBOK_ : z < TEMBOK_) && !state.f['roda' + i])) || x > 23.6 && z < -1.2,
@@ -15,7 +15,7 @@ LANDS.karam = {
   packs: [{ x: -11.4, z: 1, of: ['pintuan'] }, { x: -2.6, z: 7.6, of: ['belutjala', 'lenteraan'] }, { x: 4.6, z: 1, of: ['botolan', 'lenteraan'] }, { x: 11, z: 7.4, of: ['belutjala', 'belutjala'] }, { x: 19, z: 7.6, of: ['pintuan', 'botolan', 'lenteraan'] }], wild: 13.4, chests: [[-27.6, 10.4], [28, 9.6]], lore: [[-17.6, -2.6], [17.4, -2.6]],
 };
 LANDS.mercu = {
-  name: 'Lighthouse of Roots', sub: 'Its lamp burns for anyone who has not come home yet', seed: 9341, bio: 'embun', w: 15, z0: -4.4, z1: 11.6, build: S => bangunMercu(S), tandus: 0, gold: LANDS.karam.gold, dirt: LANDS.karam.dirt, cliff: LANDS.karam.cliff,
+  name: 'Lighthouse of Roots', sub: 'Its lamp burns for anyone who has not come home yet', seed: 9341, bio: 'embun', w: 15, z0: -4.4, z1: 11.6, tepiAir: 1, build: S => bangunMercu(S), tandus: 0, gold: LANDS.karam.gold, dirt: LANDS.karam.dirt, cliff: LANDS.karam.cliff,
   sun: ['#9cc4e6', 2.3], sky: ['#7a9cc4', '#1c2848', 1.6], back: '#162c4c', haze: [.12, .2, .34], shaft: [.9, .9, .6], fog: .2, mote: [1.4, 1.5, 1.1], leafy: '#86b8b0', ponds: [], paths: [], exits: [], start: [-8.6, 5.4], bare: [[2, 3.6, 34]], keep: [[2, 3.6, 13]],
   shut: (x, z) => Math.hypot((x - MERCU_.x) / MERCU_.rx, (z - MERCU_.z) / MERCU_.rz) > .96 || AR.belah > .5 && Math.abs(x - MERCU_.x) < 2.5, packs: [], wild: 13, chests: [], lore: [],
 };
