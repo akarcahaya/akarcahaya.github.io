@@ -29,9 +29,10 @@ const gerbang = {
   },
   ukir(D, x, y, z, m, k = 1) { const g = new D3.CylinderGeometry(.11 * k, .11 * k, .05, 4); g.rotateX(Math.PI / 2); const q = new D3.Mesh(g, m); q.position.set(x, y, z); q.scale.set(.75, 1.25, 1); D.add(q); },
   // a gate that leads nowhere for now (a fight is on) burns low; one you stand before burns high
-  draw(t, dt) { const L = WORLD.gerbang, tutup = state.bossOn || SERBU || LAT || ULANG; for (const G of L) { const d = Math.hypot(H.x - G.kaki[0], H.z - G.kaki[1]), ke = G.lewat > 0 ? 2.4 : tutup || G.kunci && G.kunci() ? .16 : d < 3 ? 1.3 : 1; G.lewat = Math.max(0, (G.lewat || 0) - dt); G.k += (ke - G.k) * Math.min(1, dt * (G.lewat ? 7 : 3)); G.U.uK.value = G.k; G.l.intensity = G.terang * G.k * (.94 + .06 * Math.sin(t * 2.3)); G.tanda.color.copy(G.dasar).multiplyScalar(Math.max(.12, G.k) * (.72 + .28 * Math.sin(t * 2.1))); if (G.anak) G.anak(t, G.k); } },
-  lewat(i) { const G = WORLD.gerbang && WORLD.gerbang[i]; if (!G) return; G.lewat = 1; i = G.U.uD.value; const c = i ? '#d8f6ff' : '#ffc46a'; burst(H.x, 1.2 + H.y, H.z + .1, 18, c, 2.2, { g: i ? 1 : -2, l: .8 }); burst(G.position.x, G.position.y + 1.4, G.position.z + .4, 22, c, 3, { g: i ? 2 : -1.5, l: .9 }); },
-  keluar(ke) { const i = (WORLD.gerbang || []).findIndex(g => g.ke === ke); if (i >= 0) this.lewat(i); }
+  daftar: () => Array.isArray(WORLD.gerbang) ? WORLD.gerbang : [], // (the cliffs and the crater keep a great gate of their own under this name)
+  draw(t, dt) { const L = this.daftar(), tutup = state.bossOn || SERBU || LAT || ULANG; for (const G of L) { const d = Math.hypot(H.x - G.kaki[0], H.z - G.kaki[1]), ke = G.lewat > 0 ? 2.4 : tutup || G.kunci && G.kunci() ? .16 : d < 3 ? 1.3 : 1; G.lewat = Math.max(0, (G.lewat || 0) - dt); G.k += (ke - G.k) * Math.min(1, dt * (G.lewat ? 7 : 3)); G.U.uK.value = G.k; G.l.intensity = G.terang * G.k * (.94 + .06 * Math.sin(t * 2.3)); G.tanda.color.copy(G.dasar).multiplyScalar(Math.max(.12, G.k) * (.72 + .28 * Math.sin(t * 2.1))); if (G.anak) G.anak(t, G.k); } },
+  lewat(i) { const G = this.daftar()[i]; if (!G) return; G.lewat = 1; i = G.U.uD.value; const c = i ? '#d8f6ff' : '#ffc46a'; burst(H.x, 1.2 + H.y, H.z + .1, 18, c, 2.2, { g: i ? 1 : -2, l: .8 }); burst(G.position.x, G.position.y + 1.4, G.position.z + .4, 22, c, 3, { g: i ? 2 : -1.5, l: .9 }); },
+  keluar(ke) { const i = this.daftar().findIndex(g => g.ke === ke); if (i >= 0) this.lewat(i); }
 };
 // the way up: wide treads of pale stone, a line of embers on every edge that runs towards the gate, a fire bowl on either side of it
 function tanggaNaik(S) {
