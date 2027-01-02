@@ -54,7 +54,7 @@ function minggir(p) { // a neighbour who stands before the ones who talk dissolv
   p.samar = Math.abs(to - (p.samar || 0)) < .03 ? to : (p.samar || 0) + (to - (p.samar || 0)) * .14; p.fig.u.value = p.samar; if (p.samar > .5) p.fig.c.visible = p.fig.o.visible = false;
 }
 function lewati() { if (FILM) { sfx('ui'); return tamat(1); } if (!CAKAP || !SAY) return; SAY.i = SAY.lines.length - 1; SAY.n = SAY.lines[SAY.i][1].length; lisan.diam(); next(); } // what the talk brings still comes
-function film(L, usai) {
+function film(L, usai) { pulangWarga();
   pulangPaladin(); FILM = { L, i: -1, t: 0, usai, ke: null, pose: null, pet: null }; for (const k in KEY) KEY[k] = 0; joy.x = joy.y = joy.far = 0; H.vx = H.vz = 0; H.act = null; HERE = null; $('e').hidden = true; document.body.classList.add('film'); KAM.obrol = 0; KAM.to = 1; maju();
 }
 function maju() { if (!FILM) return; const s = FILM.L[++FILM.i]; FILM.t = 0; if (!s) return tamat(); scene = 'film'; if (s.in) s.in(); if (s.kata) talk(s.kata, maju); }

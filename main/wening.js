@@ -15,7 +15,7 @@ function wargaSenja() { // stand them where the evening has them
   if (state.area !== 'senja') return wargaEs(); for (const k in WARGAS) { const w = WARGAS[k], [x, z] = w.at(); PEOPLE.push({ k, x, z, tx: x, tz: z, right: k === 'banyu' && !state.f.senjausai || k === 'rumi' && state.f.senjausai ? -1 : 1, ph: 0, wait: 9, i: 0, o: vr() * 6, fig: figure(w.s) }); } wargaEs();
 }
 function posSenja(p, t) {
-  const f = state.f, k = p.k, c = (t + p.o * 3) % 15, diam = [`${k}_diam${((t / 2.8 + p.o) * 8 | 0) % 8}`], satu = (i, lean) => [k + i, 0, lean]; if (WARGAS[k].lukis) return poseEs(p, t); if (beku_(p)) return satu(1);
+  const f = state.f, k = p.k, c = (t + p.o * 3) % 15, diam = [`${k}_diam${((t / 2.8 + p.o) * 8 | 0) % 8}`], satu = (i, lean) => [k + i, 0, lean]; if (WARGAS[k].lukis) return poseEs(p, t); if (beku_(p)) return satu(1); if (p.moving) { const i = (p.ph / 2 | 0) % 4; return [`${k}_jalan${i}`, i % 2 * .03, 0]; } if (!diRumah(p)) return diam;
   if (SAY && ORANG[SAY.lines[SAY.i][0]] === k) { const m = SAY.lines[SAY.i][2] || 0; return k === 'wening' ? satu(m === 2 ? 10 : 6) : k === 'ranu' && m ? diam : satu(3); }
   if (k === 'wening') { if (SENJA.giring || SERBU) return satu(9); if (f.senjausai) return c < 4 ? satu(10) : diam; return c < 5 ? satu(5) : c > 11 ? satu(8, Math.sin(t * 5) * .02) : diam; }
   if (k === 'damar') return !f.lampu3 || f.jarum ? c < 4 && f.senjausai ? satu(1) : diam : satu(2); if (k === 'rumi') return f.banyu1 && !f.bandul ? satu(2) : c < 4 && !f.senjausai ? satu(1) : diam;

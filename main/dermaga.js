@@ -76,8 +76,8 @@ function wargaDermaga() {
   if (state.area !== 'dermaga') return; for (const [k, x, z, nama, tutur, roam] of [['asin', -11, 5.4, ASIN_, bicaraAsin], ['jala', -5.6, 4, JALA_, bicaraJala, [[-5.6, 4], [-7.6, 5.8], [.4, 4.4]]], ['riak', -16, 6.6, RIAK_, bicaraRiak, [[-16, 6.6], [-14, 4.4], [-18.6, 6.6], [-12.8, 6.8]]], ['karang', 13, 3.4, KARANG_, bicaraKarang]]) { const [a, b] = near_(x, z, .3); PEOPLE.push({ k, x: a, z: b, tx: a, tz: b, right: 1, ph: 0, wait: 2 + vr() * 4, i: 0, o: vr() * 6, tutur, roam, nama, rupa: poseDermaga, besar: .6, fig: figure('wargalaut') }); }
 }
 function poseDermaga(p, t) { // at work, on the way, in talk, or looking out to sea
-  const k = p.k, c = (t + p.o * 3) % 16, diam = [`${k}_diam${((t / 2.7 + p.o) * 8 | 0) % 8}`], satu = (i, lean, y) => [k + i, y || 0, lean]; if (p.moving) return satu((p.ph / 2 | 0) % 2, 0, (p.ph / 2 | 0) % 2 * .04);
-  if (SAY && ORANG[SAY.lines[SAY.i][0]] === k) return satu(SAY.lines[SAY.i][2] === 1 || SAY.lines[SAY.i][2] === 2 ? 3 : 2); if (SERBU) return satu(3); if (k === 'asin') return c < 7 ? satu(0, Math.sin(t * 2.4) * .035) : diam; if (k === 'riak' && Math.hypot(p.x - H.x, p.z - H.z) < 3) return satu(2, 0, Math.abs(Math.sin(t * 5)) * .16); return !state.f.dermagausai && c > 12 ? satu(3) : diam;
+  const k = p.k, c = (t + p.o * 3) % 16, diam = [`${k}_diam${((t / 2.7 + p.o) * 8 | 0) % 8}`], satu = (i, lean, y) => [k + i, y || 0, lean]; if (p.moving) { const i = (p.ph / 2 | 0) % 4; return [`${k}_jalan${i}`, i % 2 * .03, 0]; }
+  if (SAY && ORANG[SAY.lines[SAY.i][0]] === k) return satu(SAY.lines[SAY.i][2] === 1 || SAY.lines[SAY.i][2] === 2 ? 3 : 2); if (SERBU) return satu(3); if (!diRumah(p)) return diam; if (k === 'asin') return c < 7 ? satu(0, Math.sin(t * 2.4) * .035) : diam; if (k === 'riak' && Math.hypot(p.x - H.x, p.z - H.z) < 3) return satu(2, 0, Math.abs(Math.sin(t * 5)) * .16); return !state.f.dermagausai && c > 12 ? satu(3) : diam;
 }
 function bicaraAsin() {
   const f = state.f, n = pintuBuka();
