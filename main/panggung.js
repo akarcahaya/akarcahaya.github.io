@@ -2,7 +2,7 @@
 // The stage: pixel figures standing in the lit world, and the lens (soft depth, glow, light shafts, grade).
 'use strict';
 const SUNV = { value: SUN.clone() };
-function sheetTex(img) { const t = new D3.Texture(img); t.magFilter = t.minFilter = D3.LinearFilter; t.generateMipmaps = false; t.colorSpace = D3.SRGBColorSpace; t.needsUpdate = true; return t; }
+function sheetTex(img) { if (window.JAGA_ && JAGA_.h && img.width > 1000) { const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = img.width >> 1; c.height = img.height >> 1; q.imageSmoothingQuality = 'high'; q.drawImage(img, 0, 0, c.width, c.height); img = c; } /* a phone that ran out of memory gets a quarter of it */ const t = new D3.Texture(img); t.magFilter = t.minFilter = D3.LinearFilter; t.generateMipmaps = false; t.colorSpace = D3.SRGBColorSpace; t.needsUpdate = true; return t; }
 const RIM = { value: new D3.Vector3() }; // the bright edge on the side of the light
 // Six shafts of light, each with a life of its own: one swells slowly, leans a little, fades, and comes back in another place.
 function sinarMasuk(L, t, as) {
