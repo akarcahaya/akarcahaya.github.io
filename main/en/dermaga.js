@@ -13,7 +13,7 @@ LANDS.dermaga = {
   packs: [{ x: 7, z: 1.6, of: ['pintuan', 'belutjala'], when: () => state.f.dermaga1 }, { x: 18.6, z: 1, of: ['botolan', 'botolan', 'lenteraan'], when: () => state.f.dermaga1 }, { x: 11.4, z: 9.6, of: ['belutjala', 'lenteraan', 'belutjala'], when: () => state.f.dermaga1 }],
   wild: 12.2, chests: [[22.6, -1.6], [-22.4, -2.8]], lore: [[1.6, -3.6], [21.8, 7.4]],
 };
-TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Salt Pier', 37.5, 97]);
+TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Salt Pier', 15, 74.5]);
 LORE.dermaga = ['The lines on this post are carved every morning by a different hand. The lowest is knee high. The highest is still wet.', 'Oath of the southern Keepers: the sea may come, the sea may go. (The word "go" has been scratched until it is almost gone.)'];
 FIND.dermaga = ['kalungkerang', 'pedanggaram'];
 Object.assign(BARANG, {
@@ -109,6 +109,12 @@ function bicaraAsin() {
   talk([[ASIN_, 'Last night the water stayed where it was. People slept on floors, not on roofs. Thank you, all three of you.']]);
 }
 const bicaraJala = () => talk([[JALA_, state.f.dermagausai ? 'My nets are full again. As if the fish just remembered the way home.' : terendam(4.2, 9.8) ? 'Tide is in. With armour that heavy, better wait up here. Or let your friend do the walking.' : 'Tide is out now. Not for long. If you are going to the gates, do not daydream on the way.']]);
+Object.assign(SALAM, { // a few words when he comes near
+  asin: f => [[ASIN_, 'Careful, the planks are slippery.'], ...f.dermagausai ? [[ASIN_, 'The water is down now, child.']] : []],
+  jala: f => [[JALA_, 'Mind your feet, that\'s my net!'], [JALA_, 'The wind is good today.']],
+  riak: f => [[RIAK_, 'Can that armour float?'], ...f.kiru ? [[RIAK_, 'Kiru! Kiru is here!']] : []],
+  karang: f => [[KARANG_, 'Sit down for a while first.'], [KARANG_, 'The sea has a long memory.']],
+});
 const bicaraRiak = () => talk([[RIAK_, state.f.dermagausai ? 'I have a floor again! Want to see it? It is only a floor, but it is mine.' : 'My room is on the roof now. Mbok says the other children are jealous. But there are no other children.'], ...(state.f.kiru ? [[KIRU_, 'Kirr?', 1]] : [])]);
 const bicaraKarang = () => talk([[KARANG_, state.f.pintu2 ? 'The southern Keepers used to wear the same crest as you. They marched into their city, and the water went in after them.' : 'There used to be people in armour like yours in the south. They told the sea to leave every morning. One day, someone told it to stay.']]);
 // ---- the three gates ------------------------------------------------------------------------------------------------------------

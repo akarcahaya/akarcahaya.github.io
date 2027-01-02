@@ -16,7 +16,7 @@ LANDS.bakau = {
   packs: [{ x: -14.4, z: 8.4, of: ['belutjala', 'belutjala'], when: () => state.f.bakau0 }, { x: -4.6, z: 1, of: ['botolan', 'lenteraan', 'belutjala'] }, { x: 10.2, z: 5.6, of: ['pintuan', 'lenteraan'] }, { x: 5, z: 1.8, of: ['belutjala', 'botolan'] }],
   wild: 12.6, chests: [[-26, -1.6], [-2.4, -2.4], [26.4, -2.4]], lore: [[-8, .2], [11, -2.4]],
 };
-TINGKAT.bakau = 32; FIRE.bakau = [-21, 3.4]; PETI.bakau = [-18.8, 3]; THINGS.bakau = []; PLACES.push(['bakau', 'Upside-Down Mangroves', 45.5, 98]);
+TINGKAT.bakau = 32; FIRE.bakau = [-21, 3.4]; PETI.bakau = [-18.8, 3]; THINGS.bakau = []; PLACES.push(['bakau', 'Upside-Down Mangroves', 33, 88]);
 LORE.bakau = ['Here the roots grow upward because the water never leaves. They are looking for air, like someone on tiptoe in a pool.', 'Sekar\'s writing on the bark: "Day 41. That knot did not grow. Someone tied it. Twice, the way I do, but not out of love. Out of fear."'];
 FIND.bakau = ['jimatkarang', 'bbkaca', 'embun'];
 Object.assign(BARANG, { jimatkarang: { k: 'aksesori', n: 'Coral Charm', d: () => 'A piece of coral that is still alive. It presses close to the chest whenever someone is about to strike.', def: () => tune.karang_def, regen: () => tune.karang_pulih, mpt: () => tune.karang_mpt } });

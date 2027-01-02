@@ -1,5 +1,5 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Sound of the world. Wind, water, lava and fire swell as he comes near; small creatures call now and then (stream, lava, crickets, birds, frogs, owl and hawk are recordings, the rest is code);
+// Sound of the world. Wind, water, lava and fire swell as he comes near; small creatures call now and then (stream, lava, crickets, sea, birds, frogs, owl and hawk are recordings, the rest is code);
 // feet sound of what they stand on; foes speak up when they wake; and people have a voice, though never a word.
 'use strict';
 const serat = (L, f) => { const n = LAJU * L | 0, e = LAJU * .4 | 0, z = new Float32Array(n + e), y = new Float32Array(n); f(z, L); for (let i = 0; i < n; i++) y[i] = z[i]; for (let i = 0; i < e; i++) { const q = i / e; y[i] = z[i] * q + z[n + i] * (1 - q); } return rapat(y); }; // a bed whose end runs into its beginning
@@ -11,7 +11,7 @@ const ALAS = {
   serangga: () => serat(4, y => { for (const [f, r, a, w, o] of [[4300, 26, .5, 1.02, 0], [3650, 31, .34, 1.36, .4], [5100, 22, .22, .82, .7]]) for (let i = 0; i < y.length; i++) { const t = i / LAJU, u = (t / w + o) % 1; if (u < .42) y[i] += Math.sin(6.283185 * f * t) * a * Math.max(0, Math.sin(6.283185 * r * t)) * Math.sin(Math.PI * u / .42); } }),
   gumam: () => serat(6, (y, L) => { let l = 0; for (let i = 0; i < y.length; i++) { const t = i / LAJU; l += (vr() * 2 - 1 - l) * .01; y[i] = l * 1.4 + .16 * Math.sin(6.283185 * 55 * t) * (.6 + .4 * Math.sin(6.283 * t / L)) + .08 * Math.sin(6.283185 * 82.5 * t); } }),
   ombak: () => serat(9, (y, L) => { let l = 0, m = 0, k = 0; for (let i = 0; i < y.length; i++) { const t = i / LAJU, w = [[.6, 1], [5.1, .78]].reduce((s, [a, v]) => { const u = (t - a + L) % L; return s + v * (u < 1.5 ? (u / 1.5) ** 2 : Math.exp(-(u - 1.5) * .95)); }, 0), n = vr() * 2 - 1; l += (n - l) * (.05 + .3 * w); m += (l - m) * .01; k += (n - k) * .5; y[i] = (l - m) * (.12 + .5 * w) + (n - k) * .05 * w * w; } }), // two waves that run up the sand
-}, HIDUP = {}, ALAS_REKAM = { air: ['h_air', .5], lahar: ['h_lahar', .75], serangga: ['h_jangkrik', .7] }; let cekAlas = 0; // recorded beds: the sound, how strong
+}, HIDUP = {}, ALAS_REKAM = { air: ['h_air', .5], lahar: ['h_lahar', .75], serangga: ['h_jangkrik', .7], ombak: ['h_laut', .75] }; let cekAlas = 0; // recorded beds: the sound, how strong
 const sambung = b => { const z = b.getChannelData(0), r = b.sampleRate, p = r * .06 | 0, e = r * .9 | 0, n = z.length - 2 * p - e, y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = z[p + i]; for (let i = 0; i < e; i++) { const q = i / e * 1.5708; y[i] = z[p + i] * Math.sin(q) + z[p + n + i] * Math.cos(q); } const o = audio.ac.createBuffer(1, n, r); o.getChannelData(0).set(y); return o; }; // its end runs into its beginning
 const satwa = (n, t, o) => gema.bunyi(n, t, o); // the call of an animal; nothing when it is not here
 function kerasAlas() { // how loud each bed should be, here and now

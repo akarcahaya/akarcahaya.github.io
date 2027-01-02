@@ -1,5 +1,5 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Speaking: the first words of a line are really said, each by the voice of the one who speaks (ElevenLabs spoke them, tools/suara11.py cut them, assets/suara1.js to suara3.js hold them, one per chapter). The rest is read in silence. Kiru chirps. The teller of the opening says every word (assets/suara0.js).
+// Speaking: the first words of a line are really said, each by the voice of the one who speaks (ElevenLabs spoke them, tools/suara11.py cut them, assets/suara1.js to suara4.js hold them, one per chapter). The rest is read in silence. Kiru chirps. The teller of the opening says every word (assets/suara0.js).
 'use strict';
 const SUARA_ = {}; // "who|first words": the sound
 const lisan = (() => {
@@ -20,9 +20,10 @@ const lisan = (() => {
   const tutur = t => { const u = stage(); return u ? t.replace(/(?:Piip|Peep)(?=!)/g, u > 1 ? 'Auuu' : 'Wuuf').replace(/Piip|Peep/g, u > 1 ? 'Grrm' : 'Wuuf') : t; }; // what Kiru says is written as it sounds at his age
   const minta = {}, hilang = new Set(), buka = new Map(); // packs asked for, lines without a voice, sounds ready to play
   const muat = b => minta[b] || (minta[b] = new Promise(ok => { if (SUARA_['bab' + b]) return ok(1); const s = document.createElement('script'); s.src = `assets/suara${b}.js`; s.onload = () => ok(1); s.onerror = () => { delete minta[b]; s.remove(); ok(0); }; document.head.append(s); }));
-  const siapkan = a => muat(a === 'pembuka' ? 0 : ['kawah', 'kota', 'dasar', 'telaga'].includes(a) ? 2 : ['lembah', 'senja', 'pucuk', ...LANTAI].includes(a) ? 3 : 1); // the voices of the chapter we are in
+  const bab4_ = a => ['dermaga', 'bakau', 'karam', 'mercu', 'selat', 'pesisir'].includes(a) || a === 'padang' && !!state.f.musimusai;
+  const siapkan = a => muat(a === 'pembuka' ? 0 : ['kawah', 'kota', 'dasar', 'telaga'].includes(a) ? 2 : ['lembah', 'senja', 'pucuk', ...LANTAI].includes(a) ? 3 : bab4_(a) ? 4 : 1); // the voices of the chapter we are in
   async function ambil(w, t) { // the sound of a line, or null
-    const A_ = window.ASAL_ || {}, k = w + '|' + (A_[t] || A_[pembuka(t)] || pembuka(t)); /* the voices speak Indonesian, whatever is written */ if (buka.has(k)) return buka.get(k); if (!SUARA_[k]) for (const b of w ? [1, 2, 3] : [0]) { await muat(b); if (SUARA_[k]) break; } if (!SUARA_[k]) { hilang.add(k); return null; }
+    const A_ = window.ASAL_ || {}, k = w + '|' + (A_[t] || A_[pembuka(t)] || pembuka(t)); /* the voices speak Indonesian, whatever is written */ if (buka.has(k)) return buka.get(k); if (!SUARA_[k]) for (const b of w ? bab4_(state.area) ? [4, 1, 2, 3] : [1, 2, 3, 4] : [0]) { await muat(b); if (SUARA_[k]) break; } if (!SUARA_[k]) { hilang.add(k); return null; }
     const s = atob(SUARA_[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); const b = await new Promise((ok, no) => { const p = audio.ac.decodeAudioData(u.buffer, ok, no); if (p && p.catch) p.catch(no); }); buka.set(k, b); if (buka.size > 24) buka.delete(buka.keys().next().value); return b;
   }
   let kini = null, giliran = 0; const siap = () => audio && audio.bus && !audio.dead && !muted && audio.ac.state === 'running';

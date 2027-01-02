@@ -19,7 +19,7 @@ LANDS.mercu = {
   sun: ['#9cc4e6', 2.3], sky: ['#7a9cc4', '#1c2848', 1.6], back: '#162c4c', haze: [.12, .2, .34], shaft: [.9, .9, .6], fog: .2, mote: [1.4, 1.5, 1.1], leafy: '#86b8b0', ponds: [], paths: [], exits: [], start: [-8.6, 5.4], bare: [[2, 3.6, 34]], keep: [[2, 3.6, 13]],
   shut: (x, z) => Math.hypot((x - MERCU_.x) / MERCU_.rx, (z - MERCU_.z) / MERCU_.rz) > .96 || AR.belah > .5 && Math.abs(x - MERCU_.x) < 2.5, packs: [], wild: 13, chests: [], lore: [],
 };
-Object.assign(TINGKAT, { karam: 33, mercu: 34 }); Object.assign(FIRE, { karam: [-21, 7.6], mercu: [-8.2, 3] }); PETI.karam = [-18.8, 8.4]; THINGS.karam = []; THINGS.mercu = []; PLACES.push(['karam', 'Kota Karam', 53.5, 98], ['mercu', 'Mercusuar Akar', 60.5, 95]);
+Object.assign(TINGKAT, { karam: 33, mercu: 34 }); Object.assign(FIRE, { karam: [-21, 7.6], mercu: [-8.2, 3] }); PETI.karam = [-18.8, 8.4]; THINGS.karam = []; THINGS.mercu = []; PLACES.push(['karam', 'Kota Karam', 67.5, 90], ['mercu', 'Mercusuar Akar', 90.3, 79]);
 LORE.karam = ['Dinding nama para Penjaga selatan. Empat ratus dua belas nama, dan di bawahnya masih banyak ruang kosong yang sudah diratakan untuk nama berikutnya.', 'Perintah terakhir, dipahat tergesa-gesa: "Tutup semua pintu air. Jangan tunggu aku. Arung." Di bawahnya, dengan tulisan lain: "Kami menunggu."']; LORE.mercu = [];
 FIND.karam = ['bbkaca', 'embun', 'bbkaca']; FIND.mercu = []; LEMBARAN.karam = ['laut', 'karang']; LEMBARAN.mercu = ['laut', 'pasang'];
 STORY2.push(['karam0', 'Kota yang tidak diizinkan surut'], ['roda2', 'Dua jalan, tiga gerbang, satu kota'], ['arungusai', 'Laut boleh datang, laut boleh pergi']);

@@ -13,7 +13,7 @@ LANDS.dermaga = {
   packs: [{ x: 7, z: 1.6, of: ['pintuan', 'belutjala'], when: () => state.f.dermaga1 }, { x: 18.6, z: 1, of: ['botolan', 'botolan', 'lenteraan'], when: () => state.f.dermaga1 }, { x: 11.4, z: 9.6, of: ['belutjala', 'lenteraan', 'belutjala'], when: () => state.f.dermaga1 }],
   wild: 12.2, chests: [[22.6, -1.6], [-22.4, -2.8]], lore: [[1.6, -3.6], [21.8, 7.4]],
 };
-TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Dermaga Garam', 37.5, 97]);
+TINGKAT.dermaga = 31; FIRE.dermaga = [-18.4, 3.4]; THINGS.dermaga = []; PLACES.push(['dermaga', 'Dermaga Garam', 15, 74.5]);
 LORE.dermaga = ['Garis pada tiang ini digores setiap pagi oleh orang yang berbeda. Garis paling bawah tingginya selutut. Garis paling atas masih basah.', 'Sumpah para Penjaga selatan: laut boleh datang, laut boleh pergi. (Kata "pergi" digores sampai hampir hilang.)'];
 FIND.dermaga = ['kalungkerang', 'pedanggaram'];
 Object.assign(BARANG, {
@@ -109,6 +109,12 @@ function bicaraAsin() {
   talk([[ASIN_, 'Semalam airnya diam di tempat. Orang-orang tidur di lantai, bukan di atap. Terima kasih, kalian bertiga.']]);
 }
 const bicaraJala = () => talk([[JALA_, state.f.dermagausai ? 'Jaringku penuh lagi. Ikannya seperti baru ingat jalan pulang.' : terendam(4.2, 9.8) ? 'Lagi pasang. Kalau zirahmu seberat itu, tunggu saja di atas. Atau suruh temanmu yang jalan.' : 'Sekarang sedang surut. Sebentar saja. Kalau mau ke pintu air, jangan sambil melamun.']]);
+Object.assign(SALAM, { // a few words when he comes near
+  asin: f => [[ASIN_, 'Hati-hati, papannya licin.'], ...f.dermagausai ? [[ASIN_, 'Airnya sudah turun, Nak.']] : []],
+  jala: f => [[JALA_, 'Awas, jaringku di kakimu!'], [JALA_, 'Anginnya bagus hari ini.']],
+  riak: f => [[RIAK_, 'Zirahmu bisa mengapung?'], ...f.kiru ? [[RIAK_, 'Kiru! Kiru datang!']] : []],
+  karang: f => [[KARANG_, 'Duduklah dulu sebentar.'], [KARANG_, 'Laut punya ingatan panjang.']],
+});
 const bicaraRiak = () => talk([[RIAK_, state.f.dermagausai ? 'Aku punya lantai lagi! Boleh kuperlihatkan? Lantainya cuma lantai, tapi punyaku.' : 'Kamarku sekarang di atap. Kata Mbok, anak lain iri. Tapi tidak ada anak lain.'], ...(state.f.kiru ? [[KIRU_, 'Kirr?', 1]] : [])]);
 const bicaraKarang = () => talk([[KARANG_, state.f.pintu2 ? 'Penjaga selatan dulu memakai lambang yang sama denganmu. Mereka berbaris ke kota mereka, dan airnya ikut masuk di belakang mereka.' : 'Dulu ada orang-orang berzirah sepertimu di selatan. Mereka menyuruh laut pergi setiap pagi. Suatu hari, seseorang menyuruhnya tinggal.']]);
 // ---- the three gates ------------------------------------------------------------------------------------------------------------

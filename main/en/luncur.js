@@ -10,7 +10,7 @@ LANDS.luncur = {
   ponds: [], paths: [], exits: [], start: [0, 0], bare: [], keep: [], packs: [], wild: 9, chests: [], lore: [],
 };
 TINGKAT.luncur = 9; THINGS.luncur = [];
-Object.assign(SFX, { luncur_lompat: (t, o) => { hiss(t, .3, .16, 900, o, 'bandpass', 2600); nada('petik', 67, t, .3, .1, o); }, luncur_turun: (t, o) => { hiss(t, .4, .26, 1400, o, 'lowpass', 300); }, luncur_gerbang: (t, o) => { const n = Math.min(9, LUNCUR.beruntun || 0); nada('petik', 72 + [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][n], t, .5, .16, o); }, luncur_rintang: (t, o) => hiss(t, 2.2, .3, 220, o, 'lowpass', 90) });
+Object.assign(SFX, { luncur_jatuh: (t, o) => { SFX.slam(t, o); SFX.hit(t, o); }, luncur_lompat: (t, o) => { hiss(t, .3, .16, 900, o, 'bandpass', 2600); nada('petik', 67, t, .3, .1, o); }, luncur_turun: (t, o) => { hiss(t, .4, .26, 1400, o, 'lowpass', 300); }, luncur_gerbang: (t, o) => { const n = Math.min(9, LUNCUR.beruntun || 0); nada('petik', 72 + [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][n], t, .5, .16, o); }, luncur_rintang: (t, o) => hiss(t, 2.2, .3, 220, o, 'lowpass', 90) });
 // ---- what stands in the way, the same every time -----------------------------------------------------------------------------------------
 const LINTAS_U = (() => {
   const r = mkRand(4417), L = [], jalur = []; let x = 0, tuju_ = 0; for (let d = 0; d <= PANJANG_U + 60; d += 2) { if (d % 26 === 0) { const a = tuju_; for (let i = 0; i < 20 && Math.abs(tuju_ - a) < 2.4; i++) tuju_ = (r() * 2 - 1) * 4.7; } x += Math.max(-.42, Math.min(.42, tuju_ - x)); jalur.push(x); } // the lane Kiru will run
@@ -61,7 +61,7 @@ function dudukU() { // rider and runner where the slope has them
   const p = ruangU(L.kx, 7.4, L.ky); PET.x = p[0]; PET.y = L.ky > .04 ? Math.max(.06, p[1]) : p[1]; PET.z = p[2]; PET.act = null; PET.ph = L.v > 1 ? 1 : 0; PET.right = 1; PET.happy = 0; PET.wait = 1; KAKI_K.z = PET.z + L.v * (L.dt || .016); KAKI_K.x = PET.x; const o = TIM.lain; if (o) { o.x = 0; o.z = 90; o.y = 0; }
 }
 function lompatU(kuat) { const L = LUNCUR; if (scene !== 'play' || L.jatuh > 0 || L.siap > 0 || L.tiba) return; if (L.y > .02) { L.pesan = .14; return; } L.vy = kuat || tune.luncur_lompat; L.y = .03; sfx('luncur_lompat'); burst(H.x, H.y, H.z + .6, 14, '#ffffff', 2.4, { l: .5, g: 7 }); }
-function celakaU(s) { const L = LUNCUR; if (L.sakit > 0 || L.jatuh > 0) return; L.hp--; L.sakit = 1.7; L.v = Math.min(L.v, 4.5); L.beruntun = 0; L.vx *= -.6; shake = .35; sfx('slam'); sfx('hit'); say(H.x, H.y + 2.9, H.z, s, '#ffb0a0'); burst(H.x, H.y + .6, H.z - .4, 40, '#ffffff', 4.4, { l: .9, g: 6 }); if (L.hp <= 0) jatuhU('The sled tipped over'); }
+function celakaU(s) { const L = LUNCUR; if (L.sakit > 0 || L.jatuh > 0) return; L.hp--; L.sakit = 1.7; L.v = Math.min(L.v, 4.5); L.beruntun = 0; L.vx *= -.6; shake = .35; sfx('luncur_jatuh'); say(H.x, H.y + 2.9, H.z, s, '#ffb0a0'); burst(H.x, H.y + .6, H.z - .4, 40, '#ffffff', 4.4, { l: .9, g: 6 }); if (L.hp <= 0) jatuhU('The sled tipped over'); }
 function jatuhU(s) { const L = LUNCUR; L.jatuh = 1.6; L.kalah++; L.v = 0; banner(s, 'Back to the last flag'); }
 function luncurStep(dt) {
   const L = LUNCUR; if (!L.on) mulaiLuncur(); L.dt = dt; serbukStep(dt); for (const r of RING) r.t += dt; RING = RING.filter(r => r.t < r.warn); if (BAN && (BAN.t += dt) > 2.4) BAN = null; if (scene !== 'play') { dudukU(); return; }

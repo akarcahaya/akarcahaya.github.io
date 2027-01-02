@@ -11,7 +11,7 @@ LANDS.pesisir = {
   keep: [[-1.6, -3.4, 2.6], [3, 6, 3.4], [-12.6, 3, 2.4], [14.4, 1.6, 2.2], [-6.6, 5.6, 2], [9.4, 5.6, 2.2], [0, 1, 2.6], [-14, -1.6, 4.2], [8, -2.4, 2.6]],
   packs: [], wild: 12, chests: [[14.4, 1.6]], lore: [[-6.6, 5.2], [9.4, 4.8]], kayu: [[KAYU_P.x, KAYU_P.z0, KAYU_P.z0 + KAYU_P.l]],
 };
-TINGKAT.pesisir = 1; THINGS.pesisir = []; PLACES.splice(PLACES.findIndex(q => q[0] === 'dermaga'), 0, ['pesisir', 'Pantai Akar', 42, 85]);
+TINGKAT.pesisir = 1; THINGS.pesisir = []; PLACES.splice(PLACES.findIndex(q => q[0] === 'dermaga'), 0, ['pesisir', 'Pantai Akar', 46, 75.5]);
 LORE.pesisir = ['Anak-anak kampung menulis nama mereka di pasir setiap sore. Setiap pagi lautnya membaca, lalu menghapusnya.', 'Tiang dermaga ini pernah memegang banyak tali. Semuanya dipotong rapi, dan semuanya dari sisi laut.'];
 // ---- the way down from the village --------------------------------------------------------------------------------------------
 const GERBANG_S = { x: 1.6, z: 14.3 }; Object.assign(LANDS.padang, { jejak: [[[1.4, 10.4], [1.7, 12.6], [1.6, 16]]], selatan: GERBANG_S });

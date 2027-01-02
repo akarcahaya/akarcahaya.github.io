@@ -28,13 +28,22 @@ const tandaPeta = (() => {
     tambah('aku', H.x, H.z, 0); const t = target(); if (t) tambah('tujuan', jepit(t.x, 1 - A.w, A.w - 1), t.z, 0); return L;
   }
   const jepit = (v, a, b) => Math.max(a, Math.min(b, v));
+  // The land from straight above, drawn once by the engine itself when the map is opened: the real roofs, trees, paths and water
+  let FOTO = null; const LAUT_ = 5; function foto() {
+    if (FOTO && FOTO.A === A) return FOTO.c; const w = A.w * 2, h = A.z1 - A.z0 + (A.laut ? LAUT_ : 0), m = Math.min(mutu.rendah ? 800 : 1200, 1400 * w / h), W = Math.round(m), T = Math.round(m * h / w), R = new D3.WebGLRenderTarget(W, T, { colorSpace: D3.SRGBColorSpace }), K = new D3.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 1, 120), z = A.z0 + h / 2; K.position.set(0, 60, z); K.up.set(0, 0, -1); K.lookAt(0, 0, z); K.updateMatrixWorld();
+    const kabut = SC.fog, sembunyi = [], lama = R3.getRenderTarget(); SC.fog = null; for (const f of FIGS) for (const q of f.all || [f.m]) if (q.visible) { q.visible = false; sembunyi.push(q); }
+    R3.setRenderTarget(R); R3.clear(); R3.render(SC, K); const u = new Uint8Array(W * T * 4); R3.readRenderTargetPixels(R, 0, 0, W, T, u); R3.setRenderTarget(lama); SC.fog = kabut; for (const q of sembunyi) q.visible = true; R.dispose();
+    let n = 0, j = 0; for (let i = 0; i < u.length; i += 404) { j += u[i] * .3 + u[i + 1] * .59 + u[i + 2] * .11; n++; } const g = Math.max(1, Math.min(2.1, 96 / (j / n + 1))), c = document.createElement('canvas'); c.width = W; c.height = T; const q = c.getContext('2d'), I = q.createImageData(W, T), D = I.data;
+    for (let y = 0; y < T; y++) for (let a = (T - 1 - y) * W * 4, b = y * W * 4, e = b + W * 4; b < e; a += 4, b += 4) { D[b] = u[a] * g; D[b + 1] = u[a + 1] * g; D[b + 2] = u[a + 2] * g; D[b + 3] = 255; } q.putImageData(I, 0, 0); FOTO = { A, c }; return c;
+  }
+  const buka = () => { FOTO = null; };
   function gambarPeta(W, S) {
     hx.fillStyle = '#0b0a0ce0'; hx.fillRect(0, 0, W, S); const kecil = S < 480, f = kecil ? 14 : 17, r = kecil ? 11 : 13, tepi = Math.max(LAYAR.l, LAYAR.r) + 14, atas = LAYAR.t + (kecil ? 64 : 84); let L = daftar(2.4); const urut = Object.keys(TANDA_).filter(k => L.some(o => o[0] === k));
     hx.font = `800 ${f}px ${LABEL_}`; const kata = urut.map(k => [k, hx.measureText(TANDA_[k][0]).width + r * 2 + 8]), baris = [[]]; let n = 0; for (const c of kata) { if (n + c[1] > W - tepi * 2 && baris.at(-1).length) { baris.push([]); n = 0; } baris.at(-1).push(c); n += c[1] + 18; }
-    const tinggi = r * 2 + 8, bawah = baris.length * tinggi + 22 + Math.max(LAYAR.b, 4), s = Math.min((W - tepi * 2 - 24) / (A.w * 2), (S - atas - bawah) / (A.z1 - A.z0)), w = A.w * 2 * s, h = (A.z1 - A.z0) * s, x = (W - w) / 2, y = atas + (S - atas - bawah - h) / 2, k = W < 700 ? .7 : 1, o = 12 * k; UI.nine(hx, 'panel', x - o, y - o, w + o * 2, h + o * 2, k, [30, 30, 30, 30]); ink(A.name, W / 2, y - (kecil ? 22 : 28), kecil ? 24 : 30, '#ffe3a0', 1, 'center', JUDUL_);
-    hx.imageSmoothingEnabled = false; tuju.layarPeta(x, y, w, h, s); hx.drawImage(MAP.c, x, y, w, h); hx.drawImage(MAP.v, x, y, w, h); L = daftar(r * 2 / s); L.sort((a, b) => (a[0] === 'aku') - (b[0] === 'aku') || (a[0] === 'tujuan') - (b[0] === 'tujuan')); for (const [j, a, b] of L) cap(j, jepit(x + (a + A.w) * s, x + r, x + w - r), jepit(y + (b - A.z0) * s - (j === 'tujuan' ? r * .6 : 0), y + r, y + h - r), j === 'tujuan' ? r * (1.1 + .12 * Math.sin(clock * 4)) : r);
+    const tz = A.z1 - A.z0 + (A.laut ? LAUT_ : 0), tinggi = r * 2 + 8, bawah = baris.length * tinggi + 22 + Math.max(LAYAR.b, 4), s = Math.min((W - tepi * 2 - 24) / (A.w * 2), (S - atas - bawah) / tz), w = A.w * 2 * s, h = tz * s, x = (W - w) / 2, y = atas + (S - atas - bawah - h) / 2, k = W < 700 ? .7 : 1, o = 12 * k; UI.nine(hx, 'panel', x - o, y - o, w + o * 2, h + o * 2, k, [30, 30, 30, 30]); ink(A.name, W / 2, y - (kecil ? 22 : 28), kecil ? 24 : 30, '#ffe3a0', 1, 'center', JUDUL_);
+    tuju.layarPeta(x, y, w, h, s); hx.imageSmoothingEnabled = true; hx.imageSmoothingQuality = 'high'; hx.drawImage(foto(), x, y, w, h); hx.drawImage(MAP.v, x, y, w, (A.z1 - A.z0) * s); if (A.laut) hx.drawImage(MAP.v, 0, MAP.v.height - 1, MAP.v.width, 1, x, y + (A.z1 - A.z0) * s - .5, w, LAUT_ * s + .5); /* the sea in front is as known as its shore */ L = daftar(r * 2 / s); L.sort((a, b) => (a[0] === 'aku') - (b[0] === 'aku') || (a[0] === 'tujuan') - (b[0] === 'tujuan')); for (const [j, a, b] of L) cap(j, jepit(x + (a + A.w) * s, x + r, x + w - r), jepit(y + (b - A.z0) * s - (j === 'tujuan' ? r * .6 : 0), y + r, y + h - r), j === 'tujuan' ? r * (1.1 + .12 * Math.sin(clock * 4)) : r);
     baris.forEach((B, i) => { let p = (W - B.reduce((a, c) => a + c[1] + 18, -18)) / 2; const Y = y + h + o + 10 + r + i * tinggi; for (const [j, q] of B) { cap(j, p + r, Y, r); ink(TANDA_[j][0], p + r * 2 + 8, Y + f * .34, f, '#f4ead6', 1, 'left'); p += q + 18; } });
     const e = kecil ? 42 : 50; UI.put(hx, 'tutup', W - LAYAR.r - 8 - e, LAYAR.t + 8, e);
   }
-  return { gambar: gambarPeta, daftar, TITIK };
+  return { gambar: gambarPeta, buka, daftar, TITIK };
 })();
