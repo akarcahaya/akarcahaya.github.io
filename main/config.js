@@ -179,3 +179,5 @@ window.CONFIG = {
   semangat_kuat: v_(1.3, 1, 3, 0.05), semangat_bos: v_(1.1, 1, 3, 0.05), semangat_laju: v_(1.25, 1, 3, 0.05), semangat_lama: v_(6, 1, 30, 0.5), tabib_sembuh: v_(0.3, 0, 1, 0.01), pasukan_mantra: v_(1.25, 0.3, 5, 0.05), pasukan_jeda: v_(5, 0.5, 30, 0.5), putus_sp: v_(12, 0, 100, 1),
   tameng_sisa: v_(0.25, 0, 1, 0.05), tameng_belakang: v_(1.25, 1, 4, 0.05), tameng_putar: v_(1.1, 0.1, 5, 0.1), sumpah_rebah: v_(3.4, 0.5, 12, 0.1), sumpah_bangkit: v_(0.4, 0.05, 1, 0.05), pendeta_kejar: v_(2.2, 0, 8, 0.1), panji_lama: v_(9, 1, 40, 0.5), panji_luas: v_(3.2, 0.5, 9, 0.1),
 };
+
+if (!window.HAL_ && /^http/.test(location.protocol)) { let b = 1; try { b = sessionStorage.getItem('akar_lama'); sessionStorage.setItem('akar_lama', 1); } catch (e) {} const l = () => location.reload(); if (!b) fetch(location.href, { cache: 'reload' }).then(l, l); } // a page from before the marks existed

@@ -39,6 +39,6 @@ function bentengHud(u) { // over his head: how long he still holds, and how much
 const butuhZirah = () => !!(state && (state.f.zirah3 || state.f.zbjadi)), lembar3 = () => ksatria() ? 'bara3' : 'zirah3', ANTRE = {};
 function muatZirah(then) { // for the job he has now; then(1) once they are here
   const k = lembar3(); if (SH[k]) { if (then) then(1); return; } if (ANTRE[k]) { if (then) ANTRE[k].push(then); return; } const L = ANTRE[k] = then ? [then] : [], usai = ok => { delete ANTRE[k]; for (const f of L) f(ok); }, s = document.createElement('script');
-  s.onload = () => { const im = new Image(); im.onload = () => { SH[k] = { b: SHEETS[k], w: im.width, h: im.height, im, map: null }; delete PICS[k]; usai(1); }; im.onerror = () => usai(0); im.src = PICS[k]; }; s.onerror = () => { s.remove(); usai(0); }; s.src = `assets/${k}.js`; document.head.append(s);
+  s.onload = () => { const im = new Image(); im.onload = () => { SH[k] = { b: SHEETS[k], w: im.width, h: im.height, im, map: null }; delete PICS[k]; usai(1); }; im.onerror = () => usai(0); im.src = PICS[k]; }; s.onerror = () => { s.remove(); usai(0); }; s.src = alamat_(`assets/${k}.js`); document.head.append(s);
 }
 function siapZirah() { if (butuhZirah() && !SH[lembar3()]) muatZirah(ok => { if (ok && state.f.zirah3) { dressed = ''; dress(); } }); }

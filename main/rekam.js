@@ -4,7 +4,7 @@
 const REKAM_ = {}; // tune: [where the round begins, where it ends, the sound, how loud]; an end of 0 is played once
 const rekaman = (() => {
   const minta = {}, buka = new Map(), gagal = new Set(); let ingin = '', sejak = 0, periksa = 0; // asked for, ready to play, given up; the tune that is wished for and since when
-  const paket = k => minta[k] || (minta[k] = new Promise(ok => { if (REKAM_[k]) return ok(1); const s = document.createElement('script'); s.src = `assets/lagu/${k}.js`; s.onload = () => ok(REKAM_[k] ? 1 : 0); s.onerror = () => { s.remove(); ok(0); }; document.head.append(s); }));
+  const paket = k => minta[k] || (minta[k] = new Promise(ok => { if (REKAM_[k]) return ok(1); const s = document.createElement('script'); s.src = alamat_(`assets/lagu/${k}.js`); s.onload = () => ok(REKAM_[k] ? 1 : 0); s.onerror = () => { s.remove(); ok(0); }; document.head.append(s); }));
   const proses = {};
   function ambil(k) { // from the pack to a sound that can be played
     if (buka.has(k)) { const b = buka.get(k); buka.delete(k); buka.set(k, b); return; } if (gagal.has(k) || proses[k]) return; proses[k] = 1;

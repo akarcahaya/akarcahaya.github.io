@@ -19,7 +19,7 @@ const lisan = (() => {
   }
   const tutur = t => { const u = stage(); return u ? t.replace(/(?:Piip|Peep)(?=!)/g, u > 1 ? 'Auuu' : 'Wuuf').replace(/Piip|Peep/g, u > 1 ? 'Grrm' : 'Wuuf') : t; }; // what Kiru says is written as it sounds at his age
   const minta = {}, hilang = new Set(), buka = new Map(); // packs asked for, lines without a voice, sounds ready to play
-  const muat = b => minta[b] || (minta[b] = new Promise(ok => { if (SUARA_['bab' + b]) return ok(1); const s = document.createElement('script'); s.src = `assets/suara${b}.js`; s.onload = () => ok(1); s.onerror = () => { delete minta[b]; s.remove(); ok(0); }; document.head.append(s); }));
+  const muat = b => minta[b] || (minta[b] = new Promise(ok => { if (SUARA_['bab' + b]) return ok(1); const s = document.createElement('script'); s.src = alamat_(`assets/suara${b}.js`); s.onload = () => ok(1); s.onerror = () => { delete minta[b]; s.remove(); ok(0); }; document.head.append(s); }));
   const bab4_ = a => ['dermaga', 'bakau', 'karam', 'mercu', 'selat', 'pesisir'].includes(a) || a === 'padang' && !!state.f.musimusai;
   const siapkan = a => muat(a === 'pembuka' ? 0 : ['kawah', 'kota', 'dasar', 'telaga'].includes(a) ? 2 : ['lembah', 'senja', 'pucuk', ...LANTAI].includes(a) ? 3 : bab4_(a) ? 4 : 1); // the voices of the chapter we are in
   async function ambil(w, t) { // the sound of a line, or null

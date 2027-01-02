@@ -31,7 +31,7 @@ const gema = (() => {
   const urai = b => new Promise((ok, no) => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); const p = audio.ac.decodeAudioData(u.buffer, ok, no); if (p && p.catch) p.catch(no); });
   async function siapkan() { // a few at a time, so that the game does not feel it
     if (mulai || !audio || !tune.rekaman) return; mulai = 1;
-    const ambil = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `assets/${f}.js`; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+    const ambil = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = alamat_(`assets/${f}.js`); s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
     const uraikan = async () => { for (const k in EFEK_) { if (EFEK_[k] === 1) continue; const L = []; for (const b of EFEK_[k]) try { L.push(await urai(b)); } catch (e) { } if (L.length) buka[k] = L; EFEK_[k] = 1; } };
     try { if (!EFEK_.ayun) await ambil('efek'); await uraikan(); sedia = 1; if (!EFEK_.m_beetle_l) await ambil('monster'); await uraikan(); sedia = 2; // the blows first, then the voices of the monsters
     } catch (e) { setTimeout(() => { mulai = 0; }, 30000); }
